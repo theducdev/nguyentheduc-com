@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { PROJECT_CATEGORIES, PROJECT_STATS, type Project } from '../../data/project-categories';
+import projectsData from '../../data/projects.json';
+
+const projects = projectsData as Project[];
+// Newest first inside each category; projects without a date go last
+const groups = PROJECT_CATEGORIES.map((c) => ({
+  ...c,
+  items: projects
+    .filter((p) => p.category === c.key)
+    .sort((a, b) => (b.period || '').localeCompare(a.period || '')),
+})).filter((g) => g.items.length > 0);
+---
+
+<BaseLayout
+  title="Dự án đã làm | Nguyễn Thế Đức"
+  description={`${PROJECT_STATS.count} dự án tự động hoá cho doanh nghiệp Việt: chatbot Zalo/Facebook, đồng bộ đơn hàng, cào dữ liệu, AI tạo nội dung — kèm sơ đồ luồng từng dự án.`}
+>
+  <h1 class="page-heading">Dự án đã làm</h1>
+  <p class="page-subheading">
+    {PROJECT_STATS.count} dự án tự động hoá · {PROJECT_STATS.areas} mảng · {PROJECT_STATS.years}.
+    Dưới đây là {projects.length} dự án có mô tả đủ rõ để chia sẻ — tên khách hàng được ẩn, mỗi dự án kèm sơ đồ luồng xử lý.
+  </p>
+
+  <nav class="project-cats" aria-label="Mảng dự án">
+    <a href="#tat-ca" data-cat="all" aria-current="true">Tất cả <span>{projects.length}</span></a>
+    {groups.map((g) => <a href={`#${g.key}`} data-cat={g.key}>{g.label} <span>{g.items.length}</span></a>)}
+  </nav>
+
+  {
+    groups.map((g) => (
+      <section class="project-group" id={g.key}>
+        <h2>
+          {g.label} <span class="project-group-count">{g.items.length}</span>
+        </h2>
+        {g.items.map((p) => <ProjectCard project={p} />)}
+      </section>
+    ))
+  }
+
+  <p class="project-cta">
+    Có bài toán tương tự? <a href="/about/">Liên hệ mình</a> để trao đổi.
+  </p>
+</BaseLayout>
+
+<script>
+  import { mountFlows } from '../../scripts/rough-flow-diagram';
+  mountFlows('.project-flow');
+
+  // Category filter driven by the URL hash: #<category> shows one area, anything else shows all.
+  // Without JS every section stays visible and the pills work as plain anchors.
+  const sections = Array.from(document.querySelectorAll<HTMLElement>('.project-group'));
+  const pills = Array.from(document.querySelectorAll<HTMLAnchorElement>('.project-cats a'));
+  const nav = document.querySelector('.project-cats');
+  function applyFilter() {
+    const hash = decodeURIComponent(location.hash.slice(1));
+    const active = sections.some((s) => s.id === hash) ? hash : 'all';
+    sections.forEach((s) => (s.hidden = active !== 'all' && s.id !== active));
+    pills.forEach((a) => a.toggleAttribute('aria-current', a.dataset.cat === active));
+    if (active !== 'all' || hash === 'tat-ca') nav?.scrollIntoView({ block: 'start' });
+  }
+  window.addEventListener('hashchange', applyFilter);
+  applyFilter();
+  // The browser's own jump to the #section on first load lands after this script; re-align to the pills
+  window.addEventListener('load', () => requestAnimationFrame(applyFilter), { once: true });
+</script>

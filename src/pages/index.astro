@@ -4,6 +4,7 @@ import Hero from '../components/Hero.astro';
 import PostItem from '../components/PostItem.astro';
 import { getCollection } from 'astro:content';
 import { SITE } from '../config';
+import { PROJECT_STATS } from '../data/project-categories';
 
 const allPosts = await getCollection('blog', ({ data }) => !data.draft);
 const sorted = allPosts.sort(
@@ -14,6 +15,13 @@ const recent = sorted.slice(0, SITE.postPerIndex);
 
 <BaseLayout>
   <Hero />
+
+  <p class="project-strip">
+    <strong>{PROJECT_STATS.count}</strong> dự án tự động hoá ·
+    <strong>{PROJECT_STATS.areas}</strong> mảng ({PROJECT_STATS.areaExamples}) ·
+    {PROJECT_STATS.years} ·
+    <a href="/projects/">Xem dự án →</a>
+  </p>
 
   <section class="recent-posts">
     <h2>Bài viết gần đây</h2>

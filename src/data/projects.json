@@ -1,0 +1,3371 @@
+[
+ {
+  "slug": "zalo-ca-nhan-gan-10-bot-ai",
+  "title": "Gắn 10 bot AI vào một tài khoản Zalo cá nhân",
+  "category": "zalo-chatbot",
+  "period": "2025-04",
+  "problem": "Khách có sẵn 10 bot AI qua API, muốn dùng chung trong một tài khoản Zalo cá nhân và gọi từng bot theo tên.",
+  "solution": "Nối 10 bot vào Zalo cá nhân, người dùng gõ đúng tên bot để chuyển sang bot đó trò chuyện; kèm hướng dẫn ngắn để khách tự thêm bot mới.",
+  "stack": [
+   "n8n",
+   "Zalo cá nhân",
+   "API bot AI"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Zalo cá nhân",
+     "s": "người dùng nhắn tin"
+    },
+    {
+     "t": "Đọc lệnh",
+     "s": "nhận diện tên bot"
+    },
+    {
+     "t": "Bot AI",
+     "s": "1 trong 10 bot qua API"
+    },
+    {
+     "t": "Trả lời",
+     "s": "gửi lại trên Zalo"
+    }
+   ],
+   "labels": [
+    "tin nhắn",
+    "tên bot",
+    "câu trả lời"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "sua-loi-chatbot-fanpage-tra-loi-lap",
+  "title": "Sửa lỗi chatbot fanpage trả lời lặp lại",
+  "category": "n8n-support",
+  "period": "2025-04",
+  "problem": "Chatbot fanpage có sẵn đã chạy nhưng hỏi câu nào cũng trả lời lặp lại một nội dung.",
+  "solution": "Rà soát workflow có sẵn, tìm nguyên nhân bot lặp câu trả lời và sửa để bot phản hồi theo đúng từng tin nhắn mới.",
+  "stack": [
+   "n8n",
+   "Facebook Page",
+   "Messenger"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Messenger",
+     "s": "khách nhắn tin"
+    },
+    {
+     "t": "Workflow n8n",
+     "s": "nhận tin mới"
+    },
+    {
+     "t": "AI trả lời",
+     "s": "theo đúng câu hỏi"
+    },
+    {
+     "t": "Gửi phản hồi",
+     "s": "về Messenger"
+    }
+   ],
+   "labels": [
+    "webhook",
+    "nội dung",
+    "câu trả lời"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "doc-anh-hoa-don-dien-sheet-doi-chieu-sapo",
+  "title": "Đọc ảnh hóa đơn lên Sheet, bổ sung dữ liệu từ Sapo",
+  "category": "order-inventory",
+  "period": "2025-04",
+  "problem": "Nhân viên phải nhập tay dữ liệu từ ảnh hóa đơn; ảnh đôi khi thiếu trường, xử lý nhiều file một lúc bị chậm và dừng giữa chừng.",
+  "solution": "Workflow lấy ảnh từ thư mục Drive, AI trích xuất dữ liệu ghi vào Sheet, xử lý từng file để tránh giới hạn thời gian chạy; trường thiếu được tra theo mã đơn qua API Sapo.",
+  "stack": [
+   "n8n",
+   "Google Drive",
+   "AI",
+   "Google Sheet",
+   "Sapo"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Google Drive",
+     "s": "thư mục ảnh hóa đơn"
+    },
+    {
+     "t": "AI đọc ảnh",
+     "s": "trích xuất từng file"
+    },
+    {
+     "t": "Sapo API",
+     "s": "tra mã đơn còn thiếu"
+    },
+    {
+     "t": "Google Sheet",
+     "s": "ghi đơn giá, số lượng"
+    }
+   ],
+   "labels": [
+    "ảnh",
+    "dữ liệu đơn",
+    "đủ trường"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "hoa-don-quang-cao-va-giao-dich-ve-telegram",
+  "title": "Đẩy hóa đơn quảng cáo và giao dịch ngân hàng về Telegram",
+  "category": "notification",
+  "period": "2025-04",
+  "problem": "Khách muốn theo dõi hóa đơn thanh toán quảng cáo Meta trong Gmail và giao dịch ngân hàng mà không phải mở từng nơi.",
+  "solution": "Quét email hóa đơn quảng cáo, tách các trường từ HTML ghi lên Google Sheet và gửi bot Telegram; thêm luồng đẩy giao dịch ngân hàng từ điện thoại lên Sheet và Telegram.",
+  "stack": [
+   "n8n",
+   "Gmail",
+   "Google Sheet",
+   "Telegram"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Gmail",
+     "s": "email hóa đơn Meta"
+    },
+    {
+     "t": "Tách HTML",
+     "s": "lấy các trường"
+    },
+    {
+     "t": "Google Sheet",
+     "s": "lưu bản ghi"
+    },
+    {
+     "t": "Telegram",
+     "s": "bot báo vào nhóm"
+    }
+   ],
+   "labels": [
+    "email mới",
+    "dữ liệu",
+    "dòng mới"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "dong-bo-don-sapo-ve-postgres",
+  "title": "Đồng bộ đơn hàng Sapo về Postgres",
+  "category": "order-inventory",
+  "period": "2025-04",
+  "problem": "Khách cần toàn bộ đơn hàng cũ và mới từ Sapo nằm trong cơ sở dữ liệu riêng để xem và khai thác.",
+  "solution": "Kéo toàn bộ đơn cũ qua API và bắt webhook cho đơn mới, chuẩn hóa đúng kiểu dữ liệu từng trường rồi ghi vào Postgres trên Supabase, hiển thị qua NocoDB.",
+  "stack": [
+   "n8n",
+   "Sapo",
+   "Supabase",
+   "Postgres",
+   "NocoDB"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Sapo",
+     "s": "đơn cũ + webhook"
+    },
+    {
+     "t": "Chuẩn hóa",
+     "s": "ép kiểu từng trường"
+    },
+    {
+     "t": "Postgres",
+     "s": "trên Supabase"
+    },
+    {
+     "t": "NocoDB",
+     "s": "xem dữ liệu"
+    }
+   ],
+   "labels": [
+    "đơn hàng",
+    "bản ghi",
+    "bảng"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "tu-khoa-sheet-thanh-bai-seo-va-video",
+  "title": "Từ khóa trên Sheet thành bài SEO, video và đăng đa kênh",
+  "category": "ai-content",
+  "period": "2025-04",
+  "problem": "Khách muốn chỉ cần nhập chủ đề, tiêu đề là có bài viết và video đăng lên website, fanpage và YouTube.",
+  "solution": "Workflow đọc chủ đề từ Sheet, AI viết bài chuẩn SEO đăng WordPress, chuyển nội dung thành video AI đăng Facebook Page và YouTube, rồi gửi link qua Telegram.",
+  "stack": [
+   "n8n",
+   "Google Sheet",
+   "WordPress",
+   "YouTube",
+   "Telegram"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Google Sheet",
+     "s": "chủ đề, tiêu đề"
+    },
+    {
+     "t": "AI viết bài",
+     "s": "chuẩn SEO"
+    },
+    {
+     "t": "WordPress",
+     "s": "đăng bài qua API"
+    },
+    {
+     "t": "Video AI",
+     "s": "từ nội dung bài"
+    },
+    {
+     "t": "FB + YouTube",
+     "s": "đăng video"
+    },
+    {
+     "t": "Telegram",
+     "s": "báo kèm link"
+    }
+   ],
+   "labels": [
+    "chủ đề",
+    "bài viết",
+    "nội dung",
+    "video",
+    "link"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "gui-diem-tuan-vao-nhom-zalo-phu-huynh",
+  "title": "Gửi điểm bài tập tuần vào nhóm Zalo phụ huynh",
+  "category": "notification",
+  "period": "2025-04",
+  "problem": "Trung tâm tiếng Anh cần gửi điểm tuần của từng học viên vào đúng nhóm Zalo phụ huynh, theo mẫu tin mới.",
+  "solution": "Chỉnh workflow có sẵn: đọc điểm từ Sheet, tính ngày đạt/chưa đạt theo ngưỡng, chọn lời nhận xét theo từng trường hợp và gửi vào nhóm Zalo tương ứng.",
+  "stack": [
+   "n8n",
+   "Google Sheet",
+   "Zalo"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Google Sheet",
+     "s": "điểm tuần học viên"
+    },
+    {
+     "t": "Tính kết quả",
+     "s": "ngày đạt / chưa đạt"
+    },
+    {
+     "t": "Soạn tin",
+     "s": "nhận xét theo mẫu"
+    },
+    {
+     "t": "Nhóm Zalo",
+     "s": "đúng nhóm phụ huynh"
+    }
+   ],
+   "labels": [
+    "điểm",
+    "kết quả",
+    "tin nhắn"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "bao-diem-danh-hoc-phi-cho-phu-huynh",
+  "title": "Báo điểm danh và nhắc học phí cho phụ huynh",
+  "category": "notification",
+  "period": "2025-09",
+  "problem": "Lớp học muốn tự động báo phụ huynh tình hình điểm danh và việc đóng học phí thay vì nhắn tay.",
+  "solution": "Cài lại workflow có sẵn đọc dữ liệu lớp từ Google Sheet và gửi thông báo cho phụ huynh, kèm hướng dẫn để khách tự vận hành.",
+  "stack": [
+   "n8n",
+   "Google Sheet"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Google Sheet",
+     "s": "điểm danh, học phí"
+    },
+    {
+     "t": "Workflow n8n",
+     "s": "lọc theo học viên"
+    },
+    {
+     "t": "Soạn tin",
+     "s": "nội dung thông báo"
+    },
+    {
+     "t": "Phụ huynh",
+     "s": "nhận tin báo"
+    }
+   ],
+   "labels": [
+    "dữ liệu",
+    "học viên",
+    "tin nhắn"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "dang-bai-reel-len-nhieu-fanpage-tu-sheet",
+  "title": "Lên lịch đăng bài và reel cho nhiều fanpage từ Sheet",
+  "category": "social-autopost",
+  "period": "2025-04",
+  "problem": "Khách quản lý nhiều fanpage, muốn tạo nội dung bằng AI và lên lịch đăng bài/reel cho từng page từ một bảng tính.",
+  "solution": "Thiết kế Sheet có cột chọn page, loại bài và giờ đăng; tái dùng luồng đăng post có sẵn, làm thêm luồng đăng reel có lên lịch, nội dung do AI tạo.",
+  "stack": [
+   "n8n",
+   "Google Sheet",
+   "AI",
+   "Facebook Page"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Google Sheet",
+     "s": "page, loại, giờ đăng"
+    },
+    {
+     "t": "AI",
+     "s": "viết nội dung"
+    },
+    {
+     "t": "Lịch đăng",
+     "s": "đến giờ từng page"
+    },
+    {
+     "t": "Facebook Page",
+     "s": "post hoặc reel"
+    }
+   ],
+   "labels": [
+    "chủ đề",
+    "nội dung",
+    "đến hạn"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "dang-post-story-reel-facebook-instagram",
+  "title": "Đăng post, story, reel lên nhiều Facebook Page và Instagram",
+  "category": "social-autopost",
+  "period": "2025-05",
+  "problem": "Khách đã có sẵn nội dung, cần lên lịch đăng post/story/reel cho nhiều fanpage và tài khoản Instagram từ một Sheet.",
+  "solution": "Mở rộng luồng có sẵn: thêm đăng story Facebook/Instagram và đăng post Instagram (không ảnh, nhiều ảnh, video) có lên lịch, chọn page theo từng dòng Sheet.",
+  "stack": [
+   "n8n",
+   "Google Sheet",
+   "Facebook Page",
+   "Instagram"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Google Sheet",
+     "s": "nội dung, page, giờ"
+    },
+    {
+     "t": "Phân loại",
+     "s": "post/story/reel"
+    },
+    {
+     "t": "Lịch đăng",
+     "s": "chờ đến giờ"
+    },
+    {
+     "t": "FB + IG",
+     "s": "đăng đúng tài khoản"
+    }
+   ],
+   "labels": [
+    "dòng mới",
+    "loại bài",
+    "đến hạn"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "zalo-tin-nhan-cong-trinh-vao-sheet",
+  "title": "Tách số liệu công trình từ tin Zalo vào Google Sheet",
+  "category": "sheet-report",
+  "period": "2025-04",
+  "problem": "Số liệu công trình được báo qua tin nhắn Zalo, phải chép tay vào file Sheet riêng của từng dự án.",
+  "solution": "AI phân tích tin nhắn lấy tên dự án, ngày và các chỉ số khối lượng, rồi điền đúng vị trí trong file Sheet của dự án tương ứng.",
+  "stack": [
+   "n8n",
+   "Zalo",
+   "AI",
+   "Google Sheet"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Zalo",
+     "s": "tin báo số liệu"
+    },
+    {
+     "t": "AI đọc tin",
+     "s": "dự án, ngày, chỉ số"
+    },
+    {
+     "t": "Chọn file",
+     "s": "theo tên dự án"
+    },
+    {
+     "t": "Google Sheet",
+     "s": "điền đúng ô"
+    }
+   ],
+   "labels": [
+    "tin nhắn",
+    "JSON",
+    "file dự án"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "tu-dong-sinh-test-case-va-test-api",
+  "title": "Tự động sinh test case và chạy test API",
+  "category": "ai-agent",
+  "period": "2025-04",
+  "problem": "Cần kiểm thử API nhanh từ mô tả curl và response mong đợi, không phải viết tay từng test case.",
+  "solution": "Workflow đọc mô tả API trên Sheet, AI sinh test case (hợp lệ, sai định dạng, thiếu trường, dữ liệu bất thường), gọi HTTP thực thi và ghi Passed/Failed về Sheet.",
+  "stack": [
+   "n8n",
+   "AI",
+   "Google Sheet",
+   "HTTP Request"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Google Sheet",
+     "s": "mô tả API, kỳ vọng"
+    },
+    {
+     "t": "AI",
+     "s": "sinh test case"
+    },
+    {
+     "t": "HTTP Request",
+     "s": "chạy từng case"
+    },
+    {
+     "t": "So sánh",
+     "s": "kỳ vọng và thực tế"
+    },
+    {
+     "t": "Google Sheet",
+     "s": "ghi Passed/Failed"
+    }
+   ],
+   "labels": [
+    "curl",
+    "test case",
+    "response",
+    "kết quả"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "zalo-ca-nhan-ket-ban-gui-tin-hang-loat",
+  "title": "Kết bạn và gửi tin hàng loạt qua Zalo cá nhân",
+  "category": "mass-messaging",
+  "period": "2025-05",
+  "problem": "Khách có danh sách số điện thoại, muốn tự động kết bạn và gửi tin nhắn, hình ảnh qua Zalo cá nhân.",
+  "solution": "Dựng workflow từ template có sẵn: đọc số và nội dung từ Google Sheet, gửi lời mời kết bạn rồi nhắn tin kèm ảnh; phiên bản sau được phát triển thêm.",
+  "stack": [
+   "n8n",
+   "Google Sheet",
+   "Zalo cá nhân"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Google Sheet",
+     "s": "số ĐT, nội dung"
+    },
+    {
+     "t": "Kết bạn",
+     "s": "gửi lời mời Zalo"
+    },
+    {
+     "t": "Gửi tin",
+     "s": "chữ và hình ảnh"
+    }
+   ],
+   "labels": [
+    "số ĐT",
+    "đã gửi mời"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "chatbot-zalo-oa-tra-cuu-qdrant",
+  "title": "Chatbot Zalo OA trả lời theo dữ liệu riêng",
+  "category": "zalo-chatbot",
+  "period": "2025-05",
+  "problem": "Doanh nghiệp cần chatbot trên Zalo OA trả lời khách dựa trên tài liệu do mình cung cấp.",
+  "solution": "Embedding dữ liệu khách cấp vào Qdrant; khi có tin nhắn đến Zalo OA, bot tìm đoạn liên quan và để AI soạn câu trả lời gửi lại.",
+  "stack": [
+   "n8n",
+   "Zalo OA",
+   "Qdrant",
+   "AI"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Zalo OA",
+     "s": "khách nhắn tin"
+    },
+    {
+     "t": "Qdrant",
+     "s": "tìm đoạn liên quan"
+    },
+    {
+     "t": "AI",
+     "s": "soạn câu trả lời"
+    },
+    {
+     "t": "Zalo OA",
+     "s": "gửi phản hồi"
+    }
+   ],
+   "labels": [
+    "câu hỏi",
+    "ngữ cảnh",
+    "câu trả lời"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "web-app-lap-lich-trinh-du-lich",
+  "title": "Nâng cấp web app lập lịch trình du lịch",
+  "category": "web-app",
+  "period": "2025-05",
+  "problem": "Web app lập lịch trình du lịch dựng trên Lovable cần thêm trang, chức năng thu phí và tối ưu SEO trước khi ra mắt.",
+  "solution": "Thêm thống kê và top địa điểm ở trang chủ, chỉnh sửa tour, sitemap/robots và mô tả theo địa danh, 3 gói thanh toán qua 9Pay, trang blog và footer.",
+  "stack": [
+   "Lovable",
+   "AI",
+   "9Pay"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Người dùng",
+     "s": "tạo lịch trình"
+    },
+    {
+     "t": "AI lập tour",
+     "s": "địa điểm, chi phí"
+    },
+    {
+     "t": "Chỉnh sửa",
+     "s": "sửa, chia sẻ tour"
+    },
+    {
+     "t": "Thanh toán",
+     "s": "3 gói qua 9Pay"
+    }
+   ],
+   "labels": [
+    "yêu cầu",
+    "lịch trình",
+    "nâng cấp"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "tin-hieu-tradingview-ve-sheet-telegram",
+  "title": "Lưu tín hiệu TradingView và báo cáo qua Telegram",
+  "category": "notification",
+  "period": "2025-05",
+  "problem": "Khách nhận tín hiệu giao dịch từ TradingView, cần lưu lại và xem báo cáo tổng hợp nhanh.",
+  "solution": "Bắt alert TradingView, tách mã, lệnh, khung thời gian, giá và lưu vào Sheet; thêm lệnh Telegram để gọi báo cáo tổng quan và chi tiết.",
+  "stack": [
+   "n8n",
+   "TradingView",
+   "Google Sheet",
+   "Telegram"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "TradingView",
+     "s": "gửi alert"
+    },
+    {
+     "t": "Tách tín hiệu",
+     "s": "mã, lệnh, giá"
+    },
+    {
+     "t": "Google Sheet",
+     "s": "lưu lịch sử"
+    },
+    {
+     "t": "Telegram",
+     "s": "lệnh gọi báo cáo"
+    }
+   ],
+   "labels": [
+    "webhook",
+    "bản ghi",
+    "tổng hợp"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "bot-zalo-luu-tin-nhan-theo-ngay-vao-sheet",
+  "title": "Bot Zalo lưu tin nhắn được tag vào Sheet theo ngày",
+  "category": "sheet-report",
+  "period": "2025-05",
+  "problem": "Nhóm Zalo cần lưu lại các tin nhắn quan trọng và phân loại chủ đề để tra cứu sau.",
+  "solution": "Bot bắt tin nhắn có tag tên bot, AI phân loại chủ đề, ghi người gửi, thời gian, nội dung vào Google Sheet; mỗi ngày tự tạo một sheet mới.",
+  "stack": [
+   "n8n",
+   "Zalo",
+   "AI",
+   "Google Sheet"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Nhóm Zalo",
+     "s": "tin nhắn tag bot"
+    },
+    {
+     "t": "AI phân loại",
+     "s": "công việc, học tập…"
+    },
+    {
+     "t": "Tạo sheet ngày",
+     "s": "nếu chưa có"
+    },
+    {
+     "t": "Google Sheet",
+     "s": "ghi một dòng"
+    }
+   ],
+   "labels": [
+    "nội dung",
+    "chủ đề",
+    "dòng mới"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "thu-thap-danh-gia-du-lich-dinh-ky",
+  "title": "Thu thập đánh giá khách du lịch định kỳ",
+  "category": "scraping",
+  "period": "2025-11",
+  "problem": "Khách cần gom đánh giá của khách du lịch từ nhiều trang đặt phòng, du lịch để phân tích cảm xúc và hành vi.",
+  "solution": "Workflow chạy theo lịch, dùng Crawl4AI cào bình luận/đánh giá, lọc và chuẩn hóa nội dung, ngày, địa điểm, điểm số rồi lưu vào Google Sheet.",
+  "stack": [
+   "n8n",
+   "Crawl4AI",
+   "Google Sheet"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Cron",
+     "s": "chạy định kỳ"
+    },
+    {
+     "t": "Crawl4AI",
+     "s": "cào trang đánh giá"
+    },
+    {
+     "t": "Chuẩn hóa",
+     "s": "nội dung, ngày, điểm"
+    },
+    {
+     "t": "Google Sheet",
+     "s": "lưu để phân tích"
+    }
+   ],
+   "labels": [
+    "đến lịch",
+    "dữ liệu thô",
+    "bản ghi"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "bot-zalo-tra-cuu-ton-kho-vat-tu",
+  "title": "Bot nhóm Zalo tra cứu vật tư trong hai kho",
+  "category": "ai-agent",
+  "period": "2025-05",
+  "problem": "Nhân viên cần tra nhanh vị trí và số lượng vật tư ở hai kho chỉ bằng cách nhắn mã vật tư trong nhóm Zalo.",
+  "solution": "Bot nhận diện 3 kiểu nhập (mã phụ, mã đơn, chỉ định kho), tra dữ liệu trên Google Sheet của kho tương ứng và trả kết quả theo định dạng rõ ràng.",
+  "stack": [
+   "n8n",
+   "Zalo",
+   "OpenAI",
+   "Google Sheet"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Nhóm Zalo",
+     "s": "nhắn mã vật tư"
+    },
+    {
+     "t": "AI (GPT)",
+     "s": "nhận diện kiểu nhập"
+    },
+    {
+     "t": "Tra Sheet",
+     "s": "1 hoặc 2 kho"
+    },
+    {
+     "t": "Trả kết quả",
+     "s": "vị trí, số lượng"
+    }
+   ],
+   "labels": [
+    "tin nhắn",
+    "loại tra cứu",
+    "dữ liệu kho"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "web-tu-van-ai-dang-nhap-thanh-toan",
+  "title": "Website tư vấn bằng AI có đăng nhập và thanh toán",
+  "category": "web-app",
+  "period": "2025-08",
+  "problem": "Khách muốn website hỏi đáp tư vấn hướng nghiệp bằng AI, người dùng đăng nhập và chuyển khoản để dùng tiếp.",
+  "solution": "Dựng giao diện bằng v0, đăng nhập và lưu câu hỏi, câu trả lời trên Supabase; thanh toán chuyển khoản qua SePay tự cập nhật quyền dùng, deploy lên Vercel.",
+  "stack": [
+   "v0",
+   "Supabase",
+   "SePay",
+   "Vercel"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Người dùng",
+     "s": "đăng nhập"
+    },
+    {
+     "t": "AI tư vấn",
+     "s": "trả lời câu hỏi"
+    },
+    {
+     "t": "SePay",
+     "s": "chuyển khoản"
+    },
+    {
+     "t": "Supabase",
+     "s": "mở quyền dùng tiếp"
+    }
+   ],
+   "labels": [
+    "câu hỏi",
+    "mua thêm",
+    "webhook"
+   ],
+   "loop": "dùng tiếp"
+  }
+ },
+ {
+  "slug": "tra-cuu-ton-kho-misa-theo-ma-san-pham",
+  "title": "Tra cứu tồn kho Misa theo mã sản phẩm",
+  "category": "order-inventory",
+  "period": "2025-06",
+  "problem": "Khách muốn nhập mã sản phẩm là biết ngay số lượng tồn và kho đang chứa, không phải mở phần mềm.",
+  "solution": "Nâng cấp workflow cũ: nhận mã sản phẩm, lấy dữ liệu tồn kho từ Misa và trả về số lượng tồn kèm mã kho.",
+  "stack": [
+   "n8n",
+   "Misa"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Nhập mã",
+     "s": "mã sản phẩm"
+    },
+    {
+     "t": "Misa",
+     "s": "lấy tồn kho"
+    },
+    {
+     "t": "Trả kết quả",
+     "s": "số lượng + mã kho"
+    }
+   ],
+   "labels": [
+    "mã SP",
+    "tồn kho"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "bot-chat-ghi-lenh-vao-sheet-theo-cu-phap",
+  "title": "Bot ghi lệnh xử lý đơn vào Sheet theo cú pháp",
+  "category": "sheet-report",
+  "period": "2025-06",
+  "problem": "Nhân viên báo đơn hoàn tất, hoàn tiền, đổi tài khoản bằng tin nhắn nhóm, sau đó phải chép tay vào nhiều sheet.",
+  "solution": "Bot đọc tin nhắn theo cú pháp lệnh (tag người xử lý, mã lệnh, email, ghi chú), tách trường và tự điền vào đúng sheet: đơn hàng, hoàn tiền hoặc đổi tài khoản.",
+  "stack": [
+   "n8n",
+   "Google Sheet"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Nhóm chat",
+     "s": "tin theo cú pháp"
+    },
+    {
+     "t": "Đọc lệnh",
+     "s": "done / rf / rl"
+    },
+    {
+     "t": "Tách trường",
+     "s": "ngày, khách, user"
+    },
+    {
+     "t": "Google Sheet",
+     "s": "điền đúng sheet"
+    }
+   ],
+   "labels": [
+    "tin nhắn",
+    "loại lệnh",
+    "dòng mới"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "xu-ly-don-gia-han-tai-khoan-tu-lenh-chat",
+  "title": "Xử lý đơn gia hạn tài khoản từ lệnh chat",
+  "category": "sheet-report",
+  "period": "2025-06",
+  "problem": "Mỗi đơn gia hạn tài khoản phải kiểm tra tên miền email, tính hạn dùng và nhập vào nhiều sheet cấu hình bằng tay.",
+  "solution": "Từ lệnh gia hạn trong nhóm: kiểm tra domain hợp lệ và trùng lặp, ghi tài khoản kèm hạn dùng, cấu hình mail theo domain, thêm vào hàng chờ cập nhật rồi báo kết quả.",
+  "stack": [
+   "n8n",
+   "Google Sheet"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Lệnh /Renew",
+     "s": "số tháng + email"
+    },
+    {
+     "t": "Kiểm tra",
+     "s": "domain, trùng lặp"
+    },
+    {
+     "t": "Ghi tài khoản",
+     "s": "hạn dùng, cấu hình"
+    },
+    {
+     "t": "Hàng chờ",
+     "s": "chờ cập nhật"
+    },
+    {
+     "t": "Thông báo",
+     "s": "xử lý thành công"
+    }
+   ],
+   "labels": [
+    "lệnh",
+    "hợp lệ",
+    "tài khoản",
+    "đã thêm"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "tu-dong-dang-san-pham-woocommerce-len-fanpage",
+  "title": "Tự động đăng sản phẩm WooCommerce lên Fanpage",
+  "category": "social-autopost",
+  "period": "2025-06",
+  "problem": "Shop bán hàng qua website muốn Fanpage có bài đăng sản phẩm đều đặn mỗi ngày mà không phải soạn tay.",
+  "solution": "Mỗi ngày workflow chọn 1 sản phẩm còn hàng, AI viết lại mô tả cho Facebook, đăng ảnh + nội dung lên Fanpage và tự bình luận link sản phẩm.",
+  "stack": [
+   "n8n",
+   "WooCommerce",
+   "GPT",
+   "Facebook Page"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Lịch hằng ngày",
+     "s": "chạy 1 lần/ngày"
+    },
+    {
+     "t": "WooCommerce",
+     "s": "lấy 1 SP còn hàng"
+    },
+    {
+     "t": "AI (GPT)",
+     "s": "viết lại mô tả"
+    },
+    {
+     "t": "Fanpage",
+     "s": "đăng ảnh + nội dung"
+    },
+    {
+     "t": "Bình luận",
+     "s": "gắn link sản phẩm"
+    }
+   ],
+   "labels": [
+    "đến giờ",
+    "dữ liệu SP",
+    "bài viết",
+    "ID bài"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "bot-zalo-ghi-don-vao-google-sheet-theo-lenh",
+  "title": "Bot ghi đơn từ nhóm Zalo vào Google Sheet theo lệnh",
+  "category": "sheet-report",
+  "period": "2025-06",
+  "problem": "Các shop chốt đơn trong nhóm Zalo/Telegram rồi ghi tay vào sheet, dễ sót và sai khi gửi nhiều đơn một lúc.",
+  "solution": "Workflow n8n đọc tin nhắn lệnh trong nhóm (chốt đơn, hoàn tiền, đổi gói), tách dữ liệu, ghi/cập nhật sheet đơn kèm ngày bắt đầu, kết thúc, còn lại; báo lỗi khi sai cú pháp.",
+  "stack": [
+   "n8n",
+   "Zalo cá nhân",
+   "Telegram",
+   "Google Sheet"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Nhóm Zalo",
+     "s": "tin nhắn lệnh"
+    },
+    {
+     "t": "Kiểm tra lệnh",
+     "s": "cú pháp, nhiều đơn"
+    },
+    {
+     "t": "Tách dữ liệu",
+     "s": "CTV, sản phẩm, mail"
+    },
+    {
+     "t": "Google Sheet",
+     "s": "ghi, cập nhật đơn"
+    },
+    {
+     "t": "Phản hồi",
+     "s": "báo thành công/lỗi"
+    }
+   ],
+   "labels": [
+    "/done, -rf",
+    "lệnh hợp lệ",
+    "dòng đơn",
+    "kết quả"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "extension-chrome-tu-dien-ho-so-benh-an",
+  "title": "Chrome extension tự điền hồ sơ bệnh án điện tử",
+  "category": "scraping",
+  "period": "2025-07",
+  "problem": "Bác sĩ, điều dưỡng ở cơ sở chuyên khoa mắt mất nhiều thời gian nhập lặp lại dữ liệu giữa các biểu mẫu bệnh án điện tử.",
+  "solution": "Extension đọc dữ liệu có sẵn (sinh hiệu, thị lực, xét nghiệm, tiền sử), áp quy tắc theo mã bệnh để điền biểu mẫu, y lệnh rồi lưu; làm qua 5 giai đoạn, chạy lần lượt nhiều ca.",
+  "stack": [
+   "Chrome extension",
+   "JavaScript",
+   "Excel (mẫu dữ liệu)"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Chọn bệnh nhân",
+     "s": "hoặc chạy cả danh sách"
+    },
+    {
+     "t": "Đọc dữ liệu",
+     "s": "sinh hiệu, xét nghiệm"
+    },
+    {
+     "t": "Áp quy tắc",
+     "s": "theo mã bệnh, tiền sử"
+    },
+    {
+     "t": "Điền biểu mẫu",
+     "s": "phiếu, y lệnh, mã BS"
+    },
+    {
+     "t": "Lưu",
+     "s": "bấm lưu từng mục"
+    }
+   ],
+   "labels": [
+    "bắt đầu",
+    "giá trị",
+    "nội dung",
+    "đã điền"
+   ],
+   "loop": "ca tiếp theo"
+  }
+ },
+ {
+  "slug": "bot-nhom-zalo-tra-cuu-khach-hang-google-sheet",
+  "title": "Bot nhóm Zalo tra cứu thông tin khách từ Google Sheet",
+  "category": "zalo-chatbot",
+  "period": "2025-07",
+  "problem": "Nhân viên phải mở sheet để tra công nợ, trạng thái của khách mỗi khi cần, mất thời gian khi đang trao đổi trong nhóm Zalo.",
+  "solution": "Workflow bắt tin nhắn theo cú pháp trong nhóm Zalo, lấy tên khách, tra Google Sheet và gửi lại mã khách, nhân viên phụ trách, công nợ, trạng thái dạng text dễ đọc.",
+  "stack": [
+   "n8n",
+   "Zalo cá nhân",
+   "Google Sheet"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Nhóm Zalo",
+     "s": "tin nhắn có tên khách"
+    },
+    {
+     "t": "Tách tên",
+     "s": "phần trước dấu :"
+    },
+    {
+     "t": "Google Sheet",
+     "s": "tìm dòng khách"
+    },
+    {
+     "t": "Định dạng",
+     "s": "soạn text dễ đọc"
+    },
+    {
+     "t": "Gửi vào nhóm",
+     "s": "trả kết quả"
+    }
+   ],
+   "labels": [
+    "tin nhắn",
+    "tên khách",
+    "thông tin",
+    "tin trả lời"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "chatbot-messenger-nho-hoi-thoai-gui-anh-san-pham",
+  "title": "Chatbot Messenger có bộ nhớ và gửi ảnh sản phẩm",
+  "category": "facebook-chatbot",
+  "period": "2025-07",
+  "problem": "Shop cần chatbot trả lời khách trên Messenger, nhớ được ngữ cảnh cuộc trò chuyện và gửi ảnh khi khách hỏi.",
+  "solution": "Dựng chatbot Messenger trên n8n, sau đó bổ sung bộ nhớ hội thoại bằng Redis và tra bảng ảnh trên Google Sheet để gửi ảnh khi khách nhắc tới sản phẩm.",
+  "stack": [
+   "n8n",
+   "Messenger",
+   "GPT",
+   "Redis",
+   "Google Sheet"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Messenger",
+     "s": "khách nhắn tin"
+    },
+    {
+     "t": "Redis",
+     "s": "lấy lịch sử chat"
+    },
+    {
+     "t": "AI (GPT)",
+     "s": "hiểu ý, soạn trả lời"
+    },
+    {
+     "t": "Bảng ảnh",
+     "s": "tra link ảnh SP"
+    },
+    {
+     "t": "Trả lời",
+     "s": "gửi text + ảnh"
+    }
+   ],
+   "labels": [
+    "tin nhắn",
+    "ngữ cảnh",
+    "tên SP",
+    "link ảnh"
+   ],
+   "loop": "khách nhắn tiếp"
+  }
+ },
+ {
+  "slug": "cao-danh-sach-truong-ngoai-ngu-gui-email-ai",
+  "title": "Cào danh sách trường học và gửi email chào hàng bằng AI",
+  "category": "scraping",
+  "period": "2025-10",
+  "problem": "Khách cần danh sách trường ngoại ngữ, trường quốc tế ở một số quốc gia kèm liên hệ để tiếp cận qua email.",
+  "solution": "Workflow tìm theo từ khoá (language school, international school…), lưu tên, email, SĐT, website vào Google Sheet, rồi dùng AI chỉnh nội dung từ mẫu có sẵn và gửi email.",
+  "stack": [
+   "n8n",
+   "Google Sheet",
+   "GPT",
+   "Email"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Từ khoá",
+     "s": "theo quốc gia"
+    },
+    {
+     "t": "Tìm kiếm",
+     "s": "danh sách trường"
+    },
+    {
+     "t": "Trích xuất",
+     "s": "email, SĐT, website"
+    },
+    {
+     "t": "Google Sheet",
+     "s": "lưu danh sách"
+    },
+    {
+     "t": "AI soạn email",
+     "s": "từ mẫu có sẵn"
+    },
+    {
+     "t": "Gửi email",
+     "s": "đến từng trường"
+    }
+   ],
+   "labels": [
+    "truy vấn",
+    "kết quả",
+    "thông tin",
+    "dòng mới",
+    "nội dung"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "chatbot-zalo-quan-ly-ban-hang-bao-cao",
+  "title": "Chatbot Zalo quản lý bán hàng, kho và báo cáo",
+  "category": "zalo-chatbot",
+  "period": "2026-01",
+  "problem": "Doanh nghiệp mỹ phẩm nhỏ cần hỏi nhanh doanh thu, đơn hàng, tồn kho và tư vấn khách mà không phải mở nhiều file.",
+  "solution": "Chatbot Zalo trả lời về doanh thu, đơn, xuất nhập tồn (đọc được PDF/DOCX dạng ảnh); gửi báo cáo ngày, xuất PDF tháng lên Drive; thêm chatbot tư vấn Facebook lưu đơn vào Sheet.",
+  "stack": [
+   "n8n",
+   "Zalo",
+   "GPT",
+   "Google Sheet",
+   "Google Drive"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Zalo/Facebook",
+     "s": "câu hỏi, tin nhắn"
+    },
+    {
+     "t": "AI (GPT)",
+     "s": "hiểu câu hỏi"
+    },
+    {
+     "t": "Dữ liệu",
+     "s": "đơn, kho, doanh thu"
+    },
+    {
+     "t": "Trả lời",
+     "s": "số liệu, tư vấn"
+    },
+    {
+     "t": "Báo cáo",
+     "s": "hằng ngày, PDF tháng"
+    }
+   ],
+   "labels": [
+    "tin nhắn",
+    "truy vấn",
+    "kết quả",
+    "tổng hợp"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "web-xuat-tem-nhan-hang-nhap-khau",
+  "title": "Web xuất tem nhãn gốc và nhãn phụ hàng nhập khẩu",
+  "category": "web-app",
+  "period": "2026-01",
+  "problem": "Doanh nghiệp xuất nhập khẩu soạn tem nhãn thủ công, dễ thiếu trường bắt buộc theo Nghị định 43 về nhãn hàng hoá.",
+  "solution": "Web cho chọn ngành hàng, nhập thông tin sản phẩm, kiểm tra trường bắt buộc, dịch sang tiếng Việt, xuất tem gốc + tem phụ ra PDF khổ A7–A4 (sau thêm Word), lưu lên Google Drive.",
+  "stack": [
+   "Web app",
+   "n8n",
+   "GPT",
+   "Google Drive"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Chọn ngành",
+     "s": "theo Nghị định 43"
+    },
+    {
+     "t": "Nhập thông tin",
+     "s": "tên, mã, xuất xứ, HSD"
+    },
+    {
+     "t": "Kiểm tra",
+     "s": "đủ trường bắt buộc"
+    },
+    {
+     "t": "Dịch nhãn",
+     "s": "nhãn phụ tiếng Việt"
+    },
+    {
+     "t": "Xuất file",
+     "s": "PDF, lưu Drive"
+    }
+   ],
+   "labels": [
+    "ngành hàng",
+    "dữ liệu",
+    "hợp lệ",
+    "nội dung"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "chatbot-tu-van-rem-tham-zalo-fanpage",
+  "title": "Chatbot tư vấn & CSKH rèm, thảm trên Zalo và Fanpage",
+  "category": "facebook-chatbot",
+  "period": "2026-01",
+  "problem": "Cửa hàng rèm, thảm cần tư vấn khách trên Zalo và Fanpage nhanh, đúng giá, đúng tồn kho và chuyển sale khi cần.",
+  "solution": "Chatbot dùng RAG trên tài liệu sản phẩm, nhận diện khách cũ/mới, gửi ảnh, chuyển sale với đơn giá trị cao, kiểm tồn kho qua API Misa khi chốt; kèm phân tích file kết quả quảng cáo.",
+  "stack": [
+   "n8n",
+   "OpenAI (RAG)",
+   "Postgres",
+   "Redis",
+   "Misa"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Zalo/Fanpage",
+     "s": "khách nhắn tin"
+    },
+    {
+     "t": "Nhận diện",
+     "s": "khách cũ hay mới"
+    },
+    {
+     "t": "AI (RAG)",
+     "s": "tư vấn theo SP"
+    },
+    {
+     "t": "Kiểm tồn kho",
+     "s": "API Misa"
+    },
+    {
+     "t": "Chốt đơn",
+     "s": "chốt hoặc chuyển sale"
+    }
+   ],
+   "labels": [
+    "tin nhắn",
+    "lịch sử",
+    "ý định mua",
+    "còn hàng"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "theo-doi-bien-dong-san-pham-amazon-theo-asin",
+  "title": "Theo dõi biến động sản phẩm Amazon theo ASIN",
+  "category": "scraping",
+  "period": "2025-08",
+  "problem": "Khách bán hàng trên Amazon cần theo dõi hằng ngày thay đổi về giá, rating, khuyến mãi, hình ảnh của các ASIN.",
+  "solution": "Cào trang sản phẩm theo ASIN (tiêu đề, A+, thông số, ảnh, video, giá, deal, rating, coupon…), lưu bản ghi mới khi có thay đổi, gửi thông báo và hiển thị trên dashboard.",
+  "stack": [
+   "Web scraping",
+   "Database",
+   "Dashboard"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Danh sách ASIN",
+     "s": "sản phẩm cần theo dõi"
+    },
+    {
+     "t": "Cào trang",
+     "s": "giá, rating, deal…"
+    },
+    {
+     "t": "So sánh",
+     "s": "với bản ghi hôm qua"
+    },
+    {
+     "t": "Lưu DB",
+     "s": "bản ghi mới"
+    },
+    {
+     "t": "Thông báo",
+     "s": "+ dashboard biến động"
+    }
+   ],
+   "labels": [
+    "hằng ngày",
+    "dữ liệu",
+    "có thay đổi",
+    "biến động"
+   ],
+   "loop": "ngày hôm sau"
+  }
+ },
+ {
+  "slug": "xu-ly-don-hang-tu-tin-nhan-zalo-bang-gemini",
+  "title": "Xử lý đơn hàng từ tin nhắn Zalo bằng Gemini",
+  "category": "zalo-chatbot",
+  "period": "2025-12",
+  "problem": "Đơn hàng gửi qua nhiều nhóm Zalo dưới dạng chữ, ảnh, PDF; nhập tay vào hệ thống dễ sót khi lượng tin lớn.",
+  "solution": "Workflow nhận tin Zalo cá nhân, bỏ qua sticker và tin admin, dùng Gemini tách đơn từ text/ảnh/PDF thành JSON chuẩn rồi gọi API của khách để lưu đơn vào cơ sở dữ liệu.",
+  "stack": [
+   "n8n",
+   "Zalo cá nhân",
+   "Gemini",
+   "REST API"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Zalo cá nhân",
+     "s": "tin nhóm, cá nhân"
+    },
+    {
+     "t": "Lọc tin",
+     "s": "bỏ sticker, admin"
+    },
+    {
+     "t": "Gemini",
+     "s": "text, ảnh, PDF → đơn"
+    },
+    {
+     "t": "Gọi API",
+     "s": "lưu vào database"
+    }
+   ],
+   "labels": [
+    "tin nhắn",
+    "tin hợp lệ",
+    "JSON đơn"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "tu-dong-lay-don-doi-soat-tiktok-shop-shopee",
+  "title": "Tự động lấy đơn và đối soát TikTok Shop, Shopee",
+  "category": "order-inventory",
+  "period": "2025-12",
+  "problem": "Doanh nghiệp bán nhiều shop TikTok Shop, Shopee phải tải báo cáo đơn và đối soát thủ công cho kế toán.",
+  "solution": "Mở rộng hệ thống tự động Shopee sẵn có sang TikTok Shop: lấy đơn theo ShopID hằng ngày, chuẩn hoá vào Google Sheet, lưu file trên Drive; đối soát sau 15 ngày, tách sheet đơn hoàn/huỷ.",
+  "stack": [
+   "n8n",
+   "TikTok Shop",
+   "Shopee",
+   "Google Sheet",
+   "Google Drive"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Lịch hằng ngày",
+     "s": "theo từng ShopID"
+    },
+    {
+     "t": "Lấy đơn",
+     "s": "API hoặc trình duyệt"
+    },
+    {
+     "t": "Chuẩn hoá",
+     "s": "gộp dữ liệu"
+    },
+    {
+     "t": "Sheet & Drive",
+     "s": "lưu báo cáo gốc"
+    },
+    {
+     "t": "Đối soát",
+     "s": "tách đơn hoàn, huỷ"
+    }
+   ],
+   "labels": [
+    "đến giờ",
+    "báo cáo",
+    "dữ liệu sạch",
+    "sau 15 ngày"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "tu-dong-viet-bai-wordpress-tu-tu-khoa",
+  "title": "Tự động viết và đăng bài WordPress từ từ khoá",
+  "category": "ai-content",
+  "period": "2025-09",
+  "problem": "Khách cần đăng bài blog đều đặn từ danh sách từ khoá mà không phải viết và chèn ảnh thủ công.",
+  "solution": "Workflow lấy từ khoá từ Google Sheet, AI lập 5 ý chính, viết nội dung và tạo ảnh cho từng phần, ghép thành bài hoàn chỉnh rồi đăng qua node WordPress.",
+  "stack": [
+   "n8n",
+   "Google Sheet",
+   "OpenAI",
+   "AI tạo ảnh",
+   "WordPress"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Google Sheet",
+     "s": "từ khoá chính"
+    },
+    {
+     "t": "Dàn ý",
+     "s": "5 câu chủ đề"
+    },
+    {
+     "t": "Viết + ảnh",
+     "s": "từng chương"
+    },
+    {
+     "t": "Ghép bài",
+     "s": "thành 1 bài"
+    },
+    {
+     "t": "WordPress",
+     "s": "đăng bài"
+    }
+   ],
+   "labels": [
+    "từ khoá",
+    "5 chương",
+    "nội dung",
+    "bài viết"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "cao-bai-dang-fanpage-ngan-hang-dinh-ky",
+  "title": "Cào bài đăng fanpage ngân hàng định kỳ vào Google Sheet",
+  "category": "scraping",
+  "period": "2025-09",
+  "problem": "Khách cần theo dõi sản phẩm, khuyến mãi mà các ngân hàng đăng trên fanpage để phân tích thị trường.",
+  "solution": "Cứ 2 giờ cào bài từ một số fanpage ngân hàng, chỉ giữ bài về sản phẩm dịch vụ hoặc khuyến mãi, ghi tên chương trình, tóm tắt, ngày đăng, tương tác, hashtag, link vào Google Sheet.",
+  "stack": [
+   "n8n",
+   "Facebook Page",
+   "Google Sheet"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Lịch 2 giờ",
+     "s": "kích hoạt định kỳ"
+    },
+    {
+     "t": "Cào fanpage",
+     "s": "bài mới, tương tác"
+    },
+    {
+     "t": "Phân loại",
+     "s": "SP dịch vụ / KM"
+    },
+    {
+     "t": "Google Sheet",
+     "s": "lưu bài phù hợp"
+    }
+   ],
+   "labels": [
+    "đến giờ",
+    "bài viết",
+    "bài hợp lệ"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "chuyen-tiep-tin-zalo-gan-link-affiliate-shopee",
+  "title": "Chuyển tiếp tin nhóm Zalo kèm link affiliate Shopee",
+  "category": "mass-messaging",
+  "period": "2025-09",
+  "problem": "Khách làm affiliate muốn tin deal từ một nhóm Zalo được tự đổi link và phát lại sang nhiều nhóm và khách Messenger.",
+  "solution": "Workflow bắt tin mới (text, ảnh, link), đổi link Shopee sang link affiliate, dùng ChatGPT viết lại nội dung rồi gửi tới nhiều nhóm Zalo và khách đã nhắn với Fanpage.",
+  "stack": [
+   "n8n",
+   "Zalo",
+   "Shopee Affiliate",
+   "GPT",
+   "Messenger"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Nhóm nguồn",
+     "s": "tin mới, ảnh, link"
+    },
+    {
+     "t": "Đổi link",
+     "s": "sang link affiliate"
+    },
+    {
+     "t": "AI (GPT)",
+     "s": "viết lại nội dung"
+    },
+    {
+     "t": "Phát tin",
+     "s": "nhóm Zalo, Messenger"
+    }
+   ],
+   "labels": [
+    "tin mới",
+    "link mới",
+    "nội dung"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "chatbot-zalo-oa-loc-don-bao-telegram",
+  "title": "Chatbot Zalo OA lọc đơn đặt hàng và báo về Telegram",
+  "category": "zalo-chatbot",
+  "period": "2025-09",
+  "problem": "Doanh nghiệp nhận nhiều tin qua Zalo OA, cần tách nhanh khách chốt đơn và khách muốn làm đại lý để xử lý kịp.",
+  "solution": "AI Agent đọc hội thoại Zalo OA, khách đồng ý đặt hàng thì trích tên, địa chỉ, số lượng theo loại, SĐT, ghi chú gửi về Telegram; khách hỏi làm đại lý được ghi nhận và báo riêng.",
+  "stack": [
+   "Zalo OA",
+   "AI Agent",
+   "Telegram"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Zalo OA",
+     "s": "khách nhắn tin"
+    },
+    {
+     "t": "AI Agent",
+     "s": "kiểm tra ý định"
+    },
+    {
+     "t": "Trích xuất",
+     "s": "tên, địa chỉ, SĐT"
+    },
+    {
+     "t": "Telegram",
+     "s": "báo đơn / đại lý"
+    }
+   ],
+   "labels": [
+    "hội thoại",
+    "có đơn",
+    "thông tin"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "cao-tin-tai-chinh-ngan-hang-hang-ngay",
+  "title": "Cào tin tức tài chính – ngân hàng hằng ngày",
+  "category": "scraping",
+  "period": "2026-01",
+  "problem": "Khách cần tổng hợp các bài viết trong ngày của chuyên mục tài chính – ngân hàng trên một trang báo điện tử.",
+  "solution": "Mỗi ngày chạy một lần, cào các bài đăng trong ngày của chuyên mục theo các trường mô tả trong tài liệu yêu cầu và lưu vào bảng tổng hợp.",
+  "stack": [
+   "Web scraping",
+   "Google Sheet"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Lịch hằng ngày",
+     "s": "1 lần mỗi ngày"
+    },
+    {
+     "t": "Chuyên mục",
+     "s": "lấy bài trong ngày"
+    },
+    {
+     "t": "Bóc nội dung",
+     "s": "theo trường yêu cầu"
+    },
+    {
+     "t": "Lưu trữ",
+     "s": "bảng tổng hợp"
+    }
+   ],
+   "labels": [
+    "đến giờ",
+    "link bài",
+    "dữ liệu"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "tao-bo-anh-nguoi-mau-nhat-quan-bang-ai",
+  "title": "Tạo bộ ảnh người mẫu nhất quán bằng AI từ Google Sheet",
+  "category": "ai-content",
+  "period": "2025-10",
+  "problem": "Shop thời trang muốn từ 1 ảnh người mẫu ra cả bộ ảnh nhiều tư thế mà vẫn giữ khuôn mặt, trang phục, bối cảnh.",
+  "solution": "Workflow lấy link ảnh Drive trên Google Sheet, chạy lần lượt các prompt theo cột (thay mặt, váy, màu, nền, tư thế) qua AI tạo ảnh để ra bộ ảnh nhân vật nhất quán.",
+  "stack": [
+   "n8n",
+   "Google Sheet",
+   "Google Drive",
+   "AI tạo ảnh"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Google Sheet",
+     "s": "link ảnh + prompt"
+    },
+    {
+     "t": "Ảnh gốc",
+     "s": "tải từ Drive"
+    },
+    {
+     "t": "AI tạo ảnh",
+     "s": "chạy prompt từng cột"
+    },
+    {
+     "t": "Bộ ảnh",
+     "s": "nhiều tư thế"
+    }
+   ],
+   "labels": [
+    "link ảnh",
+    "ảnh + prompt",
+    "ảnh mới"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "cao-san-pham-1688-dich-va-xu-ly-anh",
+  "title": "Cào sản phẩm 1688, dịch và làm sạch ảnh bằng AI",
+  "category": "scraping",
+  "period": "2026-01",
+  "problem": "Cần lấy thông tin sản phẩm từ sàn 1688 mỗi ngày, dịch sang tiếng Việt và chuẩn hóa để đăng bán.",
+  "solution": "Cào tên, giá, mô tả, ảnh, video từ link trong Google Sheet; GPT dịch và thay từ khóa bị cấm; Gemini xóa nền, chữ, watermark trên ảnh; lưu vào DB và Sheet.",
+  "stack": [
+   "Oxylabs",
+   "GPT/OpenAI",
+   "Gemini",
+   "Google Sheet"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Google Sheet",
+     "s": "danh sách link"
+    },
+    {
+     "t": "Oxylabs",
+     "s": "cào dữ liệu SP"
+    },
+    {
+     "t": "GPT",
+     "s": "dịch, lọc từ cấm"
+    },
+    {
+     "t": "Gemini",
+     "s": "xóa nền, watermark"
+    },
+    {
+     "t": "DB / Sheet",
+     "s": "lưu kết quả"
+    }
+   ],
+   "labels": [
+    "link SP",
+    "dữ liệu thô",
+    "ảnh sản phẩm",
+    "bản đã xử lý"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "nghien-cuu-chu-de-dang-bai-nhom-zalo",
+  "title": "Tự động nghiên cứu chủ đề và đăng bài nhóm Zalo",
+  "category": "social-autopost",
+  "period": "2026-01",
+  "problem": "Cần đều đặn có nội dung mới về một chủ đề để đăng lên nhiều nhóm Zalo mà không phải soạn tay.",
+  "solution": "Mỗi sáng 7h, Perplexity nghiên cứu chủ đề, AI viết bài và tạo ảnh, lưu vào Google Sheet; quản trị viên tích duyệt thì hệ thống mới đăng lên nhóm Zalo cá nhân.",
+  "stack": [
+   "n8n",
+   "Perplexity",
+   "Google Sheet",
+   "Zalo cá nhân"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Lịch 7h sáng",
+     "s": "chạy hằng ngày"
+    },
+    {
+     "t": "Perplexity",
+     "s": "nghiên cứu chủ đề"
+    },
+    {
+     "t": "AI",
+     "s": "viết bài, tạo ảnh"
+    },
+    {
+     "t": "Google Sheet",
+     "s": "admin tích duyệt"
+    },
+    {
+     "t": "Zalo cá nhân",
+     "s": "đăng lên nhóm"
+    }
+   ],
+   "labels": [
+    "chủ đề",
+    "tư liệu",
+    "bài + ảnh",
+    "đã duyệt"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "whatsapp-cong-dong-dang-san-pham-affiliate",
+  "title": "Tự động hóa nhóm WhatsApp và đăng sản phẩm affiliate",
+  "category": "social-autopost",
+  "period": "2025-10",
+  "problem": "Cần tự duyệt thành viên mới vào nhóm cộng đồng và đều đặn đăng sản phẩm mới kèm link affiliate.",
+  "solution": "Luồng 1 tự chấp nhận kết bạn, thêm vào nhóm, ghi log, báo admin. Luồng 2 lấy sản phẩm mới từ web thương hiệu thể thao, đổi sang link affiliate, đăng vào nhóm, chống trùng.",
+  "stack": [
+   "n8n",
+   "WhatsApp",
+   "Google Sheet",
+   "Telegram"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Lịch chạy",
+     "s": "1–2 lần/ngày"
+    },
+    {
+     "t": "Scraper",
+     "s": "lấy sản phẩm mới"
+    },
+    {
+     "t": "Affiliate",
+     "s": "đổi link tracking"
+    },
+    {
+     "t": "Nhóm cộng đồng",
+     "s": "ảnh + giá + link"
+    },
+    {
+     "t": "Google Sheet",
+     "s": "log, chống trùng"
+    }
+   ],
+   "labels": [
+    "kích hoạt",
+    "dữ liệu SP",
+    "tin đăng",
+    "đã đăng"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "chatbot-fanpage-instagram-luu-khach",
+  "title": "Chatbot Fanpage và Instagram lưu khách vào Sheet",
+  "category": "facebook-chatbot",
+  "period": "2025-10",
+  "problem": "Cần trả lời tin nhắn trên Fanpage và Instagram theo giọng thương hiệu, đồng thời gom thông tin khách.",
+  "solution": "Dựng chatbot với phong cách và kịch bản tùy chỉnh theo thương hiệu; khi khách để lại thông tin, bot tự chuyển vào Google Sheet.",
+  "stack": [
+   "Facebook Page",
+   "Messenger",
+   "Instagram",
+   "Google Sheet"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Khách nhắn tin",
+     "s": "Fanpage / Instagram"
+    },
+    {
+     "t": "Chatbot",
+     "s": "trả lời theo kịch bản"
+    },
+    {
+     "t": "Lọc thông tin",
+     "s": "tên, liên hệ"
+    },
+    {
+     "t": "Google Sheet",
+     "s": "lưu khách tiềm năng"
+    }
+   ],
+   "labels": [
+    "tin nhắn",
+    "hội thoại",
+    "thông tin KH"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "thong-bao-va-bao-cao-cong-no-tu-nhanh-vn",
+  "title": "Thông báo và báo cáo công nợ tự động từ Nhanh.vn",
+  "category": "notification",
+  "period": "2025-10",
+  "problem": "Phải nhắc nhân viên về công nợ nhiều lần, và cần biết ngay khi có sản phẩm mới, đơn sỉ mới hoặc tồn kho biến động.",
+  "solution": "Luồng 1 gửi thông báo sản phẩm mới, đơn sỉ, cảnh báo tồn kho vào nhóm Lark theo chủ đề và Zalo. Luồng 2 gửi báo cáo công nợ, bút toán, đơn hàng theo lịch hoặc khi bấm chạy.",
+  "stack": [
+   "Nhanh.vn",
+   "Larksuite",
+   "Zalo"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Nhanh.vn API",
+     "s": "đơn, SP, tồn kho"
+    },
+    {
+     "t": "Phân loại",
+     "s": "sự kiện / báo cáo"
+    },
+    {
+     "t": "Tổng hợp số",
+     "s": "kèm link chi tiết"
+    },
+    {
+     "t": "Lark / Zalo",
+     "s": "gửi theo chủ đề"
+    }
+   ],
+   "labels": [
+    "dữ liệu",
+    "theo lịch",
+    "tin nhắn"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "cao-du-lieu-xuat-nhap-khau-theo-ma-hs",
+  "title": "Cào dữ liệu giao dịch xuất nhập khẩu theo mã HS",
+  "category": "scraping",
+  "period": "2025-11",
+  "problem": "Cần dữ liệu giao dịch XNK 5 năm cho khoảng 16.000 mã HS từ một trang dữ liệu có OTP và chỉ cho 1 thiết bị đăng nhập.",
+  "solution": "Crawl theo từng mã HS cho cả nhập và xuất khẩu, duy trì phiên đăng nhập bằng cookie/session, lưu vào database và xuất Google Sheet theo đợt hoặc theo mã.",
+  "stack": [
+   "Crawler",
+   "Database",
+   "Google Sheet"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Danh mục HS",
+     "s": "~16.000 mã"
+    },
+    {
+     "t": "Giữ phiên",
+     "s": "cookie / session"
+    },
+    {
+     "t": "Crawler",
+     "s": "nhập & xuất khẩu"
+    },
+    {
+     "t": "Database",
+     "s": "lưu giao dịch"
+    },
+    {
+     "t": "Google Sheet",
+     "s": "xuất theo mã HS"
+    }
+   ],
+   "labels": [
+    "mã HS",
+    "đã đăng nhập",
+    "giao dịch",
+    "khi cần"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "app-crm-spa-lich-hen-zalo-oa",
+  "title": "App CRM spa: lịch hẹn, liệu trình, xác nhận qua Zalo OA",
+  "category": "web-app",
+  "period": "2025-11",
+  "problem": "Lịch hẹn và buổi điều trị của spa chưa liên kết, phân quyền chưa rõ, khách hay quên hoặc đổi lịch.",
+  "solution": "Liên kết 1-1 lịch hẹn với buổi điều trị, tự tạo buổi kế tiếp; phân quyền 3 vai trò theo menu; xuất Excel; gửi link xác nhận/dời lịch qua Zalo OA trước 2 ngày.",
+  "stack": [
+   "Web app",
+   "Database",
+   "Zalo OA",
+   "Excel"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Lịch hẹn",
+     "s": "gắn buổi điều trị"
+    },
+    {
+     "t": "Còn 2 ngày",
+     "s": "quét lịch"
+    },
+    {
+     "t": "Zalo OA",
+     "s": "gửi link xác nhận"
+    },
+    {
+     "t": "Khách chọn",
+     "s": "xác nhận / dời"
+    },
+    {
+     "t": "Database",
+     "s": "cập nhật trạng thái"
+    }
+   ],
+   "labels": [
+    "đến hạn",
+    "tin nhắn",
+    "mở link",
+    "lưu lại"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "theo-doi-san-pham-doi-thu-tiktok-shop",
+  "title": "Theo dõi sản phẩm mới của đối thủ trên TikTok Shop",
+  "category": "scraping",
+  "period": "2026-03",
+  "problem": "Cần nắm sản phẩm mới của khoảng 10 shop đối thủ trên TikTok Shop mà không phải xem tay.",
+  "solution": "Gọi API cào dữ liệu cho từng shop đối thủ, lấy tên, giá, lượt bán, link video, thời gian tạo của sản phẩm mới và ghi vào Google Sheet.",
+  "stack": [
+   "TikTok Shop",
+   "Scraping API",
+   "Google Sheet"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Danh sách shop",
+     "s": "10 đối thủ"
+    },
+    {
+     "t": "Scraping API",
+     "s": "lấy sản phẩm"
+    },
+    {
+     "t": "Lọc SP mới",
+     "s": "theo thời gian tạo"
+    },
+    {
+     "t": "Google Sheet",
+     "s": "tên, giá, lượt bán"
+    }
+   ],
+   "labels": [
+    "tài khoản",
+    "dữ liệu SP",
+    "SP mới"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "so-cai-don-hang-shopee-tiktok-shop",
+  "title": "Sổ cái đơn hàng, doanh thu Shopee và TikTok Shop",
+  "category": "sheet-report",
+  "period": "2025-12",
+  "problem": "Kế toán cần dữ liệu đơn hàng, income, ví từ Shopee và TikTok Shop liền mạch theo ngày cho từng nhãn hàng để đối soát.",
+  "solution": "Tự tải báo cáo Đơn hàng, Income, Wallet từ hai sàn, lưu file gốc trên Google Drive, chuẩn hóa và nối thành sổ cái theo nhãn hàng, cập nhật hằng ngày vào Google Sheet.",
+  "stack": [
+   "Shopee",
+   "TikTok Shop",
+   "Google Drive",
+   "Google Sheet"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Shopee/TikTok",
+     "s": "đơn, income, ví"
+    },
+    {
+     "t": "Google Drive",
+     "s": "lưu file gốc"
+    },
+    {
+     "t": "Chuẩn hóa",
+     "s": "gộp theo nhãn hàng"
+    },
+    {
+     "t": "Sổ cái",
+     "s": "nối liền theo ngày"
+    },
+    {
+     "t": "Google Sheet",
+     "s": "phục vụ đối soát"
+    }
+   ],
+   "labels": [
+    "file tải về",
+    "dữ liệu thô",
+    "bản ghi mới",
+    "đồng bộ"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "video-douyin-viet-lai-caption-dang-fanpage",
+  "title": "Lấy video Douyin, viết lại caption, đăng Fanpage",
+  "category": "social-autopost",
+  "period": "2025-11",
+  "problem": "Cần đăng đều video từ các kênh Douyin chọn sẵn lên Fanpage với caption riêng mà không làm thủ công.",
+  "solution": "Mỗi 30 phút lấy 5 video mới qua API, bỏ video đã xử lý theo ID, AI viết lại caption theo system prompt, đăng lên 2 Fanpage với độ trễ ngẫu nhiên, ghi log vào Google Sheet.",
+  "stack": [
+   "Douyin API",
+   "AI",
+   "Facebook Page",
+   "Google Sheet"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Douyin API",
+     "s": "5 video mới"
+    },
+    {
+     "t": "Lọc trùng",
+     "s": "theo video ID"
+    },
+    {
+     "t": "AI",
+     "s": "viết lại caption"
+    },
+    {
+     "t": "Fanpage",
+     "s": "đăng, delay 1–5p"
+    },
+    {
+     "t": "Google Sheet",
+     "s": "log trạng thái"
+    }
+   ],
+   "labels": [
+    "video",
+    "video mới",
+    "caption",
+    "kết quả"
+   ],
+   "loop": "mỗi 30 phút"
+  }
+ },
+ {
+  "slug": "tim-va-tai-anh-ve-google-drive",
+  "title": "Tìm ảnh qua Google và tải ảnh từ URL về Google Drive",
+  "category": "scraping",
+  "period": "2025-11",
+  "problem": "Cần gom ảnh nhanh: tìm theo từ khóa hoặc lấy toàn bộ ảnh của một trang web, lưu gọn vào Drive.",
+  "solution": "Hai workflow n8n điều khiển bằng Google Sheet: một tìm ảnh qua Google Search API (Serper) rồi lưu Drive, một tải toàn bộ ảnh từ URL trang web về Drive.",
+  "stack": [
+   "n8n",
+   "Serper",
+   "Google Sheet",
+   "Google Drive"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Google Sheet",
+     "s": "từ khóa hoặc URL"
+    },
+    {
+     "t": "n8n",
+     "s": "chọn luồng xử lý"
+    },
+    {
+     "t": "Tìm / tải ảnh",
+     "s": "Serper hoặc trang web"
+    },
+    {
+     "t": "Google Drive",
+     "s": "lưu ảnh"
+    }
+   ],
+   "labels": [
+    "yêu cầu",
+    "truy vấn",
+    "file ảnh"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "chatbot-zalo-ca-nhan-tu-van-tu-sheet",
+  "title": "Chatbot Zalo cá nhân tư vấn từ dữ liệu Google Sheet",
+  "category": "zalo-chatbot",
+  "period": "2026-03",
+  "problem": "Cần trả lời tư vấn khách trên Zalo cá nhân dựa trên dữ liệu đang quản lý trong Google Sheet.",
+  "solution": "Triển khai chatbot Zalo cá nhân đọc dữ liệu từ Google Sheet để soạn câu trả lời tư vấn dạng văn bản.",
+  "stack": [
+   "Zalo cá nhân",
+   "Google Sheet"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Khách nhắn",
+     "s": "Zalo cá nhân"
+    },
+    {
+     "t": "Chatbot",
+     "s": "hiểu câu hỏi"
+    },
+    {
+     "t": "Google Sheet",
+     "s": "tra dữ liệu"
+    },
+    {
+     "t": "Trả lời",
+     "s": "văn bản tư vấn"
+    }
+   ],
+   "labels": [
+    "tin nhắn",
+    "truy vấn",
+    "dữ liệu"
+   ],
+   "loop": "gửi lại khách"
+  }
+ },
+ {
+  "slug": "chatbot-tu-van-san-pham-shopify-fanpage",
+  "title": "Chatbot tư vấn sản phẩm trên web Shopify và Fanpage",
+  "category": "facebook-chatbot",
+  "period": "2026-03",
+  "problem": "Cần tư vấn sản phẩm tự động trên website và Fanpage, kèm ảnh, link, và lưu lại thông tin khách.",
+  "solution": "Chatbot lấy dữ liệu sản phẩm từ Google Sheet, trả về ảnh, link và nội dung tư vấn; tự lưu tên, địa chỉ, SĐT, sản phẩm quan tâm; nhúng vào web Shopify.",
+  "stack": [
+   "Shopify",
+   "Messenger",
+   "Google Sheet",
+   "AI"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Khách hỏi",
+     "s": "web / Fanpage"
+    },
+    {
+     "t": "Chatbot AI",
+     "s": "hiểu nhu cầu"
+    },
+    {
+     "t": "Google Sheet",
+     "s": "tên, giá, cách dùng"
+    },
+    {
+     "t": "Trả lời",
+     "s": "ảnh + link + text"
+    },
+    {
+     "t": "Lưu khách",
+     "s": "tên, SĐT, quan tâm"
+    }
+   ],
+   "labels": [
+    "câu hỏi",
+    "tra cứu",
+    "dữ liệu SP",
+    "thông tin KH"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "extension-lay-chi-so-kenh-youtube",
+  "title": "Extension lấy chỉ số kênh từ Socialblade và Viewstats",
+  "category": "scraping",
+  "period": "2025-11",
+  "problem": "Cần lấy số liệu thống kê kênh từ Socialblade và Viewstats thay vì tra tay từng kênh.",
+  "solution": "Chrome extension nhận link kênh, tự điền lên Socialblade và Viewstats rồi cào dữ liệu thống kê về.",
+  "stack": [
+   "Chrome extension",
+   "Socialblade",
+   "Viewstats",
+   "YouTube"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Link kênh",
+     "s": "đầu vào"
+    },
+    {
+     "t": "Extension",
+     "s": "tự điền tra cứu"
+    },
+    {
+     "t": "2 nền tảng",
+     "s": "Socialblade, Viewstats"
+    },
+    {
+     "t": "Dữ liệu kênh",
+     "s": "cào về"
+    }
+   ],
+   "labels": [
+    "URL kênh",
+    "tra cứu",
+    "số liệu"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "ket-noi-n8n-http-voi-kiotviet",
+  "title": "Hỗ trợ kết nối node HTTP n8n với KiotViet",
+  "category": "n8n-support",
+  "period": "2025-11",
+  "problem": "Cần gọi API KiotViet từ n8n nhưng chưa cấu hình được node HTTP Request.",
+  "solution": "Hướng dẫn và hỗ trợ cấu hình node HTTP trong n8n để kết nối và gọi API KiotViet.",
+  "stack": [
+   "n8n",
+   "KiotViet"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "n8n",
+     "s": "node HTTP Request"
+    },
+    {
+     "t": "Xác thực",
+     "s": "cấu hình kết nối"
+    },
+    {
+     "t": "KiotViet API",
+     "s": "trả dữ liệu"
+    }
+   ],
+   "labels": [
+    "cấu hình",
+    "request"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "nang-cap-chatbot-ban-tham-chuyen-sale",
+  "title": "Nâng cấp chatbot bán thảm: bám khách, lọc khách sỉ",
+  "category": "ai-agent",
+  "period": "2026-03",
+  "problem": "Chatbot bán thảm cần chăm khách đơn lớn, ngừng gợi ý sau khi chốt và chuyển khách sỉ hoặc câu hỏi ngoài dữ liệu cho sale.",
+  "solution": "Nhắn lại sau 10 phút im lặng với đơn giá trị cao, dừng tư vấn sau chốt đơn, nhận diện khách sỉ theo từ khóa và lịch sử chat, thu tên/SĐT và chia ngẫu nhiên cho sale.",
+  "stack": [
+   "AI",
+   "Database"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Tin khách",
+     "s": "hội thoại"
+    },
+    {
+     "t": "Phân loại",
+     "s": "lẻ / sỉ / đã chốt"
+    },
+    {
+     "t": "Chatbot",
+     "s": "tư vấn từ database"
+    },
+    {
+     "t": "Chuyển sale",
+     "s": "khách sỉ, SP lạ"
+    }
+   ],
+   "labels": [
+    "tin nhắn",
+    "khách lẻ",
+    "SP ngoài DB"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "thu-trai-tham-ai-wordpress",
+  "title": "Tính năng thử trải thảm bằng AI trên WordPress",
+  "category": "ai-content",
+  "period": "2026-03",
+  "problem": "Khách mua thảm khó hình dung thảm khi đặt trong phòng của mình trước khi quyết định mua.",
+  "solution": "Shortcode/plugin WordPress cho tải ảnh phòng và ảnh thảm, Gemini ghép thảm vào sàn theo phối cảnh, ánh sáng; xem trước, tải ảnh; giới hạn 3 lần/ngày.",
+  "stack": [
+   "WordPress",
+   "Gemini"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Tải ảnh",
+     "s": "phòng + thảm"
+    },
+    {
+     "t": "Kiểm tra",
+     "s": "định dạng, 3 lần/ngày"
+    },
+    {
+     "t": "Gemini",
+     "s": "ghép thảm lên sàn"
+    },
+    {
+     "t": "Xem trước",
+     "s": "tải ảnh kết quả"
+    }
+   ],
+   "labels": [
+    "2 ảnh",
+    "hợp lệ",
+    "ảnh ghép"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "trien-khai-ung-dung-html-len-vercel",
+  "title": "Triển khai ứng dụng HTML lên Vercel",
+  "category": "web-app",
+  "period": "2026-06",
+  "problem": "Cần đưa một ứng dụng HTML có sẵn từ máy cá nhân lên môi trường trực tuyến.",
+  "solution": "Chạy thử ứng dụng ở môi trường local rồi triển khai lên Vercel để truy cập qua trình duyệt.",
+  "stack": [
+   "HTML",
+   "Vercel"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Mã HTML",
+     "s": "ứng dụng có sẵn"
+    },
+    {
+     "t": "Chạy local",
+     "s": "kiểm tra hoạt động"
+    },
+    {
+     "t": "Vercel",
+     "s": "triển khai trực tuyến"
+    }
+   ],
+   "labels": [
+    "kiểm thử",
+    "deploy"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "cao-du-lieu-ngan-hang",
+  "title": "Cào dữ liệu ngân hàng",
+  "category": "scraping",
+  "period": "2026-06",
+  "problem": "Cần thu thập dữ liệu từ nguồn ngân hàng mà không phải chép tay.",
+  "solution": "Công cụ tự động cào dữ liệu từ nguồn ngân hàng và xuất ra dạng có cấu trúc để sử dụng tiếp.",
+  "stack": [
+   "Web scraping",
+   "Xử lý dữ liệu"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Nguồn dữ liệu",
+     "s": "trang ngân hàng"
+    },
+    {
+     "t": "Cào dữ liệu",
+     "s": "tự động"
+    },
+    {
+     "t": "Dữ liệu sạch",
+     "s": "dạng có cấu trúc"
+    }
+   ],
+   "labels": [
+    "truy cập",
+    "chuẩn hóa"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "cap-nhat-cong-cu-tu-dong-threads",
+  "title": "Cập nhật công cụ tự động cho Threads",
+  "category": "social-autopost",
+  "period": "2026-04",
+  "problem": "Công cụ tự động trên Threads đang dùng cần được cập nhật để tiếp tục vận hành.",
+  "solution": "Rà soát và cập nhật công cụ hiện có để tiếp tục chạy trên Threads.",
+  "stack": [
+   "Threads",
+   "Tự động hóa"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Công cụ cũ",
+     "s": "đang vận hành"
+    },
+    {
+     "t": "Cập nhật",
+     "s": "sửa và kiểm thử"
+    },
+    {
+     "t": "Threads",
+     "s": "vận hành tiếp"
+    }
+   ],
+   "labels": [
+    "rà soát",
+    "triển khai"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "website-phat-nhac-cho-co-so-dich-vu",
+  "title": "Website phát nhạc cho cơ sở dịch vụ",
+  "category": "web-app",
+  "period": "2026-03",
+  "problem": "Cơ sở dịch vụ cần một website nhạc riêng để phục vụ khách.",
+  "solution": "Phát triển website nhạc cho cơ sở dịch vụ, nghe trực tiếp trên trình duyệt.",
+  "stack": [
+   "Website",
+   "Trình phát nhạc"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Thư viện nhạc",
+     "s": "bài hát được chọn"
+    },
+    {
+     "t": "Website",
+     "s": "giao diện phát nhạc"
+    },
+    {
+     "t": "Khách hàng",
+     "s": "nghe trên trình duyệt"
+    }
+   ],
+   "labels": [
+    "đưa lên",
+    "truy cập"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "chinh-sua-giao-dien-wordpress",
+  "title": "Chỉnh sửa giao diện website WordPress",
+  "category": "web-app",
+  "period": "2026-03",
+  "problem": "Website WordPress cần chỉnh sửa giao diện và thông tin theo yêu cầu mới.",
+  "solution": "Cập nhật giao diện và nội dung website WordPress theo yêu cầu.",
+  "stack": [
+   "WordPress",
+   "Theme/CSS"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Yêu cầu",
+     "s": "thay đổi giao diện"
+    },
+    {
+     "t": "WordPress",
+     "s": "chỉnh theme, nội dung"
+    },
+    {
+     "t": "Bàn giao",
+     "s": "kiểm tra hiển thị"
+    }
+   ],
+   "labels": [
+    "phân tích",
+    "kiểm thử"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "ung-dung-tao-video-ai",
+  "title": "Ứng dụng tạo video bằng AI",
+  "category": "ai-content",
+  "period": "2026-03",
+  "problem": "Cần một ứng dụng giúp tạo video nhanh với sự hỗ trợ của AI.",
+  "solution": "Xây dựng ứng dụng tạo video bằng AI từ yêu cầu của người dùng.",
+  "stack": [
+   "Ứng dụng",
+   "AI tạo video"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Người dùng",
+     "s": "nhập yêu cầu"
+    },
+    {
+     "t": "AI",
+     "s": "tạo video"
+    },
+    {
+     "t": "Kết quả",
+     "s": "xem và tải video"
+    }
+   ],
+   "labels": [
+    "gửi",
+    "trả về"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "tu-dong-len-chien-dich-quang-cao-facebook",
+  "title": "Tự động lên chiến dịch quảng cáo Facebook",
+  "category": "social-autopost",
+  "period": "2026-03",
+  "problem": "Lên chiến dịch quảng cáo Facebook và tính chi phí từng chiến dịch thủ công tốn thời gian.",
+  "solution": "Công cụ tự động tạo chiến dịch quảng cáo Facebook và tính chi phí theo từng chiến dịch.",
+  "stack": [
+   "Facebook Ads",
+   "Tự động hóa"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Cấu hình",
+     "s": "thông tin chiến dịch"
+    },
+    {
+     "t": "Facebook Ads",
+     "s": "tạo chiến dịch"
+    },
+    {
+     "t": "Tính chi phí",
+     "s": "theo từng chiến dịch"
+    }
+   ],
+   "labels": [
+    "tự động",
+    "số liệu"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "phan-mem-ban-hang-quan-ly-kho-nganh-nuoi-tom",
+  "title": "Phần mềm bán hàng & quản lý kho cho ngành nuôi tôm",
+  "category": "order-inventory",
+  "period": "2026-05",
+  "status": "upcoming",
+  "problem": "Doanh nghiệp bán vật tư cho người nuôi tôm quản lý hàng hóa, công nợ và thông tin ao nuôi của khách rời rạc, khó theo dõi bán hàng.",
+  "solution": "Web app gồm hàng hóa, kiểm kho, nhập/trả hàng nhà cung cấp, bán hàng – hóa đơn, công nợ, sổ quỹ, phân quyền; hồ sơ khách lưu chỉ số FCR, lượng cám và lịch thăm ao.",
+  "stack": [
+   "Web app",
+   "Cơ sở dữ liệu",
+   "Phân quyền theo vai trò"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Nhập hàng",
+     "s": "từ nhà cung cấp"
+    },
+    {
+     "t": "Kho",
+     "s": "tồn, kiểm kê, xuất hủy"
+    },
+    {
+     "t": "Bán hàng",
+     "s": "hóa đơn, công nợ khách"
+    },
+    {
+     "t": "Khách nuôi tôm",
+     "s": "FCR, cám, thăm ao"
+    },
+    {
+     "t": "Báo cáo",
+     "s": "doanh số, sổ quỹ"
+    }
+   ],
+   "labels": [
+    "nhập kho",
+    "xuất bán",
+    "ghi nhận",
+    "tổng hợp"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "tu-dong-tao-van-don-va-don-nhap-kiotviet",
+  "title": "Tự động tạo vận đơn và đơn nháp KiotViet từ Google Sheet",
+  "category": "order-inventory",
+  "period": "2026-06",
+  "status": "in-progress",
+  "problem": "Nhân viên kiểm tra đơn, tạo vận đơn và đơn bán thủ công từ Google Sheet, dễ sót dòng và ghi nhầm mã vận đơn.",
+  "solution": "Hệ thống đọc đơn từ Sheet, kiểm 5 điều kiện hợp lệ, tạo vận đơn qua hãng vận chuyển và ghi mã về Sheet; đơn có IMEI hợp lệ được tạo đơn nháp trên KiotViet.",
+  "stack": [
+   "Google Sheet",
+   "KiotViet API",
+   "API vận chuyển"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Google Sheet",
+     "s": "nhân viên nhập đơn"
+    },
+    {
+     "t": "Kiểm tra",
+     "s": "5 điều kiện, IMEI"
+    },
+    {
+     "t": "Vận chuyển",
+     "s": "tạo vận đơn tự động"
+    },
+    {
+     "t": "KiotViet",
+     "s": "tạo đơn nháp"
+    },
+    {
+     "t": "Google Sheet",
+     "s": "ghi mã, trạng thái"
+    }
+   ],
+   "labels": [
+    "đơn mới",
+    "hợp lệ",
+    "IMEI khớp",
+    "trả kết quả"
+   ],
+   "loop": "lỗi ghi về Sheet"
+  }
+ },
+ {
+  "slug": "website-gioi-thieu-va-ban-dac-san-ca-phe",
+  "title": "Website giới thiệu và bán đặc sản cà phê",
+  "category": "web-app",
+  "period": "2026-07",
+  "status": "in-progress",
+  "problem": "Thương hiệu cà phê đặc sản cần một nền tảng duy nhất để giới thiệu, bán hàng online và thu thập dữ liệu khách hàng cho marketing.",
+  "solution": "Website gồm landing page thương hiệu, giỏ hàng – đặt hàng, tin tức, vòng tròn hương vị tương tác ghi nhận sở thích, và trang admin quản lý sản phẩm, bài viết, đơn hàng.",
+  "stack": [
+   "Web app",
+   "Admin CMS",
+   "Cơ sở dữ liệu"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Khách truy cập",
+     "s": "landing, tin tức"
+    },
+    {
+     "t": "Vòng hương vị",
+     "s": "khám phá, lưu sở thích"
+    },
+    {
+     "t": "Giỏ hàng",
+     "s": "thêm sản phẩm, đặt"
+    },
+    {
+     "t": "Admin",
+     "s": "đơn, form, sở thích"
+    }
+   ],
+   "labels": [
+    "khám phá",
+    "chọn mua",
+    "lưu đơn"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "bot-giam-sat-tin-nhan-zalo-canh-bao-telegram",
+  "title": "Bot giám sát hội thoại Zalo, cảnh báo qua Telegram",
+  "category": "notification",
+  "period": "2026-06",
+  "status": "upcoming",
+  "problem": "Quản lý tuyển sinh lao động khó phát hiện khách bị bỏ sót, hồ sơ chưa chuyển vào nhóm nội bộ hoặc nhân viên chậm liên hệ.",
+  "solution": "Bot theo dõi Zalo cá nhân và nhóm nội bộ theo thời gian thực, gửi cảnh báo Telegram theo ngưỡng thời gian, tự ngừng nhắc khi đã xử lý và gửi báo cáo cuối ngày.",
+  "stack": [
+   "Zalo",
+   "Telegram"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Zalo",
+     "s": "cá nhân + nhóm nội bộ"
+    },
+    {
+     "t": "Bot",
+     "s": "theo dõi tin nhắn"
+    },
+    {
+     "t": "Bộ đếm giờ",
+     "s": "chưa phản hồi/chuyển"
+    },
+    {
+     "t": "Telegram",
+     "s": "cảnh báo, báo cáo ngày"
+    }
+   ],
+   "labels": [
+    "tin mới",
+    "đối chiếu",
+    "quá hạn"
+   ],
+   "loop": "đã xử lý → dừng"
+  }
+ },
+ {
+  "slug": "thu-thap-hoc-vien-va-dang-tin-tuyen-dung",
+  "title": "Tự động thu thập học viên và đăng tin tuyển dụng pháp chế",
+  "category": "social-autopost",
+  "period": "2026-08",
+  "status": "upcoming",
+  "problem": "Dữ liệu học viên từ landing page, Facebook phải gom tay; tin tuyển dụng pháp chế rải rác nhiều nguồn, tổng hợp và đăng bài tốn công.",
+  "solution": "Luồng 1 gom học viên vào Google Sheets theo tháng, đánh dấu trùng, báo Telegram. Luồng 2 cào tin từ nhóm Facebook, AI lọc, chuẩn hóa và đăng bài tổng hợp theo lịch.",
+  "stack": [
+   "Google Sheets",
+   "Facebook",
+   "AI (LLM)",
+   "Telegram"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Nguồn tin",
+     "s": "Group FB và nguồn khác"
+    },
+    {
+     "t": "AI",
+     "s": "lọc tin pháp chế"
+    },
+    {
+     "t": "Lọc trùng",
+     "s": "giữ bản đầy đủ hơn"
+    },
+    {
+     "t": "AI",
+     "s": "chuẩn hóa theo mẫu"
+    },
+    {
+     "t": "Fanpage/Group",
+     "s": "đăng bài theo lịch"
+    }
+   ],
+   "labels": [
+    "cào tin",
+    "trích xuất",
+    "gộp bài",
+    "đăng tự động"
+   ],
+   "loop": "lỗi → Telegram"
+  }
+ },
+ {
+  "slug": "tu-dong-luan-giai-la-so-tu-vi-bang-ai",
+  "title": "Tự động luận giải lá số tử vi bằng AI",
+  "category": "ai-content",
+  "period": "2026-05",
+  "status": "in-progress",
+  "problem": "Lập lá số, phân tích và soạn bản luận giải cho từng khách làm thủ công, tốn thời gian và khó đồng nhất theo từng gói dịch vụ.",
+  "solution": "Hệ thống đọc thông tin khách từ Sheet, dùng trình duyệt tự động lấy ảnh lá số, Gemini phân tích ảnh, Claude biên soạn bản luận giải ra Google Docs để người dùng duyệt.",
+  "stack": [
+   "Google Sheet",
+   "Browser automation",
+   "Gemini API",
+   "Claude API",
+   "Google Docs"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Google Sheet",
+     "s": "thông tin khách"
+    },
+    {
+     "t": "Trình duyệt",
+     "s": "lập lá số, chụp ảnh"
+    },
+    {
+     "t": "AI (Gemini)",
+     "s": "đọc ảnh lá số"
+    },
+    {
+     "t": "AI (Claude)",
+     "s": "soạn theo mẫu gói"
+    },
+    {
+     "t": "Google Docs",
+     "s": "người dùng sửa, duyệt"
+    }
+   ],
+   "labels": [
+    "điền form",
+    "ảnh lá số",
+    "phân tích",
+    "xuất file"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "ai-agent-hermes-bao-cao-cong-trinh-hoi-gia",
+  "title": "AI agent Hermes: kiểm ảnh công trình, hỏi giá nhà cung cấp",
+  "category": "ai-agent",
+  "period": "2026-07",
+  "status": "upcoming",
+  "problem": "Quản lý phải tự soát ảnh báo cáo của kỹ sư trong nhiều nhóm Zalo và tự gửi, theo dõi email hỏi giá nhà cung cấp hằng ngày.",
+  "solution": "Bot 1 quét ảnh báo cáo trong nhóm Zalo lúc 17h/20h, OCR kiểm 4 yếu tố, cập nhật Sheet và nhắc người thiếu. Bot 2 gửi email hỏi giá, AI trích báo giá từ file đính kèm vào Sheet.",
+  "stack": [
+   "Hermes",
+   "Zalo",
+   "OCR",
+   "Google Sheets",
+   "Telegram"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Nhóm Zalo",
+     "s": "ảnh \"BÁO CÁO NGÀY\""
+    },
+    {
+     "t": "Hermes agent",
+     "s": "quét lúc 17h và 20h"
+    },
+    {
+     "t": "OCR",
+     "s": "đủ 4 yếu tố bắt buộc"
+    },
+    {
+     "t": "Google Sheet",
+     "s": "đúng giờ/muộn/thiếu"
+    },
+    {
+     "t": "Zalo, Telegram",
+     "s": "nhắc nhở, báo cáo ngày"
+    }
+   ],
+   "labels": [
+    "lọc ảnh",
+    "kiểm tra",
+    "cập nhật",
+    "tổng hợp"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "sua-loi-app-chay-android-ios",
+  "title": "Sửa lỗi app tự viết để chạy ổn trên Android và iOS",
+  "category": "web-app",
+  "period": "2026-01",
+  "status": "in-progress",
+  "problem": "App được dựng nhanh bằng AI (vibe-code) còn nhiều lỗi, chưa chạy được ổn định trên cả Android lẫn iOS.",
+  "solution": "Rà soát và sửa lỗi mã nguồn hiện có, sau đó build bản APK và bản iOS chạy không lỗi để sẵn sàng đưa lên store.",
+  "stack": [
+   "Android",
+   "iOS",
+   "APK build"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Mã nguồn cũ",
+     "s": "app vibe-code còn lỗi"
+    },
+    {
+     "t": "Rà soát",
+     "s": "tìm và sửa từng lỗi"
+    },
+    {
+     "t": "Kiểm thử",
+     "s": "chạy thử 2 nền tảng"
+    },
+    {
+     "t": "Build",
+     "s": "xuất bản APK và iOS"
+    }
+   ],
+   "labels": [
+    "phân tích",
+    "fix bug",
+    "đạt yêu cầu"
+   ],
+   "loop": "còn lỗi thì sửa"
+  }
+ },
+ {
+  "slug": "nang-cap-nen-tang-san-xuat-video-ai",
+  "title": "Nền tảng sản xuất video AI theo storyboard",
+  "category": "ai-content",
+  "period": "2026-01",
+  "problem": "Người dùng cần tạo video AI theo từng phân cảnh nhưng khó xem trước, chỉnh sửa và ghép cảnh thành video hoàn chỉnh.",
+  "solution": "Storyboard hiển thị từng scene, gọi API Kling/Veo 3.1 sinh video, ghép tự động thành video cuối; bổ sung thanh toán, affiliate và module khóa học/sản phẩm số.",
+  "stack": [
+   "Kling API",
+   "Veo 3.1",
+   "Storyboard UI",
+   "Cổng thanh toán"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Kịch bản",
+     "s": "chia thành các scene"
+    },
+    {
+     "t": "Storyboard",
+     "s": "xem text/ảnh từng cảnh"
+    },
+    {
+     "t": "AI video",
+     "s": "Kling/Veo sinh cảnh"
+    },
+    {
+     "t": "Ghép video",
+     "s": "nối scene, tải xuống"
+    },
+    {
+     "t": "Thương mại",
+     "s": "thanh toán, affiliate"
+    }
+   ],
+   "labels": [
+    "tách cảnh",
+    "gửi prompt",
+    "nhận clip",
+    "bán gói"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "ai-tu-van-va-kiem-thu-chien-thuat-trade",
+  "title": "AI tư vấn, backtest và thực thi chiến thuật giao dịch",
+  "category": "ai-agent",
+  "period": "2026-04",
+  "status": "in-progress",
+  "problem": "Nhà giao dịch muốn dựng chiến thuật từ chỉ báo kỹ thuật, kiểm thử trên dữ liệu quá khứ và vào lệnh có quản lý rủi ro.",
+  "solution": "Đã có chatbot AI dựng chiến thuật từ dữ liệu sàn và đếm tín hiệu quá khứ; giai đoạn 2 đang làm vào lệnh tự động trên OKX, quản lý rủi ro, dashboard và báo Telegram.",
+  "stack": [
+   "Binance/OKX API",
+   "TradingView",
+   "AI chatbot",
+   "Telegram"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Dữ liệu sàn",
+     "s": "Binance, OKX, TV"
+    },
+    {
+     "t": "Chỉ báo",
+     "s": "tính chỉ báo kỹ thuật"
+    },
+    {
+     "t": "AI chatbot",
+     "s": "tư vấn chiến thuật"
+    },
+    {
+     "t": "Backtest",
+     "s": "đếm tín hiệu quá khứ"
+    },
+    {
+     "t": "Vào lệnh",
+     "s": "OKX + quản lý rủi ro"
+    },
+    {
+     "t": "Dashboard",
+     "s": "theo dõi, báo Telegram"
+    }
+   ],
+   "labels": [
+    "nến giá",
+    "tín hiệu",
+    "chiến thuật",
+    "lọc rủi ro",
+    "kết quả"
+   ],
+   "loop": "AI gợi ý tối ưu"
+  }
+ },
+ {
+  "slug": "quan-ly-don-hang-cong-no-chatbot-zalo",
+  "title": "Quản lý đơn hàng, công nợ kèm chatbot Zalo",
+  "category": "order-inventory",
+  "period": "2026-03",
+  "status": "in-progress",
+  "problem": "Doanh nghiệp sản xuất chai lọ nhựa nhận đơn qua tin nhắn Zalo, theo dõi đơn, giá nhập và công nợ khách/nhà cung cấp thủ công.",
+  "solution": "Hệ thống ghi nhận đơn từ tin nhắn Zalo, quản lý sản phẩm, giá theo nhà cung cấp và công nợ; chatbot AI nhắc tiến độ giao hàng và báo cáo doanh thu, lợi nhuận.",
+  "stack": [
+   "Zalo",
+   "AI chatbot",
+   "Web app",
+   "Database"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Tin Zalo",
+     "s": "khách nhắn đặt hàng"
+    },
+    {
+     "t": "AI",
+     "s": "đọc tin, tạo đơn"
+    },
+    {
+     "t": "Đơn & công nợ",
+     "s": "trạng thái, thanh toán"
+    },
+    {
+     "t": "Chatbot",
+     "s": "nhắc việc, giao hàng"
+    },
+    {
+     "t": "Báo cáo",
+     "s": "doanh thu, lợi nhuận"
+    }
+   ],
+   "labels": [
+    "nội dung",
+    "ghi đơn",
+    "mốc hẹn",
+    "tổng hợp"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "cms-doi-soat-doanh-thu-kenh-koc",
+  "title": "CMS đối soát doanh thu và theo dõi kênh KOC",
+  "category": "web-app",
+  "period": "2026-02",
+  "problem": "Đơn vị quản lý mạng lưới KOC tính chia doanh thu YouTube, thuế, tỷ giá và kiểm tra rủi ro tài khoản kiếm tiền bằng tay mỗi tháng.",
+  "solution": "CMS nhập doanh thu gốc, tự khấu trừ phí/thuế, chia doanh thu và quy đổi VND; kiểm tra Pub ID hằng tháng, gửi email đối soát và cảnh báo biến động MoM.",
+  "stack": [
+   "Web CMS",
+   "YouTube",
+   "AdSense",
+   "Email tự động"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Doanh thu",
+     "s": "nhập số liệu YouTube"
+    },
+    {
+     "t": "Tính toán",
+     "s": "thuế, phí, tỷ giá"
+    },
+    {
+     "t": "Kiểm Pub ID",
+     "s": "lệch thì bôi đỏ"
+    },
+    {
+     "t": "Email KOC",
+     "s": "gửi bảng đối soát"
+    },
+    {
+     "t": "Thống kê",
+     "s": "lịch sử, tăng trưởng"
+    }
+   ],
+   "labels": [
+    "dữ liệu gốc",
+    "kết quả",
+    "hợp lệ",
+    "lưu lịch sử"
+   ],
+   "loop": "chạy hằng tháng"
+  }
+ },
+ {
+  "slug": "workflow-cham-diem-tranh-bang-gemini",
+  "title": "Cập nhật workflow chấm điểm tranh bằng Gemini",
+  "category": "ai-agent",
+  "period": "2025-10",
+  "problem": "Quy trình chấm điểm tranh cần AI hỗ trợ chấm và workflow hiện có cần được cập nhật để chạy với Gemini.",
+  "solution": "Cấp key Gemini và cập nhật code workflow để AI tham gia chấm điểm tranh trong quy trình có sẵn.",
+  "stack": [
+   "Gemini API",
+   "Workflow tự động"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Bài dự thi",
+     "s": "ảnh tranh gửi vào"
+    },
+    {
+     "t": "AI (Gemini)",
+     "s": "đánh giá, chấm điểm"
+    },
+    {
+     "t": "Kết quả",
+     "s": "lưu điểm từng bài"
+    }
+   ],
+   "labels": [
+    "ảnh",
+    "điểm"
+   ],
+   "loop": null
+  }
+ },
+ {
+  "slug": "nang-cap-extension-cao-du-lieu-bang",
+  "title": "Nâng cấp extension cào dữ liệu dạng bảng",
+  "category": "scraping",
+  "period": "2025-12",
+  "problem": "Extension cào dữ liệu bị lệch cột khi trang nguồn đổi cấu trúc bảng, bị giới hạn số dòng và hay bị ngắt giữa chừng.",
+  "solution": "Sửa logic đọc bảng theo cấu trúc mới, bỏ giới hạn số dòng và cho tiến trình tải dữ liệu chạy liên tục không bị gián đoạn.",
+  "stack": [
+   "Chrome extension",
+   "JavaScript"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Trang nguồn",
+     "s": "bảng dữ liệu cần lấy"
+    },
+    {
+     "t": "Extension",
+     "s": "đọc đúng cột mới"
+    },
+    {
+     "t": "Tải dữ liệu",
+     "s": "không giới hạn dòng"
+    },
+    {
+     "t": "Xuất file",
+     "s": "dữ liệu khớp cột"
+    }
+   ],
+   "labels": [
+    "quét bảng",
+    "gom dòng",
+    "xuất"
+   ],
+   "loop": "sang trang tiếp"
+  }
+ },
+ {
+  "slug": "phan-tich-video-youtube-bang-ai-n8n",
+  "title": "Phân tích nội dung video YouTube bằng AI và n8n",
+  "category": "scraping",
+  "period": "2026-01",
+  "problem": "Cần nắm nhanh nội dung các video mới của những kênh YouTube được theo dõi mà không phải xem thủ công từng video.",
+  "solution": "Google Sheet gọi n8n qua webhook, n8n quét video mới của kênh, Gemini phân tích nội dung và ghi kết quả về đúng hàng, bỏ qua dòng đã có kết quả.",
+  "stack": [
+   "n8n",
+   "Google Sheet",
+   "Gemini",
+   "YouTube"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Google Sheet",
+     "s": "danh sách kênh"
+    },
+    {
+     "t": "n8n",
+     "s": "quét video mới"
+    },
+    {
+     "t": "AI (Gemini)",
+     "s": "phân tích nội dung"
+    },
+    {
+     "t": "Google Sheet",
+     "s": "ghi kết quả đúng hàng"
+    }
+   ],
+   "labels": [
+    "webhook",
+    "video mới",
+    "nhận xét"
+   ],
+   "loop": "bỏ dòng đã chạy"
+  }
+ },
+ {
+  "slug": "chatbot-web-tao-anh-phong-co-tham",
+  "title": "Chatbot web tạo ảnh phòng có đặt thảm bằng AI",
+  "category": "ai-content",
+  "period": "2025-12",
+  "problem": "Khách mua thảm khó hình dung tấm thảm sẽ trông thế nào khi đặt trong căn phòng của mình.",
+  "solution": "Web dạng chatbot hỏi thông tin từ người dùng, gửi sang Gemini và dịch vụ tạo ảnh để sinh ảnh căn phòng có đặt thảm.",
+  "stack": [
+   "Web chatbot",
+   "Gemini API",
+   "AI tạo ảnh"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Người dùng",
+     "s": "nhập phòng, mẫu thảm"
+    },
+    {
+     "t": "Chatbot web",
+     "s": "hỏi, gom thông tin"
+    },
+    {
+     "t": "AI (Gemini)",
+     "s": "dựng prompt ảnh"
+    },
+    {
+     "t": "Tạo ảnh",
+     "s": "phòng có trải thảm"
+    }
+   ],
+   "labels": [
+    "trò chuyện",
+    "yêu cầu",
+    "prompt"
+   ],
+   "loop": "chỉnh, tạo lại"
+  }
+ },
+ {
+  "slug": "tu-dong-tai-ocr-tom-tat-van-ban-zalo",
+  "title": "Tự động tải, OCR và tóm tắt văn bản gửi Zalo",
+  "category": "notification",
+  "period": "2025-12",
+  "problem": "Hằng ngày phải đăng nhập hệ thống, tải từng văn bản và đọc file gốc mới nắm được nội dung báo cáo.",
+  "solution": "Workflow tự đăng nhập và tải văn bản, lưu tập trung trên Google Drive, OCR nội dung rồi dùng Gemini tóm lược ý chính gửi qua Zalo.",
+  "stack": [
+   "Google Drive",
+   "OCR",
+   "Gemini",
+   "Zalo"
+  ],
+  "flow": {
+   "steps": [
+    {
+     "t": "Hệ thống",
+     "s": "tự đăng nhập, tải file"
+    },
+    {
+     "t": "Google Drive",
+     "s": "lưu trữ tập trung"
+    },
+    {
+     "t": "OCR",
+     "s": "trích xuất văn bản"
+    },
+    {
+     "t": "AI (Gemini)",
+     "s": "tóm lược ý chính"
+    },
+    {
+     "t": "Zalo",
+     "s": "đọc trên điện thoại"
+    }
+   ],
+   "labels": [
+    "file mới",
+    "file lưu",
+    "nội dung",
+    "tóm tắt"
+   ],
+   "loop": null
+  }
+ }
+]
