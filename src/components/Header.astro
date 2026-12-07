@@ -8,9 +8,9 @@ const { pathname } = Astro.url;
     <a href="/" class="site-title">{SITE.title}</a>
 
     <nav class="main-nav" aria-label="Main navigation">
-      <a href="/posts" class:list={{ active: pathname.startsWith('/posts') }}>Bài viết</a>
-      <a href="/products" class:list={{ active: pathname.startsWith('/products') }}>Sản phẩm</a>
-      <a href="/about" class:list={{ active: pathname.startsWith('/about') }}>Giới thiệu</a>
+      <a href="/posts/" class:list={{ active: pathname.startsWith('/posts') }}>Bài viết</a>
+      <a href="/products/" class:list={{ active: pathname.startsWith('/products') }}>Sản phẩm</a>
+      <a href="/about/" class:list={{ active: pathname.startsWith('/about') }}>Giới thiệu</a>
 
       <a href="/rss.xml" class="icon-btn" aria-label="RSS Feed" title="RSS Feed">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"

@@ -17,7 +17,7 @@ const sorted = allPosts.sort(
     {
       sorted.map((post) => (
         <PostItem
-          href={`/posts/${post.slug}`}
+          href={`/posts/${post.slug}/`}
           title={post.data.title}
           pubDatetime={post.data.pubDatetime}
           readingTime={post.data.readingTime}

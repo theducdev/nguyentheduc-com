@@ -21,7 +21,7 @@ const recent = sorted.slice(0, SITE.postPerIndex);
       {
         recent.map((post) => (
           <PostItem
-            href={`/posts/${post.slug}`}
+            href={`/posts/${post.slug}/`}
             title={post.data.title}
             pubDatetime={post.data.pubDatetime}
             readingTime={post.data.readingTime}
@@ -33,7 +33,7 @@ const recent = sorted.slice(0, SITE.postPerIndex);
   </section>
 
   <div class="all-posts-link">
-    <a href="/posts">
+    <a href="/posts/">
       Xem tất cả bài viết
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
         stroke-width="2" stroke-linecap="round" stroke-linejoin="round">

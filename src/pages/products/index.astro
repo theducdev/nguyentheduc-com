@@ -51,7 +51,7 @@ const earliestHardDeadline = sorted
     {
       sorted.map((p) => {
         const status = STATUS_LABEL[p.data.status];
-        const detailHref = `/products/${p.slug}`;
+        const detailHref = `/products/${p.slug}/`;
         const saleActive = isSaleLive(p);
         return (
           <li class="product-item">

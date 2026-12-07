@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostItem from '../../components/PostItem.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  const tags = [...new Set(posts.flatMap((p) => p.data.tags))];
+  return tags.map((tag) => ({
+    params: { tag },
+    props: {
+      tag,
+      posts: posts
+        .filter((p) => p.data.tags.includes(tag))
+        .sort((a, b) => b.data.pubDatetime.valueOf() - a.data.pubDatetime.valueOf()),
+    },
+  }));
+}
+
+const { tag, posts } = Astro.props;
+// Tag pages hold only a few posts each: keep them out of the index, but let crawlers follow the links
+---
+
+<BaseLayout
+  title={`#${tag} | Nguyễn Thế Đức`}
+  description={`Các bài viết của Nguyễn Thế Đức về ${tag}.`}
+  noindex
+>
+  <h1 class="page-heading">#{tag}</h1>
+  <p class="page-subheading">{posts.length} bài viết gắn tag “{tag}”.</p>
+
+  <ul class="post-list">
+    {
+      posts.map((post) => (
+        <PostItem
+          href={`/posts/${post.slug}/`}
+          title={post.data.title}
+          pubDatetime={post.data.pubDatetime}
+          readingTime={post.data.readingTime}
+          description={post.data.description}
+        />
+      ))
+    }
+  </ul>
+</BaseLayout>
