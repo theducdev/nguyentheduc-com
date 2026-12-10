@@ -93,16 +93,6 @@ git push origin HEAD:main
 
 Chỉ commit 3 file trên. Không thêm dòng ghi chú tác giả AI vào commit.
 
-## 7. Gửi bản ngắn qua Telegram
+## 7. Telegram
 
-Nếu môi trường có `TELEGRAM_BOT_TOKEN` và `TELEGRAM_CHAT_ID` (do lịch chạy cung cấp, không bao giờ ghi vào repo), sau khi push thành công:
-
-```bash
-node scripts/send-telegram-share.mjs content-plan/social/<slug>.md
-```
-
-Nếu lần chạy thất bại ở bất kỳ bước nào (hết chủ đề, build lỗi, push bị chặn), gửi một tin báo lỗi ngắn:
-
-```bash
-node scripts/send-telegram-share.mjs --text "Blog hôm nay chưa đăng được: <lý do ngắn>"
-```
+Không tự gửi Telegram (môi trường cloud chặn api.telegram.org). Khi file `content-plan/social/<slug>.md` mới lên `main`, GitHub Actions (`.github/workflows/telegram-share.yml`) tự gửi bản Facebook và Zalo cho Đức.
