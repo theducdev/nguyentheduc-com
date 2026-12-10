@@ -5,7 +5,7 @@ description: Viết và đăng một bài blog tiếng Việt cho nguyentheduc.c
 
 # Viết bài blog hằng ngày
 
-Mỗi lần chạy: viết đúng MỘT bài, build thử, commit, push lên `main` (Cloudflare Pages tự deploy).
+Mỗi lần chạy: viết đúng MỘT bài kèm bản ngắn cho Facebook/Zalo, build thử, commit, push lên `main` (Cloudflare Pages tự deploy).
 
 ## 1. Chọn chủ đề
 
@@ -70,7 +70,11 @@ Kiểm tra cuối:
 node scripts/check-post-sketches.mjs src/content/blog/<slug>.md
 ```
 
-## 5. Build, commit, push
+## 5. Bản ngắn cho Facebook và Zalo
+
+Viết file `content-plan/social/<slug>.md` theo `references/social-post-guide.md`: một bản cho Facebook (Fanpage/trang cá nhân) và một bản cho nhóm Zalo, cùng giọng "mình" như bài blog. Link trong mỗi bản có gắn UTM để GA4 biết người đọc đến từ đâu.
+
+## 6. Build, commit, push
 
 ```bash
 npm ci   # nếu chưa có node_modules
@@ -82,9 +86,9 @@ Build lỗi thì sửa bài cho tới khi build qua. Không sửa code site.
 Đánh dấu chủ đề trong `content-plan/topic-queue.md` thành `- [x] YYYY-MM-DD`.
 
 ```bash
-git add src/content/blog/<slug>.md content-plan/topic-queue.md
+git add src/content/blog/<slug>.md content-plan/social/<slug>.md content-plan/topic-queue.md
 git commit -m "Add post: <tiêu đề>"
 git push origin HEAD:main
 ```
 
-Chỉ commit 2 file trên. Không thêm dòng ghi chú tác giả AI vào commit.
+Chỉ commit 3 file trên. Không thêm dòng ghi chú tác giả AI vào commit.
