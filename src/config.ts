@@ -11,6 +11,8 @@ export const SITE = {
   postPerPage: 10,
   email: 'theduc.ng@gmail.com',
   phone: '0834869558',
+  /** GA4 Measurement ID (G-XXXXXXX); empty string disables tracking */
+  gaId: 'G-98EZ1Z26WZ',
 };
 
 export const PAYMENT = {
