@@ -51,6 +51,10 @@ tags: [<2–4 tag viết thường, không dấu, dùng lại tag đã có nếu
 
 Lưu ở `src/content/blog/<slug>.md`.
 
+### Hình minh hoạ (bắt buộc)
+
+Mỗi bài có 3–5 hình tay vẽ (bài dưới 900 chữ: 3 hình, dài hơn: 4–5). Đọc `references/post-sketch-types.md` để biết cú pháp và các kiểu hình (flow, chat, table, bars, compare, list). Không dùng ảnh ngoài, không dùng ảnh AI.
+
 ## 4. Rà văn AI
 
 Chạy skill `humanizer` ở chế độ file trên bài vừa viết. Giọng văn trong `references/voice-guide-vi.md` là mẫu chuẩn và được ưu tiên hơn. Sau đó tự kiểm tra lại danh sách "Dấu hiệu văn AI tiếng Việt" trong voice guide. Còn dấu hiệu nào thì sửa tiếp.
@@ -59,6 +63,12 @@ Kiểm tra cuối:
 - Không có số liệu hay chi tiết nào ngoài nguồn.
 - Không có câu mở "Trong thời đại...", "Bạn đã bao giờ...", không có câu kết "Tóm lại", "Chúc bạn thành công".
 - In đậm không quá 2 chỗ (trừ tên nút/menu).
+- Đa số đoạn văn có câu lấy "mình" làm chủ ngữ (mình làm, mình thấy, mình chọn).
+- Hình minh hoạ hợp lệ:
+
+```bash
+node scripts/check-post-sketches.mjs src/content/blog/<slug>.md
+```
 
 ## 5. Build, commit, push
 

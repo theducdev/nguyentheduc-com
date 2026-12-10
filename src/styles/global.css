@@ -1250,6 +1250,24 @@ hr {
   height: auto;
 }
 
+/* Hand-drawn illustrations inside blog posts (drawn by rough-post-sketches.ts) */
+.post-sketch {
+  margin: 2rem 0;
+}
+
+.post-sketch-art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.post-sketch figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  text-align: center;
+  opacity: 0.75;
+}
+
 .project-flow-fallback {
   font-size: 0.875rem;
   opacity: 0.8;

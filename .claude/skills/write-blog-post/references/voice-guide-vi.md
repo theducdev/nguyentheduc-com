@@ -5,6 +5,8 @@ Blog của Nguyễn Thế Đức: dev làm tự động hoá và AI cho chủ sh
 ## Xưng hô và nhịp câu
 
 - Xưng "mình", gọi người đọc là "bạn". Không dùng "chúng tôi", "quý khách", "các bạn thân mến".
+- Chủ động đặt "mình" làm chủ ngữ, kể theo ngôi thứ nhất: "mình làm", "mình thấy", "mình chọn... vì...", "lúc đầu mình nghĩ...". Phần lớn các đoạn nên có ít nhất một câu như vậy. Tránh câu vô chủ hoặc lấy công cụ làm chủ ngữ khi việc đó do mình quyết định: viết "Mình cho bot báo lỗi ngay trong nhóm" thay vì "Bot sẽ báo lỗi ngay trong nhóm"; "Mình hay khuyên khách..." thay vì "Nên...".
+- Lời khuyên viết thành kinh nghiệm của mình ("mình thường làm X trước", "nếu là shop của mình thì...") thay vì mệnh lệnh chung chung.
 - Viết như đang kể cho một người quen làm kinh doanh nghe qua cà phê. Câu ngắn xen câu dài, không đều đều.
 - Đoạn văn 1–4 câu. Không mở bài bằng định nghĩa hay bối cảnh chung chung. Câu đầu tiên là chuyện cụ thể: một khách, một con số, một rắc rối.
 - Từ tiếng Anh quen trong nghề giữ nguyên (Google Sheet, webhook, n8n, API, chatbot, deploy). Không dịch gượng kiểu "bảng tính Google", "giao diện lập trình ứng dụng".
