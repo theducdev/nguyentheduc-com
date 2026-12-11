@@ -14,7 +14,7 @@ Mỗi ngày lấy dòng `- [ ]` ĐẦU TIÊN từ trên xuống, viết bài, r�
 
 - [x] 2026-12-10 case | xu-ly-don-hang-zalo-bang-gemini | Đơn hàng nằm trong nhóm Zalo, làm sao khỏi chép tay | xu-ly-don-hang-tu-tin-nhan-zalo-bang-gemini, bot-zalo-ghi-don-vao-google-sheet-theo-lenh
 - [x] 2026-12-10 opinion | 80-du-an-tu-dong-hoa-chu-shop-can-gi | Làm 80 dự án tự động hoá, chủ shop Việt cần gì nhất | src/data/projects.json (thống kê theo category)
-- [ ] soishop | so-cai-don-hang-shopee-tiktok-shop | Sổ cái đơn hàng và doanh thu Shopee, TikTok Shop | so-cai-don-hang-shopee-tiktok-shop, content-plan/soi-shop-brief.md
+- [x] 2026-12-11 soishop | so-cai-don-hang-shopee-tiktok-shop | Sổ cái đơn hàng và doanh thu Shopee, TikTok Shop | so-cai-don-hang-shopee-tiktok-shop, content-plan/soi-shop-brief.md
 - [ ] case | gan-10-bot-ai-vao-zalo-ca-nhan | Gắn 10 bot AI vào một tài khoản Zalo cá nhân | zalo-ca-nhan-gan-10-bot-ai
 - [ ] howto | cach-lam-chatbot-zalo-tra-loi-theo-google-sheet | Cách làm chatbot Zalo trả lời theo dữ liệu Google Sheet | chatbot-zalo-ca-nhan-tu-van-tu-sheet, bot-nhom-zalo-tra-cuu-khach-hang-google-sheet
 - [ ] case | bot-zalo-tra-cuu-vat-tu-hai-kho | Bot nhóm Zalo tra cứu vật tư trong hai kho | bot-zalo-tra-cuu-ton-kho-vat-tu
