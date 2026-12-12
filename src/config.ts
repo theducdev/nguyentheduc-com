@@ -11,6 +11,8 @@ export const SITE = {
   postPerPage: 10,
   email: 'theduc.ng@gmail.com',
   phone: '0834869558',
+  /** Google Tag Manager container ID (GTM-XXXXXXX); empty string disables tracking */
+  gtmId: 'GTM-P2NGSLZS',
 };
 
 export const PAYMENT = {

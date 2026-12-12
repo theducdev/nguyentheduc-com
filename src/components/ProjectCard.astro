@@ -1,0 +1,29 @@
+---
+import { PROJECT_STATUS_LABELS, type Project } from '../data/project-categories';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const statusLabel =
+  project.status && project.status !== 'done' ? PROJECT_STATUS_LABELS[project.status] : null;
+---
+
+<article class="project-card" id={project.slug}>
+  <h3 class="project-title">
+    <a href={`#${project.slug}`}>{project.title}</a>
+    {statusLabel && <span class="project-status">{statusLabel}</span>}
+  </h3>
+  <p class="project-text"><strong>Bài toán:</strong> {project.problem}</p>
+  <p class="project-text"><strong>Giải pháp:</strong> {project.solution}</p>
+  <ul class="project-stack" aria-label="Công nghệ">
+    {project.stack.map((s) => <li>{s}</li>)}
+  </ul>
+  <!-- Drawn client-side by rough-flow-diagram.ts when scrolled into view; steps stay readable without JS -->
+  <div class="project-flow" data-flow={JSON.stringify(project.flow)}>
+    <ol class="project-flow-fallback">
+      {project.flow.steps.map((s) => <li>{s.t} — {s.s}</li>)}
+    </ol>
+  </div>
+</article>

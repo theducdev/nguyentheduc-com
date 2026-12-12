@@ -1,16 +1,20 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../config';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog', ({ data }) => !data.draft);
-  return posts.map((post) => ({
+  const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+    (a, b) => b.data.pubDatetime.valueOf() - a.data.pubDatetime.valueOf()
+  );
+  // Posts are sorted newest first: index - 1 is the newer post, index + 1 the older one
+  return posts.map((post, i) => ({
     params: { slug: post.slug },
-    props: { post },
+    props: { post, newer: posts[i - 1], older: posts[i + 1] },
   }));
 }
 
-const { post } = Astro.props;
+const { post, newer, older } = Astro.props;
 const { Content } = await post.render();
 
 const formatted = new Intl.DateTimeFormat('vi-VN', {
@@ -18,19 +22,91 @@ const formatted = new Intl.DateTimeFormat('vi-VN', {
   month: 'long',
   year: 'numeric',
 }).format(post.data.pubDatetime);
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.pubDatetime.toISOString(),
+  inLanguage: 'vi-VN',
+  mainEntityOfPage: canonicalURL,
+  image: new URL(SITE.ogImage, Astro.site).toString(),
+  keywords: post.data.tags.join(', '),
+  author: { '@type': 'Person', name: post.data.author, url: SITE.website },
+};
 ---
 
-<BaseLayout title={`${post.data.title} | Nguyễn Thế Đức`} description={post.data.description}>
+<BaseLayout
+  title={`${post.data.title} | Nguyễn Thế Đức`}
+  description={post.data.description}
+  ogType="article"
+  publishedTime={post.data.pubDatetime}
+  tags={post.data.tags}
+  jsonLd={jsonLd}
+>
   <article class="prose">
     <h1>{post.data.title}</h1>
-    <div class="post-meta" style="margin-bottom: 2rem;">
-      <time datetime={post.data.pubDatetime.toISOString()}>{formatted}</time>
+    <div class="post-meta article-meta">
+      <span class="post-date">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z" />
+          <path d="M16 3v4" />
+          <path d="M8 3v4" />
+          <path d="M4 11h16" />
+        </svg>
+        <time datetime={post.data.pubDatetime.toISOString()}>{formatted}</time>
+      </span>
       {post.data.readingTime && <span>• {post.data.readingTime}</span>}
     </div>
     <Content />
   </article>
 
-  <div class="all-posts-link" style="margin-top: 3rem;">
-    <a href="/posts">← Quay lại danh sách bài viết</a>
+  {
+    post.data.tags.length > 0 && (
+      <ul class="post-tags" aria-label="Tags">
+        {post.data.tags.map((tag) => (
+          <li>
+            <a href={`/tags/${tag}/`}>#{tag}</a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+
+  <div class="back-to-top">
+    <a href="#top">↑ Lên đầu trang</a>
+  </div>
+
+  <hr aria-hidden="true" />
+
+  <nav class="post-nav" aria-label="Bài viết khác">
+    {
+      older ? (
+        <a href={`/posts/${older.slug}/`} class="post-nav-prev">
+          <span class="post-nav-label">← Bài trước</span>
+          <span class="post-nav-title">{older.data.title}</span>
+        </a>
+      ) : <span />
+    }
+    {
+      newer && (
+        <a href={`/posts/${newer.slug}/`} class="post-nav-next">
+          <span class="post-nav-label">Bài sau →</span>
+          <span class="post-nav-title">{newer.data.title}</span>
+        </a>
+      )
+    }
+  </nav>
+
+  <div class="all-posts-link">
+    <a href="/posts/">← Quay lại danh sách bài viết</a>
   </div>
 </BaseLayout>
+
+<script>
+  import { mountPostSketches } from '../../scripts/rough-post-sketches';
+  mountPostSketches();
+</script>

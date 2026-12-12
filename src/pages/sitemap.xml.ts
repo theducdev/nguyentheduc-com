@@ -10,6 +10,7 @@ export const GET: APIRoute = async () => {
   const staticUrls = [
     { loc: `${SITE}/`, priority: '1.0', changefreq: 'weekly' },
     { loc: `${SITE}/posts/`, priority: '0.9', changefreq: 'weekly' },
+    { loc: `${SITE}/projects/`, priority: '0.9', changefreq: 'monthly' },
     { loc: `${SITE}/products/`, priority: '0.9', changefreq: 'weekly' },
     { loc: `${SITE}/about/`, priority: '0.7', changefreq: 'monthly' },
   ];

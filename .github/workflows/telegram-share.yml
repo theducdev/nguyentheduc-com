@@ -1,0 +1,51 @@
+# Send the Facebook / Zalo share copy of each new blog post to Telegram.
+# Runs when a push to main adds or changes content-plan/social/*.md (the daily blog job commits one per post).
+# Token and chat id live in repository secrets TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID.
+name: Telegram share copy
+
+on:
+  push:
+    branches: [main]
+    paths: ['content-plan/social/*.md']
+  workflow_dispatch:
+    inputs:
+      file:
+        description: 'Share file to send, e.g. content-plan/social/<slug>.md'
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Send share copy
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          MANUAL_FILE: ${{ github.event.inputs.file }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          if [ -n "$MANUAL_FILE" ]; then
+            files="$MANUAL_FILE"
+          else
+            # Only files added in this push, so later edits to an old share file do not resend it
+            files=$(git diff --name-only --diff-filter=A "$BEFORE" "$AFTER" -- 'content-plan/social/*.md')
+          fi
+          if [ -z "$files" ]; then
+            echo "No new share files in this push"
+            exit 0
+          fi
+          for f in $files; do
+            node scripts/send-telegram-share.mjs "$f"
+          done
