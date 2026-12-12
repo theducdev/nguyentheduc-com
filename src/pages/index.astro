@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import PostItem from '../components/PostItem.astro';
 import { getCollection } from 'astro:content';
-import { SITE } from '../config';
+import { SITE, SOCIALS } from '../config';
 import { PROJECT_STATS } from '../data/project-categories';
 
 const allPosts = await getCollection('blog', ({ data }) => !data.draft);
@@ -11,9 +11,32 @@ const sorted = allPosts.sort(
   (a, b) => b.data.pubDatetime.valueOf() - a.data.pubDatetime.valueOf()
 );
 const recent = sorted.slice(0, SITE.postPerIndex);
+
+// schema.org Person: giúp Google hiểu chủ site là ai, học ở đâu, làm ở đâu
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: SITE.author,
+  url: SITE.website,
+  image: new URL('/avatar.jpg', SITE.website).toString(),
+  jobTitle: SITE.role,
+  worksFor: { '@type': 'Organization', name: 'TECHLA AI' },
+  alumniOf: {
+    '@type': 'CollegeOrUniversity',
+    name: 'Học viện Công nghệ Bưu chính Viễn thông',
+    alternateName: 'PTIT',
+    url: 'https://ptit.edu.vn',
+  },
+  hasCredential: {
+    '@type': 'EducationalOccupationalCredential',
+    credentialCategory: 'degree',
+    name: 'Kỹ sư Công nghệ thông tin, chuyên ngành Công nghệ phần mềm',
+  },
+  sameAs: SOCIALS.filter((s) => s.active && s.href.startsWith('http')).map((s) => s.href),
+};
 ---
 
-<BaseLayout>
+<BaseLayout jsonLd={personJsonLd}>
   <Hero />
 
   <p class="project-strip">
