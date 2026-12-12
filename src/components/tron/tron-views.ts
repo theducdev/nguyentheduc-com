@@ -64,12 +64,24 @@ function viewForIndustry(ind: TronIndustry, screens: TronScreen[], errors: strin
 	}
 	checkScreen(heroDoc, errors);
 	const hero = take(heroDoc);
+	// Chi tiết hóa đơn chưa có bản điện thoại riêng (chữ không đọc được khi thu nhỏ): mượn bản điện thoại của màn danh sách hóa đơn cùng tên (id bỏ hậu tố -chi-tiet).
+	if (!hero.mobile && /-chi-tiet$/.test(heroDoc.id)) {
+		const list = desktop.find((s) => s.id === heroDoc.id.replace(/-chi-tiet$/, ''));
+		const phone = list && mobileFor(list);
+		if (phone) { checkScreen(phone, errors); hero.mobile = phone; }
+		else errors.push(`${ind.code}: ảnh ${heroDoc.id} không có bản điện thoại để dùng ở đầu trang`);
+	}
 
-	// 1. Quy trình: mỗi bước đúng một ảnh desktop đã cắt và một ảnh điện thoại. Bước mà ảnh đã nằm ở đầu trang thì bỏ khỏi dải.
+	// 1. Quy trình: mỗi bước đúng một ảnh desktop đã cắt và một ảnh điện thoại. Ngoại lệ duy nhất cho luật "mỗi ảnh một lần":
+	// ảnh đầu trang cũng được dùng làm ảnh của bước quy trình tương ứng (dải vẫn đủ bước).
 	const flow: TronFlowItem[] = [];
 	for (const f of ind.flow) {
 		const all = desktop.filter((s) => s.flowStep === f.step);
-		if (all.some((s) => s.id === heroDoc.id)) continue;
+		if (all.some((s) => s.id === heroDoc.id)) {
+			if (!hero.mobile) errors.push(`${ind.code}: bước "${f.step}" thiếu ảnh điện thoại (mobileOf=${heroDoc.id})`);
+			flow.push({ step: f.step, moduleId: f.moduleId, shot: hero });
+			continue;
+		}
 		const candidates = all.filter((s) => !used.has(s.id));
 		const pick = candidates.find((s) => s.featured) ?? candidates[0];
 		if (!pick) {
@@ -124,11 +136,18 @@ export function buildIndustryViews(features: TronFeatures, data: TronScreens): T
 		.map((ind) => viewForIndustry(ind, data.screens, errors))
 		.filter((v): v is TronIndustryView => v !== null);
 
-	// Mỗi ảnh chỉ xuất hiện một lần trên toàn trang.
+	// Mỗi ảnh chỉ xuất hiện một lần trên toàn trang. Ngoại lệ duy nhất: ảnh đầu trang (kể cả bản điện thoại mượn của màn hóa đơn)
+	// được lặp lại ở bước quy trình của chính ngành đó; ở vai trò hay ảnh phụ thì vẫn là lỗi.
+	const idsOf = (s: TronShot) => [s.desktop.id, ...(s.mobile ? [s.mobile.id] : [])];
 	const seen = new Set<string>();
 	for (const v of views) {
-		const ids = [v.hero, ...v.flow.map((f) => f.shot), ...v.roles.flatMap((r) => (r.shot ? [r.shot] : [])), ...v.extras]
-			.flatMap((s) => [s.desktop.id, ...(s.mobile ? [s.mobile.id] : [])]);
+		const heroIds = new Set(idsOf(v.hero));
+		const ids = [
+			...idsOf(v.hero),
+			...v.flow.flatMap((f) => idsOf(f.shot)).filter((id) => !heroIds.has(id)),
+			...v.roles.flatMap((r) => (r.shot ? idsOf(r.shot) : [])),
+			...v.extras.flatMap(idsOf),
+		];
 		for (const id of ids) {
 			if (seen.has(id)) errors.push(`ảnh ${id} xuất hiện hơn một lần`);
 			seen.add(id);
