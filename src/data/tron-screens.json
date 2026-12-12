@@ -1,5 +1,5 @@
 {
-	"generatedAt": "2026-12-12T18:11:32.926Z",
+	"generatedAt": "2026-12-12T18:16:12.708Z",
 	"screens": [
 		{
 			"id": "dang-nhap",
@@ -13,7 +13,7 @@
 			"flowStep": null,
 			"featured": false,
 			"cropped": true,
-			"caption": "Trang đăng nhập mang tên và logo công ty",
+			"caption": "Nhân viên vào bằng email và mật khẩu, trang đăng nhập bằng tiếng Việt",
 			"alt": "Trang đăng nhập tiếng Việt của Trọn với logo công ty",
 			"rows": 0,
 			"kind": "login"
@@ -548,7 +548,7 @@
 			"moduleId": null,
 			"role": "Chủ doanh nghiệp",
 			"flowStep": null,
-			"caption": "Mở ra là thấy đơn bán, phiếu xuất kho và chuyến giao hàng",
+			"caption": "Mở Trọn trên điện thoại là thấy ngay số lượng của từng mục",
 			"alt": "Trang chủ Trọn ngành phân phối với số đơn, phiếu xuất kho và chuyến giao hàng, bản điện thoại",
 			"rows": 218,
 			"featured": false,
@@ -609,7 +609,7 @@
 			"kind": "list",
 			"file": "/products/tron/phan-phoi-don-ban-hang.webp",
 			"width": 1280,
-			"height": 586
+			"height": 575
 		},
 		{
 			"id": "phan-phoi-don-ban-hang-dien-thoai",
@@ -618,7 +618,7 @@
 			"moduleId": "ban-hang",
 			"role": "Chủ doanh nghiệp",
 			"flowStep": null,
-			"caption": "Đơn bán hàng cho biết đơn nào đã giao và đã lập hóa đơn",
+			"caption": "Đơn bán hàng xem được ngay trên điện thoại",
 			"alt": "Danh sách 20 đơn bán hàng, bản điện thoại",
 			"rows": 20,
 			"featured": false,
@@ -627,7 +627,7 @@
 			"kind": "list",
 			"file": "/products/tron/phan-phoi-don-ban-hang-dien-thoai.webp",
 			"width": 780,
-			"height": 1280
+			"height": 1272
 		},
 		{
 			"id": "phan-phoi-phieu-xuat-kho",
@@ -644,7 +644,7 @@
 			"kind": "list",
 			"file": "/products/tron/phan-phoi-phieu-xuat-kho.webp",
 			"width": 1280,
-			"height": 586
+			"height": 575
 		},
 		{
 			"id": "phan-phoi-phieu-xuat-kho-dien-thoai",
@@ -653,7 +653,7 @@
 			"moduleId": "kho",
 			"role": "Chủ doanh nghiệp",
 			"flowStep": null,
-			"caption": "Phiếu xuất kho cho biết khách nào đã nhận hàng, ngày nào, trị giá bao nhiêu",
+			"caption": "Phiếu xuất kho xem được ngay trên điện thoại",
 			"alt": "Danh sách 17 phiếu xuất kho, bản điện thoại",
 			"rows": 17,
 			"featured": false,
@@ -662,7 +662,7 @@
 			"kind": "list",
 			"file": "/products/tron/phan-phoi-phieu-xuat-kho-dien-thoai.webp",
 			"width": 780,
-			"height": 1280
+			"height": 1272
 		},
 		{
 			"id": "phan-phoi-chuyen-giao-hang",
@@ -679,7 +679,7 @@
 			"kind": "list",
 			"file": "/products/tron/phan-phoi-chuyen-giao-hang.webp",
 			"width": 1280,
-			"height": 369
+			"height": 358
 		},
 		{
 			"id": "phan-phoi-chuyen-giao-hang-dien-thoai",
@@ -688,7 +688,7 @@
 			"moduleId": "giao-hang",
 			"role": "Chủ doanh nghiệp",
 			"flowStep": null,
-			"caption": "Mỗi chuyến giao hàng có tài xế, giờ khởi hành và đã hoàn thành chưa",
+			"caption": "Chuyến giao hàng xem được ngay trên điện thoại",
 			"alt": "Danh sách 5 chuyến giao hàng với tài xế và giờ khởi hành, bản điện thoại",
 			"rows": 5,
 			"featured": false,
@@ -697,7 +697,7 @@
 			"kind": "list",
 			"file": "/products/tron/phan-phoi-chuyen-giao-hang-dien-thoai.webp",
 			"width": 780,
-			"height": 902
+			"height": 882
 		},
 		{
 			"id": "phan-phoi-hoa-don-ban-hang",
@@ -714,7 +714,7 @@
 			"kind": "list",
 			"file": "/products/tron/phan-phoi-hoa-don-ban-hang.webp",
 			"width": 1280,
-			"height": 586
+			"height": 575
 		},
 		{
 			"id": "phan-phoi-hoa-don-ban-hang-dien-thoai",
@@ -723,7 +723,7 @@
 			"moduleId": "thu-chi",
 			"role": "Chủ doanh nghiệp",
 			"flowStep": null,
-			"caption": "Mỗi hóa đơn có hạn thanh toán và trạng thái, biết đại lý nào còn nợ",
+			"caption": "Hóa đơn bán hàng xem được ngay trên điện thoại",
 			"alt": "Danh sách 16 hóa đơn bán hàng, bản điện thoại",
 			"rows": 16,
 			"featured": false,
@@ -732,7 +732,7 @@
 			"kind": "list",
 			"file": "/products/tron/phan-phoi-hoa-don-ban-hang-dien-thoai.webp",
 			"width": 780,
-			"height": 1280
+			"height": 1272
 		},
 		{
 			"id": "phan-phoi-phieu-thu-chi",
@@ -749,7 +749,7 @@
 			"kind": "list",
 			"file": "/products/tron/phan-phoi-phieu-thu-chi.webp",
 			"width": 1280,
-			"height": 586
+			"height": 575
 		},
 		{
 			"id": "phan-phoi-phieu-thu-chi-dien-thoai",
@@ -758,7 +758,7 @@
 			"moduleId": "thu-chi",
 			"role": "Chủ doanh nghiệp",
 			"flowStep": null,
-			"caption": "Tiền vào, tiền ra được ghi rõ theo từng tài khoản",
+			"caption": "Phiếu thu chi xem được ngay trên điện thoại",
 			"alt": "Danh sách 15 phiếu thu chi, bản điện thoại",
 			"rows": 15,
 			"featured": false,
@@ -767,7 +767,7 @@
 			"kind": "list",
 			"file": "/products/tron/phan-phoi-phieu-thu-chi-dien-thoai.webp",
 			"width": 780,
-			"height": 1272
+			"height": 1252
 		},
 		{
 			"id": "phan-phoi-vai-tro-dieu-phoi-giao-hang",
@@ -784,7 +784,7 @@
 			"kind": "list",
 			"file": "/products/tron/phan-phoi-vai-tro-dieu-phoi-giao-hang.webp",
 			"width": 1280,
-			"height": 499
+			"height": 488
 		},
 		{
 			"id": "san-xuat-trang-chu",
@@ -810,7 +810,7 @@
 			"moduleId": null,
 			"role": "Chủ doanh nghiệp",
 			"flowStep": null,
-			"caption": "Mở ra là thấy đơn hàng, lệnh sản xuất và tồn kho của xưởng",
+			"caption": "Mở Trọn trên điện thoại là thấy ngay số lượng của từng mục",
 			"alt": "Trang chủ Trọn ngành sản xuất với số đơn, lệnh sản xuất và tồn kho, bản điện thoại",
 			"rows": 187,
 			"featured": false,
@@ -845,7 +845,7 @@
 			"moduleId": "ban-hang",
 			"role": "Chủ doanh nghiệp",
 			"flowStep": null,
-			"caption": "Khách xin báo giá được ghi lại kèm trạng thái",
+			"caption": "Khách tiềm năng xem được ngay trên điện thoại",
 			"alt": "Danh sách 5 khách tiềm năng của xưởng sản xuất, bản điện thoại",
 			"rows": 5,
 			"featured": false,
@@ -915,7 +915,7 @@
 			"moduleId": "ban-hang",
 			"role": "Chủ doanh nghiệp",
 			"flowStep": null,
-			"caption": "Đơn bán hàng cho biết đơn nào đã giao và đã lập hóa đơn",
+			"caption": "Đơn bán hàng xem được ngay trên điện thoại",
 			"alt": "Danh sách 8 đơn bán hàng, bản điện thoại",
 			"rows": 8,
 			"featured": false,
@@ -950,7 +950,7 @@
 			"moduleId": "san-xuat",
 			"role": "Chủ doanh nghiệp",
 			"flowStep": null,
-			"caption": "Xưởng thấy cần làm món nào, bao nhiêu cái và lệnh nào đã xong",
+			"caption": "Lệnh sản xuất xem được ngay trên điện thoại",
 			"alt": "Danh sách 10 lệnh sản xuất với trạng thái từng lệnh, bản điện thoại",
 			"rows": 10,
 			"featured": false,
@@ -985,7 +985,7 @@
 			"moduleId": "kho",
 			"role": "Chủ doanh nghiệp",
 			"flowStep": null,
-			"caption": "Phiếu xuất kho cho biết khách nào đã nhận hàng, ngày nào, trị giá bao nhiêu",
+			"caption": "Phiếu xuất kho xem được ngay trên điện thoại",
 			"alt": "Danh sách 5 phiếu xuất kho, bản điện thoại",
 			"rows": 5,
 			"featured": false,
@@ -1020,7 +1020,7 @@
 			"moduleId": "thu-chi",
 			"role": "Chủ doanh nghiệp",
 			"flowStep": null,
-			"caption": "Biết khách nào đã trả và khách nào đã quá hạn",
+			"caption": "Hóa đơn bán hàng xem được ngay trên điện thoại",
 			"alt": "Danh sách 5 hóa đơn bán hàng, bản điện thoại",
 			"rows": 5,
 			"featured": false,
@@ -1055,7 +1055,7 @@
 			"moduleId": "thu-chi",
 			"role": "Chủ doanh nghiệp",
 			"flowStep": null,
-			"caption": "Tiền vào, tiền ra được ghi rõ theo từng tài khoản",
+			"caption": "Phiếu thu chi xem được ngay trên điện thoại",
 			"alt": "Danh sách 6 phiếu thu chi, bản điện thoại",
 			"rows": 6,
 			"featured": false,
@@ -1107,7 +1107,7 @@
 			"moduleId": null,
 			"role": "Chủ doanh nghiệp",
 			"flowStep": null,
-			"caption": "Mở ra là thấy đơn bán, serial, lắp đặt và bảo hành",
+			"caption": "Mở Trọn trên điện thoại là thấy ngay số lượng của từng mục",
 			"alt": "Trang chủ Trọn ngành điện máy với số đơn, serial, lắp đặt và bảo hành, bản điện thoại",
 			"rows": 311,
 			"featured": false,
@@ -1142,7 +1142,7 @@
 			"moduleId": "ban-hang",
 			"role": "Chủ doanh nghiệp",
 			"flowStep": null,
-			"caption": "Khách hỏi mua được ghi lại kèm trạng thái",
+			"caption": "Khách tiềm năng xem được ngay trên điện thoại",
 			"alt": "Danh sách 5 khách tiềm năng ngành điện máy, bản điện thoại",
 			"rows": 5,
 			"featured": false,
@@ -1177,7 +1177,7 @@
 			"moduleId": "lich-hen",
 			"role": "Chủ doanh nghiệp",
 			"flowStep": null,
-			"caption": "Ngày giờ khảo sát lắp đặt của từng khách nằm trên một danh sách",
+			"caption": "Lịch khảo sát xem được ngay trên điện thoại",
 			"alt": "Lịch 5 cuộc hẹn khảo sát lắp đặt, bản điện thoại",
 			"rows": 5,
 			"featured": false,
@@ -1247,7 +1247,7 @@
 			"moduleId": "ban-hang",
 			"role": "Chủ doanh nghiệp",
 			"flowStep": null,
-			"caption": "Đơn bán cho biết đơn nào đã giao và đã lập hóa đơn",
+			"caption": "Đơn bán xem được ngay trên điện thoại",
 			"alt": "Danh sách 11 đơn bán, bản điện thoại",
 			"rows": 11,
 			"featured": false,
@@ -1282,7 +1282,7 @@
 			"moduleId": "kho",
 			"role": "Chủ doanh nghiệp",
 			"flowStep": null,
-			"caption": "Phiếu xuất kho cho biết khách nào đã nhận hàng, ngày nào, trị giá bao nhiêu",
+			"caption": "Phiếu xuất kho xem được ngay trên điện thoại",
 			"alt": "Danh sách 10 phiếu xuất kho, bản điện thoại",
 			"rows": 10,
 			"featured": false,
@@ -1317,7 +1317,7 @@
 			"moduleId": "lap-dat-bao-hanh",
 			"role": "Chủ doanh nghiệp",
 			"flowStep": null,
-			"caption": "Mỗi lần lắp đặt có một biên bản theo tên khách, đã xác nhận hay chưa",
+			"caption": "Biên bản lắp đặt xem được ngay trên điện thoại",
 			"alt": "Danh sách 10 biên bản lắp đặt, bản điện thoại",
 			"rows": 10,
 			"featured": false,
@@ -1352,7 +1352,7 @@
 			"moduleId": "thu-chi",
 			"role": "Chủ doanh nghiệp",
 			"flowStep": null,
-			"caption": "Mỗi hóa đơn có hạn thanh toán và trạng thái, biết khách nào còn nợ",
+			"caption": "Hóa đơn bán hàng xem được ngay trên điện thoại",
 			"alt": "Danh sách 10 hóa đơn bán hàng, bản điện thoại",
 			"rows": 10,
 			"featured": false,
@@ -1387,7 +1387,7 @@
 			"moduleId": "thu-chi",
 			"role": "Chủ doanh nghiệp",
 			"flowStep": null,
-			"caption": "Tiền vào, tiền ra được ghi rõ theo từng tài khoản",
+			"caption": "Phiếu thu chi xem được ngay trên điện thoại",
 			"alt": "Danh sách 9 phiếu thu chi, bản điện thoại",
 			"rows": 9,
 			"featured": false,
