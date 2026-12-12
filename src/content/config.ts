@@ -22,6 +22,12 @@ const products = defineCollection({
     status: z.enum(['live', 'beta', 'wip', 'paused']).default('live'),
     // service = dịch vụ làm theo yêu cầu: hiện nhãn "Dịch vụ" thay cho trạng thái phát hành
     kind: z.enum(['product', 'service']).default('product'),
+    // Ảnh đầu trang chi tiết, hiện nguyên khung (thumbnail vuông vẫn dùng cho danh sách + ảnh chia sẻ)
+    heroImage: z.string().optional(),
+    heroAlt: z.string().optional(),
+    heroCaption: z.string().optional(),
+    // slug trong src/data/projects.json, hiện thành thẻ dự án cuối trang chi tiết
+    featuredProjects: z.array(z.string()).default([]),
     price: z.string().optional(),
     priceAmount: z.number().optional(),
     priceNote: z.string().optional(),
