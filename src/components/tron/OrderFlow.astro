@@ -1,42 +1,29 @@
 ---
-// Một đơn hàng chạy qua Trọn: các bước theo ngành, mỗi bước một ảnh (screens[].flowStep).
-import type { TronFeatures, TronScreen } from './tron-types';
+// "Từ lúc có khách đến lúc thu tiền": dòng thời gian các bước của ngành đang chọn, mỗi bước một ảnh đã cắt.
+import type { TronIndustryView } from './tron-types';
+import IndustryNote from './IndustryNote.astro';
+import ShotPicture from './ShotPicture.astro';
 
-interface Props { features: TronFeatures; screens: TronScreen[] }
-const { features, screens } = Astro.props;
-const { industries } = features;
+interface Props { views: TronIndustryView[] }
+const { views } = Astro.props;
 ---
 
 <section class="tron-section" id="don-hang" aria-labelledby="tron-flow-h">
-	<h2 id="tron-flow-h" class="tron-h2">Một đơn hàng chạy qua Trọn</h2>
-	<p class="tron-lead">Quy trình khác nhau theo ngành. Chọn ngành để xem từng bước.</p>
-	<div data-tabs="flow">
-		<div role="tablist" aria-label="Quy trình theo ngành" class="tron-tablist">
-			{industries.map((ind, i) => (
-				<button type="button" role="tab" id={`flow-${ind.code}`} aria-controls={`flow-${ind.code}-panel`}
-					aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{ind.label}</button>
+	<h2 id="tron-flow-h" class="tron-h2">Từ lúc có khách đến lúc thu tiền</h2>
+	<IndustryNote industries={views.map((v) => v.industry)} />
+	<p class="tron-lead">Ảnh chụp từ bản demo có dữ liệu mẫu. Chạm vào ảnh để xem lớn.</p>
+
+	{views.map((v) => (
+		<ol class="tron-flow" data-panel={v.industry.code}>
+			{v.flow.map((f) => (
+				<li class="tron-flow-step">
+					<div class="tron-flow-text">
+						<h3>{f.step}</h3>
+						<p>{f.shot.desktop.caption}</p>
+					</div>
+					<ShotPicture shot={f.shot} />
+				</li>
 			))}
-		</div>
-		{industries.map((ind, i) => (
-			<div role="tabpanel" id={`flow-${ind.code}-panel`} aria-labelledby={`flow-${ind.code}`} hidden={i !== 0}>
-				<ol class="tron-flow">
-					{ind.flow.map((f, n) => {
-						const shot = screens.find((s) => s.industry === ind.code && s.flowStep === f.step);
-						return (
-							<li class="tron-flow-step">
-								<span class="tron-flow-num" aria-hidden="true">{n + 1}</span>
-								<strong>{f.step}</strong>
-								{shot && (
-									<button type="button" class="tron-shot-btn" data-lightbox data-src={shot.file} data-alt={shot.alt}
-										data-w={shot.width} data-h={shot.height} data-caption={shot.caption} aria-label={`Phóng to: ${shot.alt}`}>
-										<img src={shot.file} alt={shot.alt} width={shot.width} height={shot.height} loading="lazy" decoding="async" />
-									</button>
-								)}
-							</li>
-						);
-					})}
-				</ol>
-			</div>
-		))}
-	</div>
+		</ol>
+	))}
 </section>

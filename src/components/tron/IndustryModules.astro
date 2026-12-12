@@ -1,0 +1,48 @@
+---
+// "Ngành của bạn có gì": phần riêng của ngành đang chọn, kèm việc cụ thể lấy từ modules[].features.
+import type { TronFeatures, TronIndustryView } from './tron-types';
+import { commonModuleIds } from './tron-views';
+import IndustryNote from './IndustryNote.astro';
+import ShotPicture from './ShotPicture.astro';
+
+interface Props { features: TronFeatures; views: TronIndustryView[] }
+const { features, views } = Astro.props;
+const nameOf = new Map(features.modules.map((m) => [m.id, m.name]));
+const common = commonModuleIds(features);
+const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
+const commonNames = features.modules.filter((m) => common.has(m.id)).map((m) => lower(m.name)).join(', ');
+const platformNames = features.platform.slice(0, 5).map((p) => lower(p.name));
+---
+
+<section class="tron-section" id="nganh-cua-ban" aria-labelledby="tron-modules-h">
+	<h2 id="tron-modules-h" class="tron-h2">Ngành của bạn có gì</h2>
+	<IndustryNote industries={views.map((v) => v.industry)} />
+
+	{views.map((v) => (
+		<div class="tron-industry-modules" data-panel={v.industry.code}>
+			<p class="tron-lead">{v.industry.description.replace(/\.$/, "")}.</p>
+			<dl class="tron-module-list">
+				{v.industry.modules.filter((m) => !common.has(m.moduleId)).map((m) => (
+					<>
+						<dt>{nameOf.get(m.moduleId)}</dt>
+						<dd>{m.features.join(' · ')}</dd>
+					</>
+				))}
+			</dl>
+			{v.extras.length > 0 && (
+				<div class="tron-extras-shots">
+					{v.extras.map((s) => (
+						<figure class="tron-shot">
+							<ShotPicture shot={s} />
+							<figcaption>{s.desktop.caption}</figcaption>
+						</figure>
+					))}
+				</div>
+			)}
+		</div>
+	))}
+
+	<p class="tron-common">
+		Ngành nào cũng có {commonNames}. Gói nào cũng có {platformNames.join(', ')}.
+	</p>
+</section>

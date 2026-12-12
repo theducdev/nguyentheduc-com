@@ -1,0 +1,76 @@
+/* === Trọn: bảng giá, hỏi đáp, bảng so sánh 8 ngành === */
+
+.tron-table-scroll { position: relative; overflow-x: auto; border: 1px solid var(--tron-line); border-radius: 10px; -webkit-overflow-scrolling: touch; }
+.tron-table-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tron-pricing, .tron-matrix { width: 100%; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+.tron-pricing { border-collapse: collapse; }
+.tron-pricing th, .tron-pricing td { padding: 0.6rem 0.6rem; text-align: left; }
+.tron-pricing .num { text-align: right; white-space: nowrap; }
+.tron-pricing thead th { background: var(--tron-tint-soft); font-size: 0.85rem; }
+.tron-pricing tbody { border-top: 1px solid var(--tron-line); }
+.tron-pricing tbody th { font-weight: 700; }
+.tron-pricing td.num { font-weight: 600; }
+.tron-year-one td { padding-top: 0; text-align: right; color: var(--tron-text-2); text-wrap: pretty; }
+.tron-year-one strong { color: var(--foreground); }
+.tron-year-sum { display: block; font-size: 0.88rem; }
+.tron-pricing tbody th { white-space: nowrap; }
+
+.tron-trial { margin: 1.25rem 0 0; padding: 0.85rem 1rem; border-radius: 8px; background: var(--tron-tint); max-width: 46rem; text-wrap: pretty; }
+.tron-setups { display: grid; gap: 1.25rem 2rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+.tron-setup { padding-top: 0.75rem; border-top: 2px solid var(--foreground); }
+.tron-setup h4 { margin: 0; font-size: 1rem; }
+.tron-setup-price { margin: 0.1rem 0 0.4rem; font-size: 1.4rem; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+.tron-setup-price span { font-size: 0.85rem; font-weight: 400; color: var(--tron-text-2); }
+.tron-setup ul { margin: 0; padding-left: 1.1rem; font-size: 0.95rem; }
+.tron-extras { display: grid; grid-template-columns: 1fr; gap: 0.1rem 1.5rem; margin: 0; }
+.tron-extras dt { margin: 0.5rem 0 0; }
+.tron-extras dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* Hỏi đáp và <details> so sánh: cùng một mũi tên */
+.tron-faq details { border-bottom: 1px dashed var(--border); }
+.tron-faq summary, .tron-compare summary {
+	display: flex; align-items: center; gap: 0.7rem; min-height: 48px; padding: 0.4rem 0;
+	cursor: pointer; list-style: none; font-weight: 600;
+}
+.tron-faq summary::-webkit-details-marker, .tron-compare summary::-webkit-details-marker { display: none; }
+.tron-faq summary::before, .tron-compare summary::before {
+	content: ""; flex: none; width: 0.55rem; height: 0.55rem;
+	border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent);
+	transform: rotate(-45deg); transition: transform 0.15s ease;
+}
+.tron-faq details[open] summary::before, .tron-compare details[open] summary::before { transform: rotate(45deg); }
+.tron-faq p { margin: 0 0 1rem; max-width: 42rem; text-wrap: pretty; }
+.tron-compare summary .tron-h2 { margin: 0; }
+.tron-compare .tron-lead { margin-top: 0.5rem; }
+
+/* Bảng so sánh: cột đầu ghim khi kéo ngang, ô ≥ 44px, cột ngành đang chọn được tô (tron.astro sinh luật theo ngành) */
+.tron-matrix { border-collapse: separate; border-spacing: 0; min-width: 50rem; }
+.tron-matrix th, .tron-matrix td { height: 44px; padding: 0 0.5rem; border-bottom: 1px solid var(--border); text-align: center; white-space: nowrap; }
+.tron-matrix thead th { background: var(--tron-tint-soft); font-size: 0.85rem; }
+.tron-matrix thead th:first-child, .tron-matrix tbody th {
+	position: sticky; left: 0; z-index: 1; min-width: 9.5rem; padding: 0 0.75rem;
+	text-align: left; background: var(--background); border-right: 1px solid var(--tron-line);
+}
+.tron-matrix thead th:first-child { z-index: 2; background: var(--tron-tint-soft); }
+.tron-matrix tbody th { font-weight: 600; font-size: 0.9rem; white-space: normal; }
+.tron-cell { display: flex; width: 100%; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; border-radius: 6px; }
+.tron-cell::before, .tron-cell-empty::before { content: ""; display: block; }
+.tron-cell::before {
+	width: 1.1rem; height: 1.1rem; background: var(--accent);
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.tron-cell:hover, .tron-cell:focus-visible { background: var(--tron-tint); }
+.tron-cell-empty { display: flex; min-height: 44px; align-items: center; justify-content: center; }
+.tron-cell-empty::before { width: 0.6rem; height: 2px; background: var(--tron-line); opacity: 0.6; }
+.tron-matrix-detail { min-height: 3rem; margin: 0.75rem 0 0; font-size: 0.95rem; color: var(--tron-text-2); text-wrap: pretty; }
+
+@media (min-width: 640px) {
+	.tron-extras { grid-template-columns: 1fr auto; }
+	.tron-extras dt { margin: 0; padding: 0.45rem 0; border-bottom: 1px dashed var(--border); }
+	.tron-extras dd { padding: 0.45rem 0; border-bottom: 1px dashed var(--border); text-align: right; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.tron-faq summary::before, .tron-compare summary::before { transition: none; }
+}

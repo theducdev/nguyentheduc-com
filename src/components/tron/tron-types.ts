@@ -1,4 +1,5 @@
-// Kiểu dữ liệu theo hợp đồng src/data/tron-features.json và tron-screens.json.
+// Kiểu dữ liệu theo hợp đồng src/data/tron-features.json và tron-screens.json
+// (xem plans/261212-1400-add-tron-erp-product-page/data-contract.md).
 export interface TronModule { id: string; name: string; summary: string; icon: string }
 export interface TronPlatformFeature { id: string; name: string; summary: string }
 export interface TronMenuGroup { group: string | null; moduleId: string; items: string[] }
@@ -32,6 +33,12 @@ export interface TronScreen extends TronAltImage {
 	flowStep: string | null;
 	caption: string;
 	rows: number;
+	/** Một trong tối đa 4 ảnh desktop được phép hiện của ngành. */
+	featured: boolean;
+	/** Ảnh đã cắt vùng nội dung, chữ đọc được ở khổ 390px. */
+	cropped: boolean;
+	/** Chỉ ảnh mobile: id ảnh desktop mà ảnh này thay thế trên điện thoại. */
+	mobileOf?: string;
 }
 export interface TronPrint extends TronImage { id: string; name: string }
 export interface TronScreens {
@@ -43,16 +50,15 @@ export interface TronScreens {
 	prints: TronPrint[];
 }
 
-const MODULE_EMOJI: Record<string, string> = {
-	handshake: '🤝', 'calendar-check': '📅', store: '🏪', tags: '🏷️', 'shopping-cart': '🛒',
-	package: '📦', truck: '🚚', factory: '🏭', 'hard-hat': '🏗️', wrench: '🔧', users: '👥',
-	'graduation-cap': '🎓', wallet: '💰', 'user-round': '🧑‍💼', 'chart-column': '📊',
-};
-/** Icon lucide → emoji trang trí; tên lạ dùng biểu tượng chung. */
-export const moduleEmoji = (icon: string): string => MODULE_EMOJI[icon] ?? '🧩';
-
-/** Màn hình đại diện để cuộn tới cho một module (ưu tiên ảnh máy tính). */
-export function screenForModule(screens: TronScreen[], moduleId: string): TronScreen | undefined {
-	const list = screens.filter((s) => s.moduleId === moduleId && s.industry);
-	return list.find((s) => s.device === 'desktop') ?? list[0];
+/** Một ảnh trên trang: bản desktop, kèm bản điện thoại nếu có. */
+export interface TronShot { desktop: TronScreen; mobile?: TronScreen }
+export interface TronFlowItem { step: string; moduleId: string; shot: TronShot }
+export interface TronRoleItem { label: string; summary: string; shot?: TronShot }
+/** Dữ liệu đã chọn ảnh cho một ngành: mỗi ảnh chỉ xuất hiện một lần. */
+export interface TronIndustryView {
+	industry: TronIndustry;
+	flow: TronFlowItem[];
+	roles: TronRoleItem[];
+	/** Ảnh featured còn lại sau khi đã gán cho bước quy trình và vai trò (trang chủ ngành, chứng từ chính). */
+	extras: TronShot[];
 }

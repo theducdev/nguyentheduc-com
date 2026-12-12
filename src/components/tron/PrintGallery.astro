@@ -1,19 +1,40 @@
 ---
-// 7 mẫu in xem trước (chỉ ảnh, bấm để phóng to).
+// Chứng từ in: một báo giá lớn cạnh hóa đơn 80mm, năm mẫu còn lại thành dải nhỏ cuộn ngang.
 import type { TronPrint } from './tron-types';
 
 interface Props { prints: TronPrint[] }
 const { prints } = Astro.props;
+const quote = prints.find((p) => p.id === 'bao-gia')!;
+const receipt = prints.find((p) => p.id === 'hoa-don-ban-le-80mm')!;
+const rest = prints.filter((p) => p !== quote && p !== receipt);
+const attrs = (p: TronPrint) => ({
+	'data-lightbox': '', 'data-src': p.file, 'data-w': p.width, 'data-h': p.height,
+	'data-alt': `Mẫu in ${p.name}`, 'data-caption': p.name,
+});
 ---
 
-<section class="tron-section" id="chung-tu-in" aria-labelledby="tron-in-h">
-	<h2 id="tron-in-h" class="tron-h2">Chứng từ in đúng kiểu Việt Nam</h2>
-	<p class="tron-lead">Có tên và địa chỉ công ty, số tiền bằng chữ, số dạng 1.234.567, ngày tháng kiểu Việt Nam.</p>
-	<ul class="tron-prints">
-		{prints.map((p) => (
+<section class="tron-section tron-prints" id="chung-tu-in" aria-labelledby="tron-in-h">
+	<h2 id="tron-in-h" class="tron-h2">Chứng từ in theo kiểu Việt Nam</h2>
+	<p class="tron-lead">
+		Báo giá và hóa đơn bán lẻ khổ 80mm dưới đây có tên và địa chỉ công ty, thuế GTGT tự cộng, số tiền bằng chữ, số dạng 1.234.567
+		và ngày tháng kiểu Việt Nam. Năm mẫu còn lại nằm ở dải cuối.
+	</p>
+
+	<div class="tron-print-hero">
+		{[quote, receipt].map((p) => (
+			<figure class={p === quote ? 'tron-print-main' : 'tron-print-receipt'}>
+				<button type="button" class="tron-shot-btn" {...attrs(p)} aria-label={`Xem lớn mẫu in ${p.name}`}>
+					<img src={p.file} alt={`Mẫu in ${p.name}`} width={p.width} height={p.height} loading="lazy" decoding="async" />
+				</button>
+				<figcaption>{p.name}</figcaption>
+			</figure>
+		))}
+	</div>
+
+	<ul class="tron-print-strip" aria-label="Các mẫu in khác">
+		{rest.map((p) => (
 			<li>
-				<button type="button" class="tron-shot-btn" data-lightbox data-src={p.file} data-alt={`Mẫu in ${p.name}`}
-					data-w={p.width} data-h={p.height} data-caption={p.name} aria-label={`Phóng to mẫu in ${p.name}`}>
+				<button type="button" class="tron-shot-btn" {...attrs(p)} aria-label={`Xem lớn mẫu in ${p.name}`}>
 					<img src={p.file} alt={`Mẫu in ${p.name}`} width={p.width} height={p.height} loading="lazy" decoding="async" />
 				</button>
 				<span>{p.name}</span>

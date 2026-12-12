@@ -1,0 +1,53 @@
+---
+// So sánh 8 ngành: bảng phần × ngành trong <details>, cột đầu ghim, cột ngành đang chọn được tô (CSS theo html[data-nganh]).
+import type { TronFeatures } from './tron-types';
+import { commonModuleIds } from './tron-views';
+
+interface Props { features: TronFeatures }
+const { features } = Astro.props;
+const { modules, industries } = features;
+const common = commonModuleIds(features);
+const rows = modules.filter((m) => !common.has(m.id));
+const featuresOf = (moduleId: string, code: string) =>
+	industries.find((i) => i.code === code)?.modules.find((m) => m.moduleId === moduleId)?.features;
+---
+
+<section class="tron-section tron-compare" id="so-sanh" aria-labelledby="tron-compare-h">
+	<details>
+		<summary><h2 id="tron-compare-h" class="tron-h2">So sánh 8 ngành</h2></summary>
+		<p class="tron-lead">
+			Bấm một dấu tích để xem các việc của phần đó trong ngành. Thu chi, nhân sự và báo cáo có ở cả 8 ngành nên không ghi vào bảng.
+		</p>
+		<div class="tron-table-scroll" tabindex="0" role="region" aria-label="Bảng phần theo ngành">
+			<table class="tron-matrix">
+				<thead>
+					<tr>
+						<th scope="col">Phần</th>
+						{industries.map((i) => <th scope="col" data-col={i.code}>{i.label}</th>)}
+					</tr>
+				</thead>
+				<tbody>
+					{rows.map((m) => (
+						<tr>
+							<th scope="row">{m.name}</th>
+							{industries.map((i) => {
+								const list = featuresOf(m.id, i.code);
+								return (
+									<td data-col={i.code}>
+										{list ? (
+											<button type="button" class="tron-cell" aria-label={`${m.name} có trong ngành ${i.label}`}
+												data-cell-label={`${m.name}, ${i.label}`} data-cell-features={list.join(' · ')}></button>
+										) : (
+											<span class="tron-cell-empty"><span class="sr-only">Không có</span></span>
+										)}
+									</td>
+								);
+							})}
+						</tr>
+					))}
+				</tbody>
+			</table>
+		</div>
+		<p class="tron-matrix-detail" data-matrix-detail aria-live="polite">Chưa chọn ô nào.</p>
+	</details>
+</section>

@@ -1,0 +1,18 @@
+---
+// Lời của Đức ở cuối trang: ai làm Trọn, demo thế nào, bao giờ trả lời. Chỉ ghi những điều có thật.
+interface Props { zaloUrl: string }
+const { zaloUrl } = Astro.props;
+---
+
+<section class="tron-section tron-founder" id="duc" aria-labelledby="tron-founder-h">
+	<img src="/avatar.jpg" alt="Nguyễn Thế Đức" width="96" height="96" loading="lazy" decoding="async" />
+	<div>
+		<h2 id="tron-founder-h" class="tron-h2">Mình là Đức, người làm Trọn</h2>
+		<p>
+			Bạn nhắn Zalo cho mình, mình demo qua chia sẻ màn hình trước. Hợp thì mình hẹn ngày mở dùng thử.
+			Mình thường trả lời trong ngày.
+		</p>
+		<a class="tron-btn" href={zaloUrl} target="_blank" rel="noopener noreferrer">Nhắn Zalo cho Đức</a>
+		<p class="tron-phone">Zalo 0834 869 558</p>
+	</div>
+</section>

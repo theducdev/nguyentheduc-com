@@ -1,0 +1,106 @@
+/* === Trọn product page (/products/tron): nền trang, đầu trang, ô chọn ngành, nút, thanh Zalo, phần Đức ===
+   Màu lấy từ biến của site (--accent, --background, --foreground, --border) nên đúng ở cả hai chế độ.
+   Chữ trên nền nhấn dùng var(--background): trắng ở chế độ sáng, xanh đêm ở chế độ tối (đều đạt AA). */
+
+:root {
+	--tron-line: color-mix(in srgb, var(--foreground) 50%, var(--background));   /* viền ô bấm, ≥ 3:1 */
+	--tron-text-2: color-mix(in srgb, var(--foreground) 74%, var(--background)); /* chữ phụ, ≥ 4.5:1 */
+	--tron-tint: color-mix(in srgb, var(--accent) 14%, var(--background));
+	--tron-tint-soft: color-mix(in srgb, var(--foreground) 6%, var(--background));
+}
+
+.tron-page {
+	margin-inline: calc(50% - min(35rem, 50vw - 1rem));
+	overflow-x: clip;
+}
+.tron-page :focus-visible,
+.tron-sticky :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tron-page h1, .tron-page h2, .tron-page h3 { text-wrap: balance; }
+.tron-lead { margin: 0 0 1rem; max-width: 36rem; color: var(--tron-text-2); text-wrap: pretty; }
+.tron-section { margin: 3.5rem 0; }
+.tron-h2 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 0.5rem; }
+.tron-h3 { font-size: 1.05rem; font-weight: 700; margin: 2rem 0 0.5rem; }
+
+/* Nút */
+.tron-btn {
+	display: inline-flex; align-items: center; justify-content: center;
+	min-height: 48px; padding: 0.7rem 1.5rem;
+	background: var(--accent); color: var(--background);
+	border-radius: 8px; font-weight: 700; font-size: 1rem;
+	transition: transform 0.15s ease;
+}
+.tron-btn:hover { transform: translateY(-1px); }
+.tron-phone { margin: 0.45rem 0 0; color: var(--tron-text-2); font-variant-numeric: tabular-nums; }
+
+/* Đầu trang: chữ trước, ảnh lớn bên dưới */
+.tron-hero { margin: 2rem 0 3rem; }
+.tron-hero h1 { max-width: 20ch; font-size: clamp(2rem, 1.2rem + 3.6vw, 3rem); line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 1rem; }
+.tron-hero-lead { max-width: 40rem; margin: 0 0 1rem; font-size: 1.125rem; text-wrap: pretty; }
+.tron-hero-price { margin: 0; font-size: 1.2rem; font-weight: 700; max-width: 36rem; text-wrap: balance; }
+.tron-hero-year { margin: 0.25rem 0 1.25rem; color: var(--tron-text-2); text-wrap: balance; }
+.tron-hero-img {
+	width: 100%; height: auto; max-height: 30rem; margin-top: 1.75rem;
+	object-fit: cover; object-position: top left;
+	border: 1px solid var(--tron-line); border-radius: 12px;
+}
+
+/* Ô chọn ngành: radio gốc phủ lên ô nên có sẵn bàn phím và đọc được bằng trình đọc màn hình */
+.tron-picker-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; border: 0; padding: 0; margin: 0; min-width: 0; }
+.tron-pick { position: relative; display: block; }
+.tron-pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.tron-pick span {
+	display: flex; align-items: center; justify-content: center;
+	min-height: 48px; padding: 0.4rem 0.75rem;
+	border: 1.5px solid var(--tron-line); border-radius: 8px;
+	font-weight: 600; text-align: center;
+	transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.tron-pick:hover span { border-color: var(--accent); }
+.tron-pick input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--background); }
+.tron-pick input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Dòng "đang xem" */
+.tron-viewing { margin: 0 0 0.75rem; color: var(--tron-text-2); font-size: 0.95rem; }
+.tron-viewing strong { color: var(--foreground); }
+.tron-viewing a, .tron-compare a, .tron-year-one a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; display: inline-block; padding: 0.7rem 0.35rem; margin: -0.7rem -0.35rem; }
+
+/* Phần Đức */
+.tron-founder {
+	display: grid; grid-template-columns: 4.5rem 1fr; gap: 1rem 1.25rem; align-items: start;
+	padding: 1.5rem 1.25rem; border: 1px dashed var(--tron-line); border-radius: 12px; background: var(--tron-tint-soft);
+}
+.tron-founder img { width: 4.5rem; height: 4.5rem; border-radius: 50%; object-fit: cover; }
+.tron-founder .tron-h2 { font-size: 1.3rem; }
+.tron-founder p { margin: 0 0 1rem; max-width: 38rem; text-wrap: pretty; }
+.tron-founder .tron-phone { margin-top: 0.45rem; }
+.tron-back { margin: 2rem 0 0; }
+.tron-back a { display: inline-block; padding: 0.75rem 0; color: var(--tron-text-2); }
+.tron-back a:hover { color: var(--accent); }
+
+/* Thanh Zalo ghim đáy: chỉ trên điện thoại */
+.tron-sticky { display: none; }
+
+@media (min-width: 640px) {
+	.tron-picker-grid { grid-template-columns: repeat(4, 1fr); }
+	.tron-founder { grid-template-columns: 6rem 1fr; padding: 2rem; }
+	.tron-founder img { width: 6rem; height: 6rem; }
+}
+
+@media (max-width: 639px) {
+	.tron-section { margin: 2.5rem 0; }
+	.tron-hero { margin: 1.25rem 0 2.5rem; }
+	.tron-hero-cta .tron-btn { width: 100%; }
+	.tron-sticky {
+		display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+		padding: 0.5rem 1rem calc(0.5rem + env(safe-area-inset-bottom));
+		background: var(--background); border-top: 1px solid var(--tron-line);
+		transform: translateY(110%); visibility: hidden;
+		transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.28s;
+	}
+	.tron-sticky.is-visible { transform: none; visibility: visible; }
+	.tron-sticky .tron-btn { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.tron-sticky, .tron-btn, .tron-pick span { transition: none; }
+}

@@ -1,0 +1,21 @@
+---
+// "Bạn kinh doanh gì?": 8 ô chọn ngành (radio gốc nên có sẵn bàn phím). Trạng thái ngành do TronScripts giữ.
+import type { TronIndustry } from './tron-types';
+
+interface Props { industries: TronIndustry[] }
+const { industries } = Astro.props;
+---
+
+<section class="tron-section tron-picker" id="chon-nganh" aria-labelledby="tron-picker-h">
+	<h2 id="tron-picker-h" class="tron-h2">Bạn kinh doanh gì?</h2>
+	<p class="tron-lead">Chọn một ngành, các phần bên dưới sẽ hiện những gì ngành đó dùng.</p>
+	<fieldset class="tron-picker-grid">
+		<legend class="sr-only">Ngành kinh doanh</legend>
+		{industries.map((i) => (
+			<label class="tron-pick">
+				<input type="radio" name="nganh" value={i.code} />
+				<span>{i.label}</span>
+			</label>
+		))}
+	</fieldset>
+</section>

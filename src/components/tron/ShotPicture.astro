@@ -1,0 +1,16 @@
+---
+// Ảnh màn hình bấm để phóng to; điện thoại dùng ảnh chụp từ điện thoại nếu có (mobileOf).
+import type { TronShot } from './tron-types';
+import { lightboxAttrs } from './tron-views';
+
+interface Props { shot: TronShot }
+const { shot } = Astro.props;
+const { desktop: d, mobile: m } = shot;
+---
+
+<button type="button" class="tron-shot-btn" {...lightboxAttrs(shot)} aria-label={`Xem lớn: ${d.alt}`}>
+	<picture>
+		{m && <source media="(max-width: 639px)" srcset={m.file} width={m.width} height={m.height} />}
+		<img src={d.file} alt={d.alt} width={d.width} height={d.height} loading="lazy" decoding="async" />
+	</picture>
+</button>

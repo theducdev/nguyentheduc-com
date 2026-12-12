@@ -1,0 +1,12 @@
+---
+// Dòng nhắc ngành đang xem, đổi theo ngành đã chọn (CSS theo html[data-nganh]); "đổi ngành" quay về chỗ chọn.
+import type { TronIndustry } from './tron-types';
+
+interface Props { industries: TronIndustry[] }
+const { industries } = Astro.props;
+---
+
+<p class="tron-viewing">
+	Đang xem: {industries.map((i) => <strong data-panel={i.code}>{i.label}</strong>)} ·
+	<a href="#chon-nganh" data-change-industry>đổi ngành</a>
+</p>
