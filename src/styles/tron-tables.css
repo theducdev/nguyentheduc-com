@@ -71,7 +71,13 @@
 .tron-cell:hover, .tron-cell:focus-visible { background: var(--tron-tint); }
 .tron-cell-empty { display: flex; min-height: 44px; align-items: center; justify-content: center; }
 .tron-cell-empty::before { width: 0.6rem; height: 2px; background: var(--tron-line); opacity: 0.6; }
-.tron-matrix-detail { min-height: 3rem; margin: 0.75rem 0 0; font-size: 0.95rem; color: var(--tron-text-2); text-wrap: pretty; }
+/* Dòng chi tiết ghim ngay trên bảng: luôn thấy khi bấm một ô ở hàng dưới, cao sẵn hai dòng để không giật bố cục */
+.tron-matrix-detail {
+	position: sticky; top: 0; z-index: 3; min-height: 3.6rem; margin: 0.5rem 0;
+	padding: 0.55rem 0.75rem; background: var(--tron-tint); border: 1px solid var(--tron-line); border-radius: 8px;
+	font-size: 0.95rem; color: var(--foreground); text-wrap: pretty;
+}
+.tron-cell.is-selected { box-shadow: inset 0 0 0 2px var(--accent); }
 
 @media (max-width: 639px) {
 	/* Cột đầu hẹp lại để chừa chỗ cho các cột ngành */

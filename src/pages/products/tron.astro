@@ -15,7 +15,7 @@ import StickyZalo from '../../components/tron/StickyZalo.astro';
 import Lightbox from '../../components/tron/Lightbox.astro';
 import TronScripts from '../../components/tron/TronScripts.astro';
 import type { TronFeatures, TronScreens } from '../../components/tron/tron-types';
-import { buildIndustryViews } from '../../components/tron/tron-views';
+import { buildIndustryViews, ogImageFile } from '../../components/tron/tron-views';
 import { heroLeadFor } from '../../components/tron/tron-hero-copy';
 import featuresJson from '../../data/tron-features.json';
 import screensJson from '../../data/tron-screens.json';
@@ -28,6 +28,8 @@ const data = screensJson as TronScreens;
 const views = buildIndustryViews(features, data);
 const codes = features.industries.map((i) => i.code);
 const DEFAULT_CODE = codes[0];
+// Ảnh đầu trang của từng ngành (desktop, điện thoại nếu có) để script đầu trang preload ảnh của ngành đang chọn.
+const heroFiles = Object.fromEntries(views.map((v) => [v.industry.code, [v.hero.desktop.file, v.hero.mobile?.file ?? null]]));
 const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 
 // Hiện/ẩn theo ngành bằng CSS trên html[data-nganh] nên không nháy khi mở link #nganh=...
@@ -47,29 +49,40 @@ const DESC =
 <BaseLayout
 	title={TITLE}
 	description={DESC}
-	ogImage={data.og.file.replace(/\.webp$/, '.jpg')}
+	ogImage={ogImageFile(data.og)}
 	ogImageAlt={data.hero.alt}
 	ogImageWidth={data.og.width}
 	ogImageHeight={data.og.height}
 	ogType="product"
 >
 	<style is:inline set:html={industryCss}></style>
-	<script is:inline define:vars={{ codes }}>
+	<script is:inline define:vars={{ codes, heroFiles, defaultCode: DEFAULT_CODE }}>
 		var m = /^#nganh=([a-z-]+)$/.exec(location.hash);
 		if (m && codes.indexOf(m[1]) > -1) document.documentElement.dataset.nganh = m[1];
+		// Ảnh đầu trang của mọi ngành đều lazy trong HTML; chỉ ảnh của ngành đang chọn (mặc định hoặc theo #nganh=) được preload sớm.
+		var files = heroFiles[document.documentElement.dataset.nganh || defaultCode];
+		function preload(href, media) {
+			var l = document.createElement('link');
+			l.rel = 'preload'; l.as = 'image'; l.href = href; l.setAttribute('fetchpriority', 'high');
+			if (media) l.media = media;
+			document.head.appendChild(l);
+		}
+		if (files[1]) { preload(files[1], '(max-width: 639px)'); preload(files[0], '(min-width: 640px)'); }
+		else preload(files[0]);
 	</script>
 
 	<div class="tron-page">
 		<header class="tron-hero tron-cols">
 			<h1>Trọn: phần mềm quản lý theo ngành</h1>
+			<IndustryPicker industries={features.industries} defaultCode={DEFAULT_CODE} />
 			{views.map((v) => (
 				<p class="tron-hero-lead" data-panel={v.industry.code}>
-					{v.industry.label}: {lowerFirst(heroLeadFor(v.industry.code))} Giao diện tiếng Việt, dùng được trên điện thoại.
+					<span class="tron-lead-eg">Ví dụ ngành </span><span class="tron-lead-pick">Ngành </span>{v.industry.label}: {lowerFirst(heroLeadFor(v.industry.code))}
 				</p>
 			))}
 			<p class="tron-hero-price">299.000đ/tháng cho 5 người</p>
-			<p class="tron-hero-setup">Phí cài đặt và hướng dẫn trả một lần từ 3.000.000đ · dùng thử miễn phí 7 ngày</p>
-			<p class="tron-hero-year">Năm đầu, gói 5 người: từ 5.990.000đ, đã gồm phí cài đặt và hướng dẫn.</p>
+			<p class="tron-hero-setup">Dùng thử miễn phí 7 ngày · cài đặt một lần từ 3.000.000đ</p>
+			<p class="tron-hero-year">Năm đầu gói 5 người từ 5.990.000đ, đã gồm cài đặt.</p>
 			<div class="tron-hero-cta">
 				<a class="tron-btn" href={ZALO} target="_blank" rel="noopener noreferrer" data-hero-cta>Nhắn Zalo xem demo</a>
 				<div class="tron-hero-person">
@@ -77,10 +90,15 @@ const DESC =
 					<p>Nhắn thẳng cho Đức, người làm Trọn<br />Zalo 0834 869 558</p>
 				</div>
 			</div>
-			<IndustryHero views={views} defaultCode={DEFAULT_CODE} />
+			<IndustryHero views={views} />
+			<script is:inline define:vars={{ defaultCode: DEFAULT_CODE }}>
+				// Ảnh đầu trang của ngành đang chọn tải sớm và ưu tiên cao; ảnh các ngành khác vẫn lazy.
+				var active = document.documentElement.dataset.nganh || defaultCode;
+				var heroImg = document.querySelector('.tron-hero-shot[data-panel="' + active + '"] img');
+				if (heroImg) { heroImg.loading = 'eager'; heroImg.fetchPriority = 'high'; }
+			</script>
 		</header>
 
-		<IndustryPicker industries={features.industries} defaultCode={DEFAULT_CODE} />
 		<IndustryModules features={features} views={views} />
 		<OrderFlow views={views} />
 		<IndustryRoles views={views} />

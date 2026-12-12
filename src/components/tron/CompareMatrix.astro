@@ -1,7 +1,7 @@
 ---
 // So sánh 8 ngành: tiêu đề nằm ngoài <summary>, bảng phần × ngành trong <details>, cột đầu ghim,
-// cột ngành đang chọn được tô (CSS theo html[data-nganh]). Mỗi hàng chỉ có một ô là điểm dừng Tab (tabindex 0);
-// các ô còn lại dùng phím mũi tên (TronScripts).
+// cột ngành đang chọn được tô (CSS theo html[data-nganh]). Cả lưới chỉ có một điểm dừng Tab (tabindex 0, di chuyển theo ô đang chọn);
+// các ô còn lại dùng phím mũi tên. Dòng chi tiết nằm ghim ngay trên bảng để luôn thấy khi bấm ô (TronScripts).
 import type { TronFeatures } from './tron-types';
 import { commonModuleIds, moduleLabel } from './tron-views';
 
@@ -12,26 +12,27 @@ const common = commonModuleIds(features);
 const rows = modules.filter((m) => !common.has(m.id));
 const featuresOf = (moduleId: string, code: string) =>
 	industries.find((i) => i.code === code)?.modules.find((m) => m.moduleId === moduleId)?.features;
+// Ô đầu tiên có dấu tích là điểm dừng Tab ban đầu của cả bảng.
+const firstRow = rows.findIndex((m) => industries.some((i) => featuresOf(m.id, i.code)));
+const firstCode = industries.find((i) => featuresOf(rows[firstRow].id, i.code))?.code;
 ---
 
 <section class="tron-section tron-cols tron-compare" id="so-sanh" aria-labelledby="tron-compare-h">
 	<h2 id="tron-compare-h" class="tron-h2">So sánh 8 ngành</h2>
 	<details class="tron-wide">
-		<summary>Xem bảng phần theo ngành</summary>
-		<p class="tron-lead">
-			Bấm một dấu tích để xem các việc của phần đó trong ngành. Thu chi, nhân sự và báo cáo có ở cả 8 ngành nên không ghi vào bảng.
-		</p>
-		<div class="tron-table-scroll" tabindex="0" role="region" aria-label="Bảng phần theo ngành">
+		<summary>Xem ngành nào có phần nào</summary>
+		<p class="tron-lead">Thu chi, nhân sự và báo cáo có ở cả 8 ngành nên không ghi vào bảng.</p>
+		<p class="tron-matrix-detail" data-matrix-detail data-placeholder="Bấm dấu tích để xem ngành đó có những việc gì." aria-live="polite">Bấm dấu tích để xem ngành đó có những việc gì.</p>
+		<div class="tron-table-scroll" role="region" aria-label="Bảng phần theo ngành" data-matrix-scroll>
 			<table class="tron-matrix">
 				<thead>
 					<tr>
-						<th scope="col">Phần</th>
+						<th scope="col">Phần mềm có</th>
 						{industries.map((i) => <th scope="col" data-col={i.code}>{i.label}</th>)}
 					</tr>
 				</thead>
 				<tbody>
-					{rows.map((m) => {
-						const firstWith = industries.find((i) => featuresOf(m.id, i.code))?.code;
+					{rows.map((m, rowIndex) => {
 						return (
 						<tr>
 							<th scope="row">{m.name}</th>
@@ -41,7 +42,7 @@ const featuresOf = (moduleId: string, code: string) =>
 									<td data-col={i.code}>
 										{list ? (
 											<button type="button" class="tron-cell" aria-label={`${m.name} có trong ngành ${i.label}`}
-												tabindex={i.code === firstWith ? 0 : -1} data-cell-label={`${moduleLabel(features, i, m.id)}, ${i.label}`} data-cell-features={list.join(' · ')}></button>
+												tabindex={rowIndex === firstRow && i.code === firstCode ? 0 : -1} data-cell-label={`${moduleLabel(features, i, m.id)}, ${i.label}`} data-cell-features={list.join(', ')}></button>
 										) : (
 											<span class="tron-cell-empty"><span class="sr-only">Không có</span></span>
 										)}
@@ -54,6 +55,5 @@ const featuresOf = (moduleId: string, code: string) =>
 				</tbody>
 			</table>
 		</div>
-		<p class="tron-matrix-detail" data-matrix-detail aria-live="polite">Chưa chọn ô nào.</p>
 	</details>
 </section>

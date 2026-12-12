@@ -1,5 +1,4 @@
-// Kiểu dữ liệu theo hợp đồng src/data/tron-features.json và tron-screens.json
-// (xem plans/261212-1400-add-tron-erp-product-page/data-contract.md).
+// Kiểu dữ liệu theo hợp đồng của src/data/tron-features.json và tron-screens.json.
 export interface TronModule { id: string; name: string; summary: string; icon: string }
 export interface TronPlatformFeature { id: string; name: string; summary: string }
 export interface TronMenuGroup { group: string | null; moduleId: string; items: string[] }
@@ -57,10 +56,10 @@ export interface TronRoleItem { label: string; summary: string; shot?: TronShot 
 /** Dữ liệu đã chọn ảnh cho một ngành: mỗi ảnh chỉ xuất hiện một lần. */
 export interface TronIndustryView {
 	industry: TronIndustry;
-	/** Ảnh đầu trang của ngành: trang chủ ngành đã cắt, kèm bản điện thoại. */
+	/** Ảnh đầu trang của ngành: chứng từ chính (báo giá hoặc chi tiết hóa đơn) trong các ảnh featured; có bản điện thoại nếu có. */
 	hero: TronShot;
 	flow: TronFlowItem[];
 	roles: TronRoleItem[];
-	/** Ảnh featured còn lại sau khi đã gán cho đầu trang, bước quy trình và vai trò (chứng từ chính). */
+	/** Ảnh featured còn lại sau khi đã gán cho đầu trang và bước quy trình (trang đầu của ngành). */
 	extras: TronShot[];
 }

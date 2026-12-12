@@ -31,14 +31,14 @@ const setups = [
 ];
 const extras = [
 	['Tùy biến theo yêu cầu', `${money(500_000)} – ${money(30_000_000)}`],
-	['Cài trên máy chủ của công ty bạn', `${money(5_000_000)} + ${money(1_000_000)} – ${money(2_000_000)}/tháng`],
+	['Cài trên máy chủ của công ty bạn', `${money(5_000_000)} cài đặt, sau đó ${money(1_000_000)} – ${money(2_000_000)}/tháng`],
 	['Tên miền riêng', money(500_000)],
 ];
 ---
 
-<section class="tron-section tron-cols" id="bang-gia" aria-labelledby="tron-gia-h">
+<section class="tron-section tron-sec-air tron-cols" id="bang-gia" aria-labelledby="tron-gia-h">
 	<h2 id="tron-gia-h" class="tron-h2">Bảng giá</h2>
-	<p class="tron-lead">Giá thuê đã gồm chỗ lưu dữ liệu, bạn không phải thuê máy chủ. Trả theo năm chỉ tính 10 tháng, tức bớt 2 tháng.</p>
+	<p class="tron-lead">Mỗi hệ thống có thuê bao và một khoản phí cài đặt bắt buộc, trả một lần. Giá thuê đã gồm chỗ lưu dữ liệu, bạn không phải thuê máy chủ. Trả theo năm chỉ tính 10 tháng, tức bớt 2 tháng.</p>
 
 	<div class="tron-table-scroll" tabindex="0" role="region" aria-label="Bảng giá thuê bao">
 		<table class="tron-pricing">
@@ -58,7 +58,7 @@ const extras = [
 	</div>
 
 	<div class="tron-year-one">
-		<p>Năm đầu = thuê bao năm + phí cài đặt và hướng dẫn gói Khởi động ({money(SETUP_BASIC)}), từ:</p>
+		<p>Tổng năm đầu (đã gồm cài đặt gói Khởi động):</p>
 		<ul>
 			{plans.map((p) => <li><span>{p.users} người</span> <strong>{money(p.year + SETUP_BASIC)}</strong></li>)}
 		</ul>
@@ -68,7 +68,7 @@ const extras = [
 		Dùng thử miễn phí 7 ngày, tối đa 5 người dùng, có sẵn dữ liệu mẫu của ngành bạn.
 	</p>
 
-	<h3 class="tron-h3">Phí cài đặt và hướng dẫn (trả một lần, chọn một gói, bắt buộc)</h3>
+	<h3 class="tron-h3">Phí cài đặt: trả một lần, chọn một trong hai gói</h3>
 	<div class="tron-setups">
 		{setups.map((s) => (
 			<div class="tron-setup">

@@ -1,6 +1,7 @@
 ---
 // "Ngành của bạn có gì": phần riêng của ngành đang chọn, kèm việc cụ thể lấy từ modules[].features.
 // Tên phần lấy theo mục menu thật của ngành (moduleLabel), không dùng tên chung của phần.
+// Phần chỉ có một mục thì gộp thành một dòng "Cũng có: ..." ở cuối danh sách, không để cột phải trống.
 import type { TronFeatures, TronIndustryView } from './tron-types';
 import { commonModuleIds, moduleLabel } from './tron-views';
 import IndustryNote from './IndustryNote.astro';
@@ -9,23 +10,30 @@ import ShotPicture from './ShotPicture.astro';
 interface Props { features: TronFeatures; views: TronIndustryView[] }
 const { features, views } = Astro.props;
 const common = commonModuleIds(features);
+const alsoHas = (v: TronIndustryView) =>
+	v.industry.modules.filter((m) => !common.has(m.moduleId) && m.features.length <= 1).map((m) => moduleLabel(features, v.industry, m.moduleId));
 ---
 
-<section class="tron-section tron-cols" id="nganh-cua-ban" aria-labelledby="tron-modules-h">
-	<h2 id="tron-modules-h" class="tron-h2">Ngành của bạn có gì</h2>
+<section class="tron-section tron-sec-tight tron-cols" id="nganh-cua-ban" aria-labelledby="tron-modules-h">
 	<IndustryNote industries={views.map((v) => v.industry)} />
+	<h2 id="tron-modules-h" class="tron-h2">Ngành của bạn có gì</h2>
 
 	{views.map((v) => (
 		<div class="tron-industry-modules" data-panel={v.industry.code}>
 			<p class="tron-lead">{v.industry.description.replace(/\.$/, "")}.</p>
 			<ul class="tron-module-list">
-				{v.industry.modules.filter((m) => !common.has(m.moduleId)).map((m) => (
+				{v.industry.modules.filter((m) => !common.has(m.moduleId) && m.features.length > 1).map((m) => (
 					<li>
 						<span class="tron-module-name">{moduleLabel(features, v.industry, m.moduleId)}</span>
-						{/* Phần chỉ có một mục thì tên phần đã là mục đó, không lặp lại */}
-						{m.features.length > 1 && <span class="tron-module-items">{m.features.join(' · ')}</span>}
+						<span class="tron-module-items">{m.features.join(', ')}</span>
 					</li>
 				))}
+				{alsoHas(v).length > 0 && (
+					<li>
+						<span class="tron-module-name">Cũng có</span>
+						<span class="tron-module-items">{alsoHas(v).join(', ')}</span>
+					</li>
+				)}
 			</ul>
 			{v.extras.length > 0 && (
 				<div class="tron-extras-shots">

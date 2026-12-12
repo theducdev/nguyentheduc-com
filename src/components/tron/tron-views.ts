@@ -1,17 +1,32 @@
 // Chọn ảnh cho từng ngành theo hợp đồng dữ liệu và kiểm luật lúc build.
 // Thiếu một điều kiện bắt buộc là build lỗi ngay, không render trang thiếu ảnh.
-import { existsSync } from 'node:fs';
+import { statSync } from 'node:fs';
 import { join } from 'node:path';
 import type {
-	TronFeatures, TronFlowItem, TronIndustry, TronIndustryView, TronRoleItem, TronScreen, TronScreens, TronShot,
+	TronFeatures, TronFlowItem, TronImage, TronIndustry, TronIndustryView, TronRoleItem, TronScreen, TronScreens, TronShot,
 } from './tron-types';
 
 const MAX_FEATURED_PER_INDUSTRY = 4;
 const INDUSTRY_COUNT = 8;
 const PRINT_COUNT = 7;
 const REQUIRED_PRINTS = ['bao-gia', 'hoa-don-ban-le-80mm'];
+/** Mã ngành đi vào CSS, địa chỉ #nganh= và id ảnh nên chỉ nhận chữ thường và dấu gạch. */
+const INDUSTRY_CODE = /^[a-z-]+$/;
+/** Ảnh đầu trang là chứng từ chính của ngành: báo giá, hoặc chi tiết hóa đơn nếu ngành không có báo giá. */
+const HERO_DOC_ID = /(bao-gia|chi-tiet)/;
 
-const fileExists = (file: string) => existsSync(join(process.cwd(), 'public', file));
+/** File tĩnh phải khai báo bằng đường dẫn bắt đầu bằng "/" và là file thật trong public/. */
+function fileExists(file: string): boolean {
+	if (!file.startsWith('/') || file.includes('..')) return false;
+	try {
+		return statSync(join(process.cwd(), 'public', file)).isFile();
+	} catch {
+		return false;
+	}
+}
+
+/** Ảnh og dùng bản .jpg cùng tên với bản .webp trong dữ liệu. */
+export const ogImageFile = (og: TronImage) => og.file.replace(/\.webp$/, '.jpg');
 
 /** Kiểm tính hợp lệ của một ảnh dùng trên trang. */
 function checkScreen(s: TronScreen, errors: string[]) {
@@ -23,7 +38,8 @@ function checkScreen(s: TronScreen, errors: string[]) {
 	if (s.cropped !== true) errors.push(`${at}: chưa cắt vùng nội dung (cropped)`);
 }
 
-function viewForIndustry(ind: TronIndustry, screens: TronScreen[], errors: string[]): TronIndustryView {
+/** Dựng dữ liệu một ngành; thiếu ảnh đầu trang thì ghi lỗi và bỏ qua các kiểm tra sau của ngành đó. */
+function viewForIndustry(ind: TronIndustry, screens: TronScreen[], errors: string[]): TronIndustryView | null {
 	const mine = screens.filter((s) => s.industry === ind.code);
 	const desktop = mine.filter((s) => s.device === 'desktop');
 	const used = new Set<string>();
@@ -40,17 +56,21 @@ function viewForIndustry(ind: TronIndustry, screens: TronScreen[], errors: strin
 		return { desktop: d, mobile };
 	};
 
-	// 0. Đầu trang: trang chủ của ngành (id <mã>-trang-chu) đã cắt, kèm bản điện thoại.
-	const homeShot = desktop.find((s) => s.id === `${ind.code}-trang-chu`);
-	if (homeShot) checkScreen(homeShot, errors);
-	else errors.push(`${ind.code}: thiếu ảnh trang chủ ${ind.code}-trang-chu cho đầu trang`);
-	const hero = homeShot ? take(homeShot) : ({ desktop: desktop[0] } as TronShot);
-	if (homeShot && !hero.mobile) errors.push(`${ind.code}: ảnh trang chủ thiếu bản điện thoại (mobileOf=${homeShot.id})`);
+	// 0. Đầu trang: chứng từ chính của ngành trong các ảnh featured (không lấy trang đầu). Có bản điện thoại thì dùng.
+	const heroDoc = desktop.find((s) => s.featured === true && HERO_DOC_ID.test(s.id));
+	if (!heroDoc) {
+		errors.push(`${ind.code}: không có ảnh featured là báo giá hoặc chi tiết hóa đơn cho đầu trang`);
+		return null;
+	}
+	checkScreen(heroDoc, errors);
+	const hero = take(heroDoc);
 
-	// 1. Quy trình: mỗi bước đúng một ảnh desktop đã cắt và một ảnh điện thoại.
+	// 1. Quy trình: mỗi bước đúng một ảnh desktop đã cắt và một ảnh điện thoại. Bước mà ảnh đã nằm ở đầu trang thì bỏ khỏi dải.
 	const flow: TronFlowItem[] = [];
 	for (const f of ind.flow) {
-		const candidates = desktop.filter((s) => s.flowStep === f.step && !used.has(s.id));
+		const all = desktop.filter((s) => s.flowStep === f.step);
+		if (all.some((s) => s.id === heroDoc.id)) continue;
+		const candidates = all.filter((s) => !used.has(s.id));
 		const pick = candidates.find((s) => s.featured) ?? candidates[0];
 		if (!pick) {
 			errors.push(`${ind.code}: bước "${f.step}" không có ảnh desktop`);
@@ -61,16 +81,17 @@ function viewForIndustry(ind: TronIndustry, screens: TronScreen[], errors: strin
 		if (!shot.mobile) errors.push(`${ind.code}: bước "${f.step}" thiếu ảnh điện thoại (mobileOf=${pick.id})`);
 		flow.push({ step: f.step, moduleId: f.moduleId, shot });
 	}
+	if (flow.length === 0) errors.push(`${ind.code}: quy trình không có bước nào`);
 
-	// 2. Vai trò: chỉ vai nào có ảnh riêng chưa dùng mới có nút xem.
+	// 2. Vai trò: chỉ vai nào có ảnh riêng (ảnh không featured) mới có nút xem.
 	const roles: TronRoleItem[] = ind.roles.map((r) => {
-		const pick = desktop.find((s) => s.role === r.label && !used.has(s.id) && s.cropped === true);
+		const pick = desktop.find((s) => s.role === r.label && !s.featured && !used.has(s.id) && s.cropped === true);
 		if (!pick) return { label: r.label, summary: r.summary };
 		checkScreen(pick, errors);
 		return { label: r.label, summary: r.summary, shot: take(pick) };
 	});
 
-	// 3. Ảnh featured còn lại (trang chủ ngành, chứng từ chính).
+	// 3. Ảnh featured còn lại (trang đầu của ngành).
 	const extras = desktop
 		.filter((s) => s.featured === true && !used.has(s.id))
 		.map((s) => {
@@ -85,14 +106,23 @@ function viewForIndustry(ind: TronIndustry, screens: TronScreen[], errors: strin
 export function buildIndustryViews(features: TronFeatures, data: TronScreens): TronIndustryView[] {
 	const errors: string[] = [];
 	if (features.industries.length !== INDUSTRY_COUNT) errors.push(`tron-features.json cần đủ ${INDUSTRY_COUNT} ngành, hiện có ${features.industries.length}`);
+	const codeSeen = new Set<string>();
+	for (const { code } of features.industries) {
+		if (!INDUSTRY_CODE.test(code)) errors.push(`mã ngành "${code}" không hợp lệ (chỉ a-z và dấu gạch)`);
+		if (codeSeen.has(code)) errors.push(`mã ngành "${code}" bị trùng`);
+		codeSeen.add(code);
+	}
 	if (features.modules.length === 0) errors.push('tron-features.json thiếu modules');
 	if (data.prints.length !== PRINT_COUNT) errors.push(`tron-screens.json cần đủ ${PRINT_COUNT} mẫu in, hiện có ${data.prints.length}`);
 	for (const id of REQUIRED_PRINTS) if (!data.prints.some((p) => p.id === id)) errors.push(`thiếu mẫu in ${id}`);
 	for (const p of data.prints) if (!fileExists(p.file)) errors.push(`mẫu in ${p.id}: thiếu file ${p.file}`);
 	for (const [name, img] of [['hero', data.hero], ['thumbnail', data.thumbnail], ['og', data.og]] as const)
 		if (!fileExists(img.file)) errors.push(`${name}: thiếu file ${img.file}`);
+	if (!fileExists(ogImageFile(data.og))) errors.push(`og: thiếu file ${ogImageFile(data.og)} (ảnh chia sẻ dùng bản .jpg)`);
 
-	const views = features.industries.map((ind) => viewForIndustry(ind, data.screens, errors));
+	const views = features.industries
+		.map((ind) => viewForIndustry(ind, data.screens, errors))
+		.filter((v): v is TronIndustryView => v !== null);
 
 	// Mỗi ảnh chỉ xuất hiện một lần trên toàn trang.
 	const seen = new Set<string>();

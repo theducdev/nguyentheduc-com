@@ -1,22 +1,22 @@
 ---
-// Ảnh đầu trang theo ngành đang chọn: mỗi ngành một ảnh trang chủ đã cắt (điện thoại dùng bản điện thoại).
-// Ảnh của ngành mặc định tải ngay và là ảnh LCP; các ngành còn lại lazy và bị ẩn nên chỉ tải khi được chọn.
+// Ảnh đầu trang theo ngành đang chọn: chứng từ chính của ngành (báo giá hoặc chi tiết hóa đơn); điện thoại dùng bản điện thoại nếu có.
+// Mọi ảnh đều lazy trong HTML nên ảnh của ngành mặc định không bị tải ưu tiên khi link mở ngành khác (#nganh=...).
+// Script đặt ngay sau khối này (tron.astro) bật eager + fetchpriority=high cho ảnh của ngành đang chọn.
 // width/height luôn có để trình duyệt giữ chỗ trước, không xê dịch bố cục.
 import type { TronIndustryView } from './tron-types';
 
-interface Props { views: TronIndustryView[]; defaultCode: string }
-const { views, defaultCode } = Astro.props;
+interface Props { views: TronIndustryView[] }
+const { views } = Astro.props;
 ---
 
 {views.map((v) => {
 	const { desktop: d, mobile: m } = v.hero;
-	const first = v.industry.code === defaultCode;
 	return (
 		<div class="tron-wide tron-hero-shot" data-panel={v.industry.code}>
 			<picture>
 				{m && <source media="(max-width: 639px)" srcset={m.file} width={m.width} height={m.height} />}
 				<img class="tron-hero-img" src={d.file} alt={d.alt} width={d.width} height={d.height}
-					loading={first ? 'eager' : 'lazy'} fetchpriority={first ? 'high' : undefined} decoding="async" />
+					loading="lazy" decoding="async" />
 			</picture>
 		</div>
 	);

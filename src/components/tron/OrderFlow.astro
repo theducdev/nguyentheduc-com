@@ -3,17 +3,15 @@
 // Ảnh trong dải là bản chụp điện thoại vì chữ vẫn đọc được ở cỡ thẻ; bấm vào ảnh mở bản lớn (TronScripts).
 // Bộ đếm "2/8" và nút Trước/Sau do TronScripts cập nhật theo vị trí cuộn.
 import type { TronIndustryView } from './tron-types';
-import IndustryNote from './IndustryNote.astro';
 import ShotPicture from './ShotPicture.astro';
 
 interface Props { views: TronIndustryView[] }
 const { views } = Astro.props;
 ---
 
-<section class="tron-section tron-cols" id="don-hang" aria-labelledby="tron-flow-h">
+<section class="tron-section tron-sec-tight tron-cols" id="don-hang" aria-labelledby="tron-flow-h">
 	<h2 id="tron-flow-h" class="tron-h2">Từ lúc có khách đến lúc thu tiền</h2>
-	<IndustryNote industries={views.map((v) => v.industry)} />
-	<p class="tron-lead">Ảnh chụp từ bản demo có dữ liệu mẫu. Bấm vào ảnh để xem rõ.</p>
+	<p class="tron-lead">Ảnh từ bản demo, dữ liệu mẫu. Bấm ảnh để phóng to.</p>
 
 	{views.map((v) => (
 		<div class="tron-wide tron-flow-wrap" data-panel={v.industry.code} data-flow>
