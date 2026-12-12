@@ -77,7 +77,6 @@
 			const items = (cell.dataset.cellFeatures || '').split('|').filter(Boolean);
 			detail.textContent = `${cell.dataset.cellLabel}: ${items.join(' · ')}`;
 		};
-		cell.addEventListener('mouseenter', show);
 		cell.addEventListener('focus', show);
 		cell.addEventListener('click', show);
 	});

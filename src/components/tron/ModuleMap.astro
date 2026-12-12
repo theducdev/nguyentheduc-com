@@ -11,8 +11,7 @@ const { modules, industries } = features;
 const sampleItems = (moduleId: string): string[] => {
 	const seen = new Set<string>();
 	for (const ind of industries)
-		for (const g of ind.menu)
-			if (g.moduleId === moduleId) g.items.forEach((i) => seen.add(i));
+		ind.modules.find((m) => m.moduleId === moduleId)?.features.forEach((f) => seen.add(f));
 	return [...seen].slice(0, 4);
 };
 const industryOf = (moduleId: string, code: string) =>
@@ -74,7 +73,7 @@ const industryOf = (moduleId: string, code: string) =>
 										<button type="button" class="tron-cell" aria-label={`${m.name} có trong ngành ${ind.label}`}
 											data-cell-features={hit.features.join('|')} data-cell-label={`${m.name} — ${ind.label}`}>✓</button>
 									) : (
-										<span class="tron-cell-empty" aria-label="Không có">–</span>
+										<span class="tron-cell-empty"><span aria-hidden="true">–</span><span class="sr-only">Không có</span></span>
 									)}
 								</td>
 							);

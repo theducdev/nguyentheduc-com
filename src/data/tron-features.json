@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T15:05:25+07:00",
+  "generatedAt": "2026-12-12T17:42:24+07:00",
   "modules": [
     {
       "id": "ban-hang",
@@ -96,7 +96,7 @@
     {
       "id": "mau-in",
       "name": "Chứng từ in đúng kiểu Việt Nam",
-      "summary": "Báo giá, đơn bán, phiếu kho, phiếu thu chi, hóa đơn có logo công ty, số tiền bằng chữ, số dạng 1.234.567 ₫ và ngày dd/mm/yyyy."
+      "summary": "Báo giá, đơn bán, phiếu kho, phiếu thu chi, hóa đơn có tên và địa chỉ công ty, số tiền bằng chữ, số dạng 1.234.567 và ngày tháng kiểu Việt Nam."
     },
     {
       "id": "phan-quyen",

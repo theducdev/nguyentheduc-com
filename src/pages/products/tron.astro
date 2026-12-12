@@ -31,7 +31,7 @@ const DESC =
 <BaseLayout
 	title={TITLE}
 	description={DESC}
-	ogImage={data.og.file}
+	ogImage={data.og.file.replace(/\.webp$/, '.jpg')}
 	ogImageAlt={data.hero.alt}
 	ogImageWidth={data.og.width}
 	ogImageHeight={data.og.height}
