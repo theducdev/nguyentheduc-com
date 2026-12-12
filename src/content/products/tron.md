@@ -7,7 +7,7 @@ price: "Từ 299.000đ/tháng"
 priceNote: "Thuê bao đã gồm máy chủ, dùng thử 7 ngày"
 buyLink: https://zalo.me/0834869558
 buyLabel: "Nhận demo đúng ngành"
-order: 3
+order: 5
 ---
 
 Trang giới thiệu đầy đủ của Trọn nằm ở `/products/tron` (trang riêng, không render từ file này).
