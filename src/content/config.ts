@@ -20,6 +20,8 @@ const products = defineCollection({
     description: z.string(),
     thumbnail: z.string(),
     status: z.enum(['live', 'beta', 'wip', 'paused']).default('live'),
+    // service = dịch vụ làm theo yêu cầu: hiện nhãn "Dịch vụ" thay cho trạng thái phát hành
+    kind: z.enum(['product', 'service']).default('product'),
     price: z.string().optional(),
     priceAmount: z.number().optional(),
     priceNote: z.string().optional(),
