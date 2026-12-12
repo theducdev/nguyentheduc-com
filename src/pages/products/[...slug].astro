@@ -3,6 +3,9 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BuyButton from '../../components/BuyButton.astro';
 import SaleCountdown from '../../components/SaleCountdown.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import projectsData from '../../data/projects.json';
+import type { Project } from '../../data/project-categories';
 
 export async function getStaticPaths() {
   // Trọn có trang riêng src/pages/products/tron.astro → không sinh route trùng
@@ -26,6 +29,13 @@ const STATUS_LABEL: Record<string, { label: string; color: string }> = {
 const SERVICE_LABEL = { label: 'Dịch vụ', color: '#7c3aed' };
 const status = d.kind === 'service' ? SERVICE_LABEL : STATUS_LABEL[d.status];
 
+// Slug sai trong featuredProjects làm build lỗi ngay, không render thẻ trống
+const featured = d.featuredProjects.map((slug) => {
+  const found = (projectsData as Project[]).find((p) => p.slug === slug);
+  if (!found) throw new Error(`featuredProjects: không có dự án "${slug}" trong projects.json`);
+  return found;
+});
+
 const saleActive =
   !!d.salePriceAmount && (!d.saleHardDeadline || d.saleHardDeadline.getTime() > Date.now());
 ---
@@ -40,8 +50,17 @@ const saleActive =
   ogType="product"
 >
   <article class="prose">
-    <img src={d.thumbnail} alt={d.title}
-         style="width: 100%; max-height: 360px; object-fit: cover; border-radius: 12px; margin-bottom: 1.5rem; background: var(--muted);" />
+    {d.heroImage ? (
+      <figure class="product-shot product-hero">
+        <a href={d.heroImage} target="_blank" rel="noopener" aria-label="Mở ảnh cỡ lớn">
+          <img src={d.heroImage} alt={d.heroAlt ?? d.title} fetchpriority="high" decoding="async" />
+        </a>
+        {d.heroCaption && <figcaption>{d.heroCaption}</figcaption>}
+      </figure>
+    ) : (
+      <img src={d.thumbnail} alt={d.title}
+           style="width: 100%; max-height: 360px; object-fit: cover; border-radius: 12px; margin-bottom: 1.5rem; background: var(--muted);" />
+    )}
 
     <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.5rem;">
       <h1 style="margin: 0;">{d.title}</h1>
@@ -90,12 +109,28 @@ const saleActive =
             </a>
           ) : null}
           {d.ctaNote && <p class="buy-cta-note">{d.ctaNote}</p>}
+          {d.kind === 'service' && (
+            <p class="buy-person">
+              <img src="/avatar.jpg" alt="" width="48" height="48" loading="lazy" />
+              <span>Mình là Đức, người trực tiếp gọi khám với bạn.</span>
+            </p>
+          )}
         </div>
       )
     }
 
     <hr style="margin: 2rem 0;" />
     <Content />
+
+    {
+      featured.length > 0 && (
+        <section class="product-projects" aria-labelledby="product-projects-h">
+          <h2 id="product-projects-h">Vài dự án mình đã làm cho khách</h2>
+          {featured.map((proj) => <ProjectCard project={proj} />)}
+          <p><a href="/projects/">Xem toàn bộ dự án →</a></p>
+        </section>
+      )
+    }
 
     {
       d.priceAmount && (
@@ -114,9 +149,28 @@ const saleActive =
         </div>
       )
     }
+
+    {
+      !d.priceAmount && d.buyLink && (
+        <div style="text-align: center; margin: 3rem 0 1rem 0;">
+          <a href={d.buyLink} target={d.buyLink.startsWith('http') ? '_blank' : undefined}
+             rel={d.buyLink.startsWith('http') ? 'noopener noreferrer' : undefined}
+             class="btn-buy-large">
+            {d.buyLabel}
+          </a>
+          {d.ctaNote && <p class="buy-cta-note buy-cta-note-bottom">{d.ctaNote}</p>}
+        </div>
+      )
+    }
   </article>
 
   <div class="all-posts-link" style="margin-top: 2rem;">
     <a href="/products/">← Quay lại danh sách sản phẩm</a>
   </div>
 </BaseLayout>
+
+<script>
+  // Vẽ sơ đồ luồng cho thẻ dự án (nếu trang có); không có thẻ nào thì không làm gì
+  import { mountFlows } from '../../scripts/rough-flow-diagram';
+  mountFlows('.project-flow');
+</script>
