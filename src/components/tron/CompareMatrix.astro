@@ -1,7 +1,9 @@
 ---
-// So sánh 8 ngành: bảng phần × ngành trong <details>, cột đầu ghim, cột ngành đang chọn được tô (CSS theo html[data-nganh]).
+// So sánh 8 ngành: tiêu đề nằm ngoài <summary>, bảng phần × ngành trong <details>, cột đầu ghim,
+// cột ngành đang chọn được tô (CSS theo html[data-nganh]). Mỗi hàng chỉ có một ô là điểm dừng Tab (tabindex 0);
+// các ô còn lại dùng phím mũi tên (TronScripts).
 import type { TronFeatures } from './tron-types';
-import { commonModuleIds } from './tron-views';
+import { commonModuleIds, moduleLabel } from './tron-views';
 
 interface Props { features: TronFeatures }
 const { features } = Astro.props;
@@ -12,9 +14,10 @@ const featuresOf = (moduleId: string, code: string) =>
 	industries.find((i) => i.code === code)?.modules.find((m) => m.moduleId === moduleId)?.features;
 ---
 
-<section class="tron-section tron-compare" id="so-sanh" aria-labelledby="tron-compare-h">
-	<details>
-		<summary><h2 id="tron-compare-h" class="tron-h2">So sánh 8 ngành</h2></summary>
+<section class="tron-section tron-cols tron-compare" id="so-sanh" aria-labelledby="tron-compare-h">
+	<h2 id="tron-compare-h" class="tron-h2">So sánh 8 ngành</h2>
+	<details class="tron-wide">
+		<summary>Xem bảng phần theo ngành</summary>
 		<p class="tron-lead">
 			Bấm một dấu tích để xem các việc của phần đó trong ngành. Thu chi, nhân sự và báo cáo có ở cả 8 ngành nên không ghi vào bảng.
 		</p>
@@ -27,7 +30,9 @@ const featuresOf = (moduleId: string, code: string) =>
 					</tr>
 				</thead>
 				<tbody>
-					{rows.map((m) => (
+					{rows.map((m) => {
+						const firstWith = industries.find((i) => featuresOf(m.id, i.code))?.code;
+						return (
 						<tr>
 							<th scope="row">{m.name}</th>
 							{industries.map((i) => {
@@ -36,7 +41,7 @@ const featuresOf = (moduleId: string, code: string) =>
 									<td data-col={i.code}>
 										{list ? (
 											<button type="button" class="tron-cell" aria-label={`${m.name} có trong ngành ${i.label}`}
-												data-cell-label={`${m.name}, ${i.label}`} data-cell-features={list.join(' · ')}></button>
+												tabindex={i.code === firstWith ? 0 : -1} data-cell-label={`${moduleLabel(features, i, m.id)}, ${i.label}`} data-cell-features={list.join(' · ')}></button>
 										) : (
 											<span class="tron-cell-empty"><span class="sr-only">Không có</span></span>
 										)}
@@ -44,7 +49,8 @@ const featuresOf = (moduleId: string, code: string) =>
 								);
 							})}
 						</tr>
-					))}
+						);
+					})}
 				</tbody>
 			</table>
 		</div>

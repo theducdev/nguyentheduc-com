@@ -1,5 +1,6 @@
 ---
 // Hộp phóng to ảnh dùng chung. Nút đóng nằm ngoài ảnh; trên điện thoại ảnh hiện cỡ thật, kéo để xem, chạm vào ảnh để vừa màn hình/phóng.
+// Thẻ <img> được tạo lúc mở (TronScripts) nên lúc tải trang không có ảnh rỗng.
 ---
 
 <dialog id="tron-lightbox" class="tron-lightbox" aria-label="Xem ảnh lớn">
@@ -8,6 +9,5 @@
 		<button type="button" class="tron-lightbox-close" data-lightbox-close>Đóng</button>
 	</div>
 	<div class="tron-lightbox-stage" data-lightbox-stage>
-		<img alt="" data-lightbox-img />
 	</div>
 </dialog>

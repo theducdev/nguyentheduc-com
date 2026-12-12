@@ -4,8 +4,10 @@
 
 /* Phần riêng của ngành: hai cột tên phần / việc cụ thể, kẻ nét đứt như site */
 .tron-module-list { margin: 0 0 1.25rem; }
-.tron-module-list dt { margin: 0; padding-top: 0.7rem; border-top: 1px dashed var(--border); font-weight: 700; }
-.tron-module-list dd { margin: 0; padding: 0.15rem 0 0.7rem; color: var(--tron-text-2); text-wrap: pretty; }
+.tron-module-list { list-style: none; padding: 0; }
+.tron-module-list li { display: grid; gap: 0.15rem 1rem; padding: 0.7rem 0; border-top: 1px dashed var(--border); }
+.tron-module-name { font-weight: 700; }
+.tron-module-items { color: var(--tron-text-2); text-wrap: pretty; }
 .tron-extras-shots { margin: 0 0 1.25rem; max-width: 40rem; }
 .tron-common { margin: 1rem 0 0; padding: 0.85rem 1rem; background: var(--tron-tint-soft); border-radius: 8px; max-width: 36rem; text-wrap: pretty; }
 
@@ -15,17 +17,34 @@
 .tron-shot-btn { display: block; width: 100%; padding: 0; cursor: zoom-in; }
 .tron-shot-btn img { width: 100%; height: auto; border: 1px solid var(--tron-line); border-radius: 8px; }
 
-/* Quy trình: dòng thời gian gọn, mỗi bước một ảnh đã cắt */
-.tron-flow { list-style: none; margin: 0 0 0 7px; padding: 0 0 0 1rem; border-left: 2px solid var(--tron-line); }
-.tron-flow-step { position: relative; display: grid; gap: 0.6rem 1.5rem; padding: 0 0 2rem 1.25rem; }
-.tron-flow-step:last-child { padding-bottom: 0; }
+/* Quy trình: dải ngang cuộn có điểm dừng; mỗi bước một thẻ cùng chiều cao, ảnh nằm trong khung cố định (cắt đáy ảnh dài) */
+/* Dải rộng hơn cột chữ nhưng bắt đầu thẳng hàng với cột chữ (--inset); cuộn sang phải tới mép khung */
+.tron-flow-wrap { --inset: max(0px, calc(50% - 23rem)); }
+.tron-flow-nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 0.25rem; padding-inline: var(--inset); }
+.tron-flow-count { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.tron-flow-btns { display: flex; gap: 0.5rem; }
+.tron-link-btn[disabled] { opacity: 0.45; cursor: default; }
+.tron-flow {
+	position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: min(20rem, 84%); grid-template-rows: auto auto;
+	column-gap: 1rem; margin: 0; padding: 1.25rem var(--inset) 0.75rem; list-style: none;
+	overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--inset); scrollbar-width: thin;
+}
+/* Mỗi thẻ gồm hai hàng dùng chung với các thẻ khác (subgrid): chữ cao bằng thẻ chữ dài nhất nên ảnh luôn thẳng hàng */
+.tron-flow-step { position: relative; display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0.6rem; scroll-snap-align: start; }
 .tron-flow-step::before {
-	content: ""; position: absolute; left: calc(-1rem - 7px); top: 0.4rem;
+	content: ""; position: absolute; left: 0; top: -1.25rem; z-index: 1;
 	width: 12px; height: 12px; border-radius: 50%;
 	background: var(--background); border: 3px solid var(--accent);
 }
+.tron-flow-step::after { content: ""; position: absolute; left: 0; right: -1rem; top: calc(-1.25rem + 5px); height: 2px; background: var(--tron-line); }
+.tron-flow-step:last-child::after { right: 0; }
 .tron-flow-text h3 { margin: 0; font-size: 1.05rem; }
-.tron-flow-text p { margin: 0.2rem 0 0; color: var(--tron-text-2); text-wrap: pretty; }
+.tron-flow-text p { margin: 0.2rem 0 0; font-size: 0.95rem; color: var(--tron-text-2); text-wrap: pretty; }
+.tron-flow-step .tron-shot-btn {
+	aspect-ratio: 5 / 6; overflow: hidden;
+	background: var(--tron-tint-soft); border: 1px solid var(--tron-line); border-radius: 8px;
+}
+.tron-flow-step .tron-shot-btn img { border: 0; border-radius: 0; }
 
 /* Vai trò: một dòng mỗi vai; nút xem chỉ ở vai có ảnh */
 .tron-roles { list-style: none; margin: 0; padding: 0; }
@@ -62,29 +81,8 @@
 .tron-lightbox-stage.is-zoomed img { max-width: none; cursor: zoom-out; }
 
 @media (min-width: 640px) {
-	.tron-module-list { display: grid; grid-template-columns: 15rem 1fr; }
-	.tron-module-list dt { padding: 0.7rem 1rem 0.7rem 0; }
-	.tron-module-list dd { padding: 0.7rem 0; border-top: 1px dashed var(--border); }
+	.tron-module-list li { grid-template-columns: 15rem 1fr; }
 	.tron-prints { padding: 2rem; }
 	.tron-print-hero { grid-template-columns: minmax(0, 26rem) minmax(0, 17rem); justify-content: center; gap: 2rem; }
 	.tron-print-strip { justify-content: center; }
-}
-
-@media (min-width: 900px) {
-	.tron-flow-step { grid-template-columns: 15rem minmax(0, 36rem); align-items: start; }
-}
-
-/* Điện thoại: dòng thời gian nằm ngang, vuốt để xem từng bước (giữ trang ngắn, ảnh vẫn rộng đủ để đọc chữ) */
-@media (max-width: 639px) {
-	.tron-flow {
-		display: flex; gap: 1rem; margin: 0; padding: 1.25rem 0 0.75rem; border-left: 0;
-		overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin;
-	}
-	.tron-flow-step { flex: 0 0 84%; display: block; padding: 0; scroll-snap-align: start; }
-	.tron-flow-step:last-child { padding: 0; }
-	.tron-flow-step::before { left: 0; top: -1.25rem; z-index: 1; }
-	.tron-flow-step::after { content: ""; position: absolute; left: 0; right: -1rem; top: calc(-1.25rem + 5px); height: 2px; background: var(--tron-line); }
-	.tron-flow-step:last-child::after { right: 0; }
-	.tron-flow-text { min-height: 4.5rem; }
-	.tron-flow-step .tron-shot-btn { margin-top: 0.6rem; }
 }

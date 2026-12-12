@@ -40,6 +40,13 @@ function viewForIndustry(ind: TronIndustry, screens: TronScreen[], errors: strin
 		return { desktop: d, mobile };
 	};
 
+	// 0. Đầu trang: trang chủ của ngành (id <mã>-trang-chu) đã cắt, kèm bản điện thoại.
+	const homeShot = desktop.find((s) => s.id === `${ind.code}-trang-chu`);
+	if (homeShot) checkScreen(homeShot, errors);
+	else errors.push(`${ind.code}: thiếu ảnh trang chủ ${ind.code}-trang-chu cho đầu trang`);
+	const hero = homeShot ? take(homeShot) : ({ desktop: desktop[0] } as TronShot);
+	if (homeShot && !hero.mobile) errors.push(`${ind.code}: ảnh trang chủ thiếu bản điện thoại (mobileOf=${homeShot.id})`);
+
 	// 1. Quy trình: mỗi bước đúng một ảnh desktop đã cắt và một ảnh điện thoại.
 	const flow: TronFlowItem[] = [];
 	for (const f of ind.flow) {
@@ -71,7 +78,7 @@ function viewForIndustry(ind: TronIndustry, screens: TronScreen[], errors: strin
 			return take(s);
 		});
 
-	return { industry: ind, flow, roles, extras };
+	return { industry: ind, hero, flow, roles, extras };
 }
 
 /** Dựng dữ liệu hiển thị cho 8 ngành; ném lỗi gom đủ mọi vi phạm. */
@@ -90,7 +97,7 @@ export function buildIndustryViews(features: TronFeatures, data: TronScreens): T
 	// Mỗi ảnh chỉ xuất hiện một lần trên toàn trang.
 	const seen = new Set<string>();
 	for (const v of views) {
-		const ids = [...v.flow.map((f) => f.shot), ...v.roles.flatMap((r) => (r.shot ? [r.shot] : [])), ...v.extras]
+		const ids = [v.hero, ...v.flow.map((f) => f.shot), ...v.roles.flatMap((r) => (r.shot ? [r.shot] : [])), ...v.extras]
 			.flatMap((s) => [s.desktop.id, ...(s.mobile ? [s.mobile.id] : [])]);
 		for (const id of ids) {
 			if (seen.has(id)) errors.push(`ảnh ${id} xuất hiện hơn một lần`);
@@ -121,4 +128,24 @@ export function lightboxAttrs(shot: TronShot): Record<string, string | number> {
 		'data-src': d.file, 'data-w': d.width, 'data-h': d.height, 'data-alt': d.alt, 'data-caption': d.caption,
 		...(m ? { 'data-src-m': m.file, 'data-w-m': m.width, 'data-h-m': m.height, 'data-alt-m': m.alt } : {}),
 	};
+}
+
+/**
+ * Tên phần theo ngành, suy ra từ các mục menu thật của ngành đó để không lộ tên chung của phần.
+ * Phần chỉ có một mục thì lấy chính mục đó ("Lịch hẹn", "Thẻ thành viên"); phần bảng giá chỉ giữ vế có mục tương ứng
+ * ("Bảng giá và khuyến mãi"); các phần khác giữ tên chung.
+ */
+export function moduleLabel(features: TronFeatures, industry: TronIndustry, moduleId: string): string {
+	const name = features.modules.find((m) => m.id === moduleId)?.name ?? moduleId;
+	const list = industry.modules.find((m) => m.moduleId === moduleId)?.features ?? [];
+	if (list.length === 1) return list[0];
+	if (moduleId === 'bang-gia' && list.length > 1) {
+		const text = list.join(' ').toLowerCase();
+		const parts = name.split(/,\s*| và /).filter((p) => text.includes(p.toLowerCase()));
+		if (parts.length > 0) {
+			const joined = parts.length > 1 ? `${parts.slice(0, -1).join(', ')} và ${parts[parts.length - 1]}` : parts[0];
+			return joined.charAt(0).toUpperCase() + joined.slice(1);
+		}
+	}
+	return name;
 }

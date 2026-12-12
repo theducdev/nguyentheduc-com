@@ -1,5 +1,7 @@
 ---
-// "Từ lúc có khách đến lúc thu tiền": dòng thời gian các bước của ngành đang chọn, mỗi bước một ảnh đã cắt.
+// "Từ lúc có khách đến lúc thu tiền": dải ngang các bước của ngành đang chọn (cả máy tính lẫn điện thoại), mỗi bước một ảnh.
+// Ảnh trong dải là bản chụp điện thoại vì chữ vẫn đọc được ở cỡ thẻ; bấm vào ảnh mở bản lớn (TronScripts).
+// Bộ đếm "2/8" và nút Trước/Sau do TronScripts cập nhật theo vị trí cuộn.
 import type { TronIndustryView } from './tron-types';
 import IndustryNote from './IndustryNote.astro';
 import ShotPicture from './ShotPicture.astro';
@@ -8,22 +10,33 @@ interface Props { views: TronIndustryView[] }
 const { views } = Astro.props;
 ---
 
-<section class="tron-section" id="don-hang" aria-labelledby="tron-flow-h">
+<section class="tron-section tron-cols" id="don-hang" aria-labelledby="tron-flow-h">
 	<h2 id="tron-flow-h" class="tron-h2">Từ lúc có khách đến lúc thu tiền</h2>
 	<IndustryNote industries={views.map((v) => v.industry)} />
-	<p class="tron-lead">Ảnh chụp từ bản demo có dữ liệu mẫu. Chạm vào ảnh để xem lớn.</p>
+	<p class="tron-lead">Ảnh chụp từ bản demo có dữ liệu mẫu. Bấm vào ảnh để xem rõ.</p>
 
 	{views.map((v) => (
-		<ol class="tron-flow" data-panel={v.industry.code}>
-			{v.flow.map((f) => (
-				<li class="tron-flow-step">
-					<div class="tron-flow-text">
-						<h3>{f.step}</h3>
-						<p>{f.shot.desktop.caption}</p>
-					</div>
-					<ShotPicture shot={f.shot} />
-				</li>
-			))}
-		</ol>
+		<div class="tron-wide tron-flow-wrap" data-panel={v.industry.code} data-flow>
+			<div class="tron-flow-nav">
+				<p class="tron-flow-count" aria-live="polite">
+					<span class="sr-only">Bước </span><span data-flow-current>1</span>/{v.flow.length}
+				</p>
+				<div class="tron-flow-btns">
+					<button type="button" class="tron-link-btn" data-flow-prev>Trước</button>
+					<button type="button" class="tron-link-btn" data-flow-next>Sau</button>
+				</div>
+			</div>
+			<ol class="tron-flow">
+				{v.flow.map((f) => (
+					<li class="tron-flow-step">
+						<div class="tron-flow-text">
+							<h3>{f.step}</h3>
+							<p>{f.shot.desktop.caption}</p>
+						</div>
+						<ShotPicture shot={f.shot} phone />
+					</li>
+				))}
+			</ol>
+		</div>
 	))}
 </section>

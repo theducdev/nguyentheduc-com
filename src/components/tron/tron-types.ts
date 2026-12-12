@@ -57,8 +57,10 @@ export interface TronRoleItem { label: string; summary: string; shot?: TronShot 
 /** Dữ liệu đã chọn ảnh cho một ngành: mỗi ảnh chỉ xuất hiện một lần. */
 export interface TronIndustryView {
 	industry: TronIndustry;
+	/** Ảnh đầu trang của ngành: trang chủ ngành đã cắt, kèm bản điện thoại. */
+	hero: TronShot;
 	flow: TronFlowItem[];
 	roles: TronRoleItem[];
-	/** Ảnh featured còn lại sau khi đã gán cho bước quy trình và vai trò (trang chủ ngành, chứng từ chính). */
+	/** Ảnh featured còn lại sau khi đã gán cho đầu trang, bước quy trình và vai trò (chứng từ chính). */
 	extras: TronShot[];
 }

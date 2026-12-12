@@ -1,7 +1,9 @@
 ---
 // Bảng giá công khai. Số liệu theo quyết định đã chốt; tổng năm đầu tính từ chính các số đó.
+// Một kiểu ghi tiền cho cả trang: số đầy đủ kèm "đ" (money).
 const money = (n: number) => `${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.')}đ`;
 const SETUP_BASIC = 3_000_000;
+const SETUP_FULL = [8_000_000, 15_000_000];
 const plans = [
 	{ users: 5, month: 299_000, year: 2_990_000 },
 	{ users: 15, month: 699_000, year: 6_990_000 },
@@ -18,7 +20,7 @@ const setups = [
 	},
 	{
 		name: 'Đầy đủ',
-		price: '8 – 15 triệu',
+		price: `${money(SETUP_FULL[0])} – ${money(SETUP_FULL[1])}`,
 		items: [
 			'Khảo sát cách làm việc của công ty bạn',
 			'Cấu hình theo quy trình của bạn',
@@ -28,45 +30,45 @@ const setups = [
 	},
 ];
 const extras = [
-	['Tùy biến theo yêu cầu', '500.000đ – 30 triệu'],
-	['Cài trên máy chủ riêng của bạn', '5.000.000đ + 1 – 2 triệu/tháng'],
-	['Tên miền riêng', '500.000đ'],
+	['Tùy biến theo yêu cầu', `${money(500_000)} – ${money(30_000_000)}`],
+	['Cài trên máy chủ của công ty bạn', `${money(5_000_000)} + ${money(1_000_000)} – ${money(2_000_000)}/tháng`],
+	['Tên miền riêng', money(500_000)],
 ];
 ---
 
-<section class="tron-section" id="bang-gia" aria-labelledby="tron-gia-h">
+<section class="tron-section tron-cols" id="bang-gia" aria-labelledby="tron-gia-h">
 	<h2 id="tron-gia-h" class="tron-h2">Bảng giá</h2>
-	<p class="tron-lead">Thuê bao đã gồm máy chủ. Trả theo năm chỉ tính 10 tháng, tức bớt 2 tháng.</p>
+	<p class="tron-lead">Giá thuê đã gồm chỗ lưu dữ liệu, bạn không phải thuê máy chủ. Trả theo năm chỉ tính 10 tháng, tức bớt 2 tháng.</p>
 
 	<div class="tron-table-scroll" tabindex="0" role="region" aria-label="Bảng giá thuê bao">
 		<table class="tron-pricing">
 			<thead>
 				<tr><th scope="col">Gói</th><th scope="col" class="num">Mỗi tháng</th><th scope="col" class="num">Mỗi năm</th></tr>
 			</thead>
-			{plans.map((p) => (
-				<tbody>
+			<tbody>
+				{plans.map((p) => (
 					<tr>
 						<th scope="row">{p.users} người dùng</th>
 						<td class="num">{money(p.month)}</td>
 						<td class="num">{money(p.year)}</td>
 					</tr>
-					<tr class="tron-year-one">
-						<td colspan="3">
-							Năm đầu, gói {p.users} người: từ <strong>{money(p.year + SETUP_BASIC)}</strong>
-							<a href="#hoi-dap">Hỏi đáp</a>
-							<span class="tron-year-sum">{money(p.year)} thuê bao năm + {money(SETUP_BASIC)} triển khai</span>
-						</td>
-					</tr>
-				</tbody>
-			))}
+				))}
+			</tbody>
 		</table>
+	</div>
+
+	<div class="tron-year-one">
+		<p>Năm đầu = thuê bao năm + phí cài đặt và hướng dẫn gói Khởi động ({money(SETUP_BASIC)}), từ:</p>
+		<ul>
+			{plans.map((p) => <li><span>{p.users} người</span> <strong>{money(p.year + SETUP_BASIC)}</strong></li>)}
+		</ul>
 	</div>
 
 	<p class="tron-trial">
 		Dùng thử miễn phí 7 ngày, tối đa 5 người dùng, có sẵn dữ liệu mẫu của ngành bạn.
 	</p>
 
-	<h3 class="tron-h3">Triển khai: bắt buộc khi thuê bao, chọn một, trả một lần</h3>
+	<h3 class="tron-h3">Phí cài đặt và hướng dẫn (trả một lần, chọn một gói, bắt buộc)</h3>
 	<div class="tron-setups">
 		{setups.map((s) => (
 			<div class="tron-setup">

@@ -1,6 +1,7 @@
 ---
 // Trang riêng của Trọn. Dữ liệu từ src/data/*.json: thiếu file hoặc sai hợp đồng là build lỗi ngay (không render trang rỗng).
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import IndustryHero from '../../components/tron/IndustryHero.astro';
 import IndustryPicker from '../../components/tron/IndustryPicker.astro';
 import IndustryModules from '../../components/tron/IndustryModules.astro';
 import OrderFlow from '../../components/tron/OrderFlow.astro';
@@ -15,6 +16,7 @@ import Lightbox from '../../components/tron/Lightbox.astro';
 import TronScripts from '../../components/tron/TronScripts.astro';
 import type { TronFeatures, TronScreens } from '../../components/tron/tron-types';
 import { buildIndustryViews } from '../../components/tron/tron-views';
+import { heroLeadFor } from '../../components/tron/tron-hero-copy';
 import featuresJson from '../../data/tron-features.json';
 import screensJson from '../../data/tron-screens.json';
 import '../../styles/tron.css';
@@ -26,6 +28,7 @@ const data = screensJson as TronScreens;
 const views = buildIndustryViews(features, data);
 const codes = features.industries.map((i) => i.code);
 const DEFAULT_CODE = codes[0];
+const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 
 // Hiện/ẩn theo ngành bằng CSS trên html[data-nganh] nên không nháy khi mở link #nganh=...
 const industryCss = codes
@@ -57,30 +60,35 @@ const DESC =
 	</script>
 
 	<div class="tron-page">
-		<header class="tron-hero">
+		<header class="tron-hero tron-cols">
 			<h1>Trọn: phần mềm quản lý theo ngành</h1>
-			<p class="tron-hero-lead">
-				Chọn nội thất là có lịch khảo sát và lệnh sản xuất. Chọn spa là có lịch hẹn và đối soát cuối ca.
-				Bán hàng, kho, thu chi và nhân sự đã cài sẵn, tiếng Việt, dùng được trên điện thoại.
-			</p>
-			<p class="tron-hero-price">Từ 299.000đ/tháng, triển khai một lần từ 3 triệu · dùng thử 7 ngày</p>
-			<p class="tron-hero-year">Năm đầu, gói 5 người: từ 5.990.000đ, đã gồm triển khai.</p>
+			{views.map((v) => (
+				<p class="tron-hero-lead" data-panel={v.industry.code}>
+					{v.industry.label}: {lowerFirst(heroLeadFor(v.industry.code))} Giao diện tiếng Việt, dùng được trên điện thoại.
+				</p>
+			))}
+			<p class="tron-hero-price">299.000đ/tháng cho 5 người</p>
+			<p class="tron-hero-setup">Phí cài đặt và hướng dẫn trả một lần từ 3.000.000đ · dùng thử miễn phí 7 ngày</p>
+			<p class="tron-hero-year">Năm đầu, gói 5 người: từ 5.990.000đ, đã gồm phí cài đặt và hướng dẫn.</p>
 			<div class="tron-hero-cta">
 				<a class="tron-btn" href={ZALO} target="_blank" rel="noopener noreferrer" data-hero-cta>Nhắn Zalo xem demo</a>
-				<p class="tron-phone">Zalo 0834 869 558</p>
+				<div class="tron-hero-person">
+					<img src="/avatar.jpg" alt="" width="40" height="40" decoding="async" />
+					<p>Nhắn thẳng cho Đức, người làm Trọn<br />Zalo 0834 869 558</p>
+				</div>
 			</div>
-			<img class="tron-hero-img" src={data.hero.file} alt={data.hero.alt} width={data.hero.width} height={data.hero.height} fetchpriority="high" decoding="async" />
+			<IndustryHero views={views} defaultCode={DEFAULT_CODE} />
 		</header>
 
-		<IndustryPicker industries={features.industries} />
+		<IndustryPicker industries={features.industries} defaultCode={DEFAULT_CODE} />
 		<IndustryModules features={features} views={views} />
 		<OrderFlow views={views} />
 		<IndustryRoles views={views} />
 		<PrintGallery prints={data.prints} />
+		<CompareMatrix features={features} />
 		<PricingTable />
 		<Faq />
 		<FounderNote zaloUrl={ZALO} />
-		<CompareMatrix features={features} />
 		<p class="tron-back"><a href="/products">← Quay lại danh sách sản phẩm</a></p>
 	</div>
 

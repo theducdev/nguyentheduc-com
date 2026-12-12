@@ -1,5 +1,5 @@
 ---
-// Chứng từ in: một báo giá lớn cạnh hóa đơn 80mm, năm mẫu còn lại thành dải nhỏ cuộn ngang.
+// Chứng từ in: một báo giá lớn cạnh hóa đơn 80mm, các mẫu còn lại thành dải nhỏ cuộn ngang.
 import type { TronPrint } from './tron-types';
 
 interface Props { prints: TronPrint[] }
@@ -13,14 +13,14 @@ const attrs = (p: TronPrint) => ({
 });
 ---
 
-<section class="tron-section tron-prints" id="chung-tu-in" aria-labelledby="tron-in-h">
+<section class="tron-section tron-cols tron-prints" id="chung-tu-in" aria-labelledby="tron-in-h">
 	<h2 id="tron-in-h" class="tron-h2">Chứng từ in theo kiểu Việt Nam</h2>
 	<p class="tron-lead">
 		Báo giá và hóa đơn bán lẻ khổ 80mm dưới đây có tên và địa chỉ công ty, thuế GTGT tự cộng, số tiền bằng chữ, số dạng 1.234.567
-		và ngày tháng kiểu Việt Nam. Năm mẫu còn lại nằm ở dải cuối.
+		và ngày tháng kiểu Việt Nam.
 	</p>
 
-	<div class="tron-print-hero">
+	<div class="tron-print-hero tron-wide">
 		{[quote, receipt].map((p) => (
 			<figure class={p === quote ? 'tron-print-main' : 'tron-print-receipt'}>
 				<button type="button" class="tron-shot-btn" {...attrs(p)} aria-label={`Xem lớn mẫu in ${p.name}`}>
@@ -31,7 +31,7 @@ const attrs = (p: TronPrint) => ({
 		))}
 	</div>
 
-	<ul class="tron-print-strip" aria-label="Các mẫu in khác">
+	<ul class="tron-print-strip tron-wide" aria-label="Các mẫu in khác">
 		{rest.map((p) => (
 			<li>
 				<button type="button" class="tron-shot-btn" {...attrs(p)} aria-label={`Xem lớn mẫu in ${p.name}`}>

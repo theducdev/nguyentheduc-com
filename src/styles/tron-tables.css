@@ -10,10 +10,15 @@
 .tron-pricing tbody { border-top: 1px solid var(--tron-line); }
 .tron-pricing tbody th { font-weight: 700; }
 .tron-pricing td.num { font-weight: 600; }
-.tron-year-one td { padding-top: 0; text-align: right; color: var(--tron-text-2); text-wrap: pretty; }
-.tron-year-one strong { color: var(--foreground); }
-.tron-year-sum { display: block; font-size: 0.88rem; }
 .tron-pricing tbody th { white-space: nowrap; }
+.tron-pricing tbody tr + tr > * { border-top: 1px dashed var(--border); }
+
+/* Tổng năm đầu: một khối gọn dưới bảng gói */
+.tron-year-one { margin: 1rem 0 0; }
+.tron-year-one p { margin: 0 0 0.35rem; color: var(--tron-text-2); text-wrap: pretty; }
+.tron-year-one ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; margin: 0; padding: 0; list-style: none; font-variant-numeric: tabular-nums; }
+.tron-year-one li span { color: var(--tron-text-2); }
+.tron-year-one li strong { font-size: 1.1rem; }
 
 .tron-trial { margin: 1.25rem 0 0; padding: 0.85rem 1rem; border-radius: 8px; background: var(--tron-tint); max-width: 46rem; text-wrap: pretty; }
 .tron-setups { display: grid; gap: 1.25rem 2rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
@@ -40,7 +45,10 @@
 }
 .tron-faq details[open] summary::before, .tron-compare details[open] summary::before { transform: rotate(45deg); }
 .tron-faq p { margin: 0 0 1rem; max-width: 42rem; text-wrap: pretty; }
-.tron-compare summary .tron-h2 { margin: 0; }
+/* <details> nở ra rộng hơn cột chữ cho bảng; phần chữ trong đó vẫn thẳng hàng với cột chữ của trang */
+.tron-compare details > summary, .tron-compare details > .tron-lead, .tron-compare details > .tron-matrix-detail {
+	max-width: 46rem; margin-left: max(0px, calc(50% - 23rem));
+}
 .tron-compare .tron-lead { margin-top: 0.5rem; }
 
 /* Bảng so sánh: cột đầu ghim khi kéo ngang, ô ≥ 44px, cột ngành đang chọn được tô (tron.astro sinh luật theo ngành) */
@@ -64,6 +72,11 @@
 .tron-cell-empty { display: flex; min-height: 44px; align-items: center; justify-content: center; }
 .tron-cell-empty::before { width: 0.6rem; height: 2px; background: var(--tron-line); opacity: 0.6; }
 .tron-matrix-detail { min-height: 3rem; margin: 0.75rem 0 0; font-size: 0.95rem; color: var(--tron-text-2); text-wrap: pretty; }
+
+@media (max-width: 639px) {
+	/* Cột đầu hẹp lại để chừa chỗ cho các cột ngành */
+	.tron-matrix thead th:first-child, .tron-matrix tbody th { width: 7rem; min-width: 7rem; max-width: 7rem; padding: 0 0.5rem; font-size: 0.82rem; }
+}
 
 @media (min-width: 640px) {
 	.tron-extras { grid-template-columns: 1fr auto; }

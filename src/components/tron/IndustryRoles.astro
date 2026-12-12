@@ -8,7 +8,7 @@ interface Props { views: TronIndustryView[] }
 const { views } = Astro.props;
 ---
 
-<section class="tron-section" id="vai-tro" aria-labelledby="tron-roles-h">
+<section class="tron-section tron-cols" id="vai-tro" aria-labelledby="tron-roles-h">
 	<h2 id="tron-roles-h" class="tron-h2">Ai dùng phần nào</h2>
 	<IndustryNote industries={views.map((v) => v.industry)} />
 	<p class="tron-lead">Mỗi người đăng nhập chỉ thấy phần việc của mình.</p>
