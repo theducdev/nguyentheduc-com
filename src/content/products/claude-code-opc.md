@@ -10,7 +10,7 @@ salePriceAmount: 499000
 transferContent: "MUA CLAUDECODE OPC"
 buyLabel: "Mua ngay"
 ctaNote: "Sau khóa học bạn có thể tự xây website, SaaS nhỏ, chatbot và tool AI dù không biết code."
-order: 1
+order: 3
 ---
 
 ## Demo kết quả

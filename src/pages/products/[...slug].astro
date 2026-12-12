@@ -23,7 +23,8 @@ const STATUS_LABEL: Record<string, { label: string; color: string }> = {
   wip: { label: 'Đang phát triển', color: '#0284c7' },
   paused: { label: 'Tạm dừng', color: '#6b7280' },
 };
-const status = STATUS_LABEL[d.status];
+const SERVICE_LABEL = { label: 'Dịch vụ', color: '#7c3aed' };
+const status = d.kind === 'service' ? SERVICE_LABEL : STATUS_LABEL[d.status];
 
 const saleActive =
   !!d.salePriceAmount && (!d.saleHardDeadline || d.saleHardDeadline.getTime() > Date.now());

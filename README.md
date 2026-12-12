@@ -323,6 +323,7 @@ Deploy hoàn toàn tự động qua **Cloudflare Pages**:
 | `description` | ✅ | string | Mô tả ngắn |
 | `thumbnail` | ✅ | string | Đường dẫn ảnh, vd `/products/abc.jpg` |
 | `status` | – | enum | `live` \| `beta` \| `wip` \| `paused` |
+| `kind` | – | enum | `product` (mặc định) \| `service`: hiện nhãn "Dịch vụ" thay trạng thái |
 | `price` | – | string | Text giá hiển thị, vd `"299.000đ"` |
 | `priceAmount` | – | number | Số nguyên VND, dùng cho QR Sepay |
 | `priceNote` | – | string | Ghi chú phụ giá |
