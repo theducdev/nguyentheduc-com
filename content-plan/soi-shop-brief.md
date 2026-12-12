@@ -9,5 +9,7 @@ Nguồn: tài liệu phát hành trong repo riêng `shopee-crawl-seller` (không
 - Báo cáo của shop được lưu trên Chrome của người dùng (đúng câu chữ trong mô tả store; không viết thêm "không gửi gì lên server", vì máy chủ cấp phép vẫn nhận dữ liệu key/dùng thử). Có thể xuất bản sao SQLite (.db) và khôi phục lại trong trang Dữ liệu.
 - Cách dùng: đăng nhập Seller Centre trong cùng hồ sơ Chrome → mở Soi Shop → Đồng bộ → xác nhận đúng shop → Cập nhật dữ liệu gần đây → mở Dashboard.
 - Dùng thử đầy đủ 3 ngày, không cần key (mỗi shop một lần). Sau đó mua gói Pro theo tuần, tháng, 6 tháng hoặc năm, chuyển khoản VietQR. Hết hạn vẫn xem được số liệu cũ và xuất bản sao.
-- Không ghi giá cụ thể (chưa có trong brief). Không ghi link Chrome Web Store (chưa xác nhận). Nút kêu gọi trỏ về https://soishop.vn/vi/huong-dan/.
+- Không ghi giá cụ thể (chưa có trong brief). Link Chrome Web Store đã xác nhận 13/12/2026 (soishop.vn đang dùng): https://chromewebstore.google.com/detail/soi-shop/kahhjgklbejcmjnfoommhpagnabfllna?hl=vi. Hướng dẫn cài: https://soishop.vn/vi/huong-dan/.
+- Chỉ cài được trên Chrome máy tính. Không cần nhập mật khẩu Shopee, dùng phiên Seller Centre đang đăng nhập (theo soishop.vn).
+- Ảnh màn hình thật (số liệu minh hoạ) lấy từ repo website soishop: website/out/images/screens/vi/*.webp.
 - Câu chuyện gốc: Đức làm nhiều dự án đồng bộ đơn, đối soát doanh thu Shopee/TikTok cho khách (xem projects.json: so-cai-don-hang-shopee-tiktok-shop, tu-dong-lay-don-doi-soat-tiktok-shop-shopee, theo-doi-san-pham-doi-thu-tiktok-shop), thấy shop nào cũng cần nên gói thành extension tự cài.
