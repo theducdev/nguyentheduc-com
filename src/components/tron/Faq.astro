@@ -1,0 +1,41 @@
+---
+// Câu hỏi thường gặp (details/summary gốc của trình duyệt, dùng được bằng bàn phím).
+const faqs = [
+	{
+		q: 'Dùng thử gồm những gì?',
+		a: 'Dùng thử miễn phí 7 ngày, tối đa 5 người dùng, có sẵn dữ liệu mẫu đúng ngành của bạn để xem và tập thao tác.',
+	},
+	{
+		q: 'Dùng thử xong, dữ liệu tôi nhập có được giữ lại không?',
+		a: 'Không. Dùng thử để xem và tập. Khi chuyển sang dùng thật, hệ thống được tạo lại sạch (bỏ dữ liệu mẫu và dữ liệu nhập lúc dùng thử), nên dữ liệu thật bạn nhập sau khi mua.',
+	},
+	{
+		q: 'Dữ liệu là của ai?',
+		a: 'Dữ liệu là của công ty bạn. Mỗi công ty có dữ liệu tách riêng, không lẫn với công ty khác.',
+	},
+	{
+		q: 'Hết hạn thuê bao thì sao?',
+		a: 'Hệ thống chuyển sang chế độ chỉ xem: bạn vẫn xem và xuất được dữ liệu, nhưng không nhập mới được cho đến khi gia hạn.',
+	},
+	{
+		q: 'Tôi muốn chuyển đi nơi khác, mang dữ liệu đi được không?',
+		a: 'Được. Khi cần, bạn nhắn Zalo, chúng tôi xuất toàn bộ dữ liệu ra một gói và gửi cho bạn. Việc này do bên vận hành thực hiện, bạn không cần tự thao tác.',
+	},
+	{
+		q: 'Bao lâu thì dùng được?',
+		a: 'Bạn nhắn Zalo, chúng tôi demo đúng ngành của bạn qua chia sẻ màn hình trước, rồi hẹn ngày mở dùng thử. Sau khi mua và hoàn tất triển khai là dùng thật.',
+	},
+];
+---
+
+<section class="tron-section" id="hoi-dap" aria-labelledby="tron-faq-h">
+	<h2 id="tron-faq-h" class="tron-h2">Câu hỏi thường gặp</h2>
+	<div class="tron-faq">
+		{faqs.map((f) => (
+			<details>
+				<summary>{f.q}</summary>
+				<p>{f.a}</p>
+			</details>
+		))}
+	</div>
+</section>

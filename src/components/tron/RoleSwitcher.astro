@@ -1,0 +1,33 @@
+---
+// Chọn vai trò trong một ngành: hiện mô tả vai và màn hình của vai đó (nếu có).
+import type { TronIndustry, TronScreen } from './tron-types';
+
+interface Props { industry: TronIndustry; screens: TronScreen[] }
+const { industry, screens } = Astro.props;
+const idOf = (i: number) => `role-${industry.code}-${i}`;
+---
+
+<div class="tron-roles" data-tabs="role">
+	<div role="tablist" aria-label={`Vai trò trong ngành ${industry.label}`} class="tron-tablist tron-tablist-sm">
+		{industry.roles.map((r, i) => (
+			<button type="button" role="tab" id={`${idOf(i)}-tab`} aria-controls={`${idOf(i)}-panel`}
+				aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{r.label}</button>
+		))}
+	</div>
+	{industry.roles.map((r, i) => {
+		const shot = screens.find((s) => s.role === r.label);
+		return (
+			<div role="tabpanel" id={`${idOf(i)}-panel`} aria-labelledby={`${idOf(i)}-tab`} hidden={i !== 0} class="tron-role-panel">
+				<p>{r.summary}</p>
+				{shot ? (
+					<button type="button" class="tron-shot-btn" data-lightbox data-src={shot.file} data-alt={shot.alt}
+						data-w={shot.width} data-h={shot.height} data-caption={shot.caption} aria-label={`Phóng to: ${shot.alt}`}>
+						<img src={shot.file} alt={shot.alt} width={shot.width} height={shot.height} loading="lazy" decoding="async" />
+					</button>
+				) : (
+					<p class="tron-muted">Màn hình của vai này có trong buổi demo.</p>
+				)}
+			</div>
+		);
+	})}
+</div>

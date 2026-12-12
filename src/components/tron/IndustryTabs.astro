@@ -1,0 +1,55 @@
+---
+// 8 tab ngành: mô tả, menu theo nhóm, 6 vai trò, ảnh màn hình (chỉ tải ảnh của tab đang mở).
+import type { TronFeatures, TronScreen } from './tron-types';
+import RoleSwitcher from './RoleSwitcher.astro';
+
+interface Props { features: TronFeatures; screens: TronScreen[] }
+const { features, screens } = Astro.props;
+const { industries } = features;
+---
+
+<section class="tron-section" id="chon-nganh" aria-labelledby="tron-nganh-h">
+	<h2 id="tron-nganh-h" class="tron-h2">Chọn ngành của bạn</h2>
+	<div data-tabs="industry">
+		<div role="tablist" aria-label="Ngành" class="tron-tablist">
+			{industries.map((ind, i) => (
+				<button type="button" role="tab" id={`nganh-${ind.code}`} data-industry={ind.code}
+					aria-controls={`nganh-${ind.code}-panel`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{ind.label}</button>
+			))}
+		</div>
+		{industries.map((ind, i) => {
+			const shots = screens.filter((s) => s.industry === ind.code);
+			return (
+				<div role="tabpanel" id={`nganh-${ind.code}-panel`} aria-labelledby={`nganh-${ind.code}`} hidden={i !== 0} class="tron-industry-panel">
+					<p class="tron-lead">{ind.description}</p>
+
+					<h3 class="tron-h3">Menu của ngành {ind.label}</h3>
+					<div class="tron-menu">
+						{ind.menu.map((g) => (
+							<div class="tron-menu-group">
+								<strong>{g.group ?? 'Mục chính'}</strong>
+								<ul>{g.items.map((it) => <li>{it}</li>)}</ul>
+							</div>
+						))}
+					</div>
+
+					<h3 class="tron-h3">Mỗi người một màn hình riêng</h3>
+					<RoleSwitcher industry={ind} screens={shots} />
+
+					<h3 class="tron-h3">Ảnh màn hình</h3>
+					<div class="tron-shots">
+						{shots.map((s) => (
+							<figure class="tron-shot" id={`screen-${s.id}`} data-device={s.device}>
+								<button type="button" class="tron-shot-btn" data-lightbox data-src={s.file} data-alt={s.alt}
+									data-w={s.width} data-h={s.height} data-caption={s.caption} aria-label={`Phóng to: ${s.alt}`}>
+									<img src={s.file} alt={s.alt} width={s.width} height={s.height} loading="lazy" decoding="async" />
+								</button>
+								<figcaption>{s.caption}</figcaption>
+							</figure>
+						))}
+					</div>
+				</div>
+			);
+		})}
+	</div>
+</section>

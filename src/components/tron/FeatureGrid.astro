@@ -1,0 +1,19 @@
+---
+// Tính năng nền tảng có ở mọi gói.
+import type { TronPlatformFeature } from './tron-types';
+
+interface Props { platform: TronPlatformFeature[] }
+const { platform } = Astro.props;
+---
+
+<section class="tron-section" id="tinh-nang" aria-labelledby="tron-tn-h">
+	<h2 id="tron-tn-h" class="tron-h2">Có sẵn ở mọi gói</h2>
+	<ul class="tron-feature-grid">
+		{platform.map((f) => (
+			<li class="tron-feature">
+				<strong>{f.name}</strong>
+				<span>{f.summary}</span>
+			</li>
+		))}
+	</ul>
+</section>

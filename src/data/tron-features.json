@@ -1,0 +1,1835 @@
+{
+  "generatedAt": "2026-12-12T15:05:25+07:00",
+  "modules": [
+    {
+      "id": "ban-hang",
+      "name": "Khách hàng và bán hàng",
+      "summary": "Từ khách tiềm năng đến báo giá và đơn hàng, mọi khách và đơn nằm một chỗ.",
+      "icon": "handshake"
+    },
+    {
+      "id": "lich-hen",
+      "name": "Lịch hẹn và khảo sát",
+      "summary": "Đặt lịch hẹn, lịch khảo sát, lịch tư vấn để không lỡ khách.",
+      "icon": "calendar-check"
+    },
+    {
+      "id": "ban-tai-quay",
+      "name": "Bán tại quầy",
+      "summary": "Mở ca, lập hóa đơn ngay tại quầy, chốt ca và đối soát tiền cuối ca.",
+      "icon": "store"
+    },
+    {
+      "id": "bang-gia",
+      "name": "Bảng giá, khuyến mãi và chiết khấu",
+      "summary": "Giữ bảng giá, giá theo mặt hàng, khuyến mãi, chiết khấu và thẻ hoặc điểm thành viên.",
+      "icon": "tags"
+    },
+    {
+      "id": "mua-hang",
+      "name": "Mua hàng",
+      "summary": "Đặt hàng nhà cung cấp, nhập hàng và ghi nhận hóa đơn mua.",
+      "icon": "shopping-cart"
+    },
+    {
+      "id": "kho",
+      "name": "Kho",
+      "summary": "Hàng hóa, tồn kho, nhập xuất và kiểm kê luôn khớp với đơn hàng.",
+      "icon": "package"
+    },
+    {
+      "id": "giao-hang",
+      "name": "Giao hàng",
+      "summary": "Phiếu xuất kho, chuyến giao hàng và theo dõi hàng đã giao chưa xuất hóa đơn.",
+      "icon": "truck"
+    },
+    {
+      "id": "san-xuat",
+      "name": "Sản xuất và xưởng",
+      "summary": "Định mức vật tư và lệnh sản xuất để xưởng làm đúng đơn.",
+      "icon": "factory"
+    },
+    {
+      "id": "du-an",
+      "name": "Dự án và công trình",
+      "summary": "Chia dự án, công trình thành công việc, theo dõi tiến độ và giờ làm.",
+      "icon": "hard-hat"
+    },
+    {
+      "id": "lap-dat-bao-hanh",
+      "name": "Lắp đặt và bảo hành",
+      "summary": "Biên bản lắp đặt, tiếp nhận bảo hành và lịch bảo trì định kỳ.",
+      "icon": "wrench"
+    },
+    {
+      "id": "cong-tac-vien",
+      "name": "Cộng tác viên và thuê ngoài",
+      "summary": "Giao việc thuê ngoài và đối chiếu chi phí trả cho cộng tác viên.",
+      "icon": "users"
+    },
+    {
+      "id": "dao-tao",
+      "name": "Tuyển sinh và lớp học",
+      "summary": "Tuyển sinh, xếp lớp, buổi học, học viên, học phí và giáo trình.",
+      "icon": "graduation-cap"
+    },
+    {
+      "id": "thu-chi",
+      "name": "Thu chi và công nợ",
+      "summary": "Hóa đơn, phiếu thu chi và công nợ phải thu, phải trả.",
+      "icon": "wallet"
+    },
+    {
+      "id": "nhan-su",
+      "name": "Nhân sự",
+      "summary": "Hồ sơ nhân viên, chấm công, nghỉ phép; phần lương tùy ngành.",
+      "icon": "user-round"
+    },
+    {
+      "id": "bao-cao",
+      "name": "Báo cáo",
+      "summary": "Doanh thu, lãi lỗ và các báo cáo theo đặc thù ngành.",
+      "icon": "chart-column"
+    }
+  ],
+  "platform": [
+    {
+      "id": "mau-in",
+      "name": "Chứng từ in đúng kiểu Việt Nam",
+      "summary": "Báo giá, đơn bán, phiếu kho, phiếu thu chi, hóa đơn có logo công ty, số tiền bằng chữ, số dạng 1.234.567 ₫ và ngày dd/mm/yyyy."
+    },
+    {
+      "id": "phan-quyen",
+      "name": "Phân quyền theo vai trò",
+      "summary": "Mỗi vai chỉ thấy và làm những phần việc của mình: thu ngân, thủ kho, kế toán, nhân sự..."
+    },
+    {
+      "id": "dien-thoai",
+      "name": "Dùng được trên điện thoại",
+      "summary": "Mở và dùng được ngay bằng trình duyệt trên điện thoại."
+    },
+    {
+      "id": "tieng-viet-vnd",
+      "name": "Tiếng Việt và tiền VND",
+      "summary": "Giao diện, nhãn, chứng từ hoàn toàn tiếng Việt; tiền tệ là đồng Việt Nam."
+    },
+    {
+      "id": "thuong-hieu",
+      "name": "Mang tên và logo công ty",
+      "summary": "Tên, logo, địa chỉ của công ty bạn xuất hiện trên màn hình và chứng từ."
+    },
+    {
+      "id": "du-lieu-tach-rieng",
+      "name": "Dữ liệu mỗi công ty tách riêng",
+      "summary": "Mỗi khách hàng có hệ thống và dữ liệu riêng, không dùng chung với công ty khác."
+    },
+    {
+      "id": "so-nguoi-dung-theo-goi",
+      "name": "Số người dùng theo gói",
+      "summary": "Thuê bao theo gói 5, 15 hoặc 30 người dùng."
+    },
+    {
+      "id": "moi-nguoi-dung-email",
+      "name": "Mời người dùng và đặt lại mật khẩu qua email",
+      "summary": "Thêm người mới bằng lời mời qua email; quên mật khẩu thì tự đặt lại bằng email."
+    }
+  ],
+  "industries": [
+    {
+      "code": "noi-that",
+      "label": "Nội thất",
+      "description": "Thiết kế, thi công nội thất và đồ gỗ theo yêu cầu",
+      "menu": [
+        {
+          "group": null,
+          "moduleId": "ban-hang",
+          "items": [
+            "Khách tiềm năng",
+            "Khách hàng",
+            "Báo giá",
+            "Đơn thi công"
+          ]
+        },
+        {
+          "group": null,
+          "moduleId": "lich-hen",
+          "items": [
+            "Lịch khảo sát"
+          ]
+        },
+        {
+          "group": "Công trình",
+          "moduleId": "du-an",
+          "items": [
+            "Công trình",
+            "Hạng mục",
+            "Nhật ký công",
+            "Yêu cầu bảo hành"
+          ]
+        },
+        {
+          "group": "Kho và vật tư",
+          "moduleId": "kho",
+          "items": [
+            "Hàng hóa và dịch vụ",
+            "Tồn kho",
+            "Đề nghị mua vật tư",
+            "Đơn mua hàng",
+            "Phiếu nhập kho",
+            "Phiếu giao hàng",
+            "Xuất nhập nội bộ",
+            "Nhà cung cấp"
+          ]
+        },
+        {
+          "group": "Xưởng",
+          "moduleId": "san-xuat",
+          "items": [
+            "Định mức vật tư",
+            "Lệnh sản xuất"
+          ]
+        },
+        {
+          "group": "Thu chi",
+          "moduleId": "thu-chi",
+          "items": [
+            "Hóa đơn bán hàng",
+            "Phiếu thu chi",
+            "Hóa đơn mua hàng",
+            "Công nợ phải thu",
+            "Công nợ phải trả"
+          ]
+        },
+        {
+          "group": "Nhân sự",
+          "moduleId": "nhan-su",
+          "items": [
+            "Nhân viên",
+            "Chấm công",
+            "Đơn nghỉ phép"
+          ]
+        },
+        {
+          "group": "Báo cáo",
+          "moduleId": "bao-cao",
+          "items": [
+            "Doanh thu theo thời gian",
+            "Lãi lỗ"
+          ]
+        }
+      ],
+      "modules": [
+        {
+          "moduleId": "ban-hang",
+          "features": [
+            "Khách tiềm năng",
+            "Khách hàng",
+            "Báo giá",
+            "Đơn thi công"
+          ]
+        },
+        {
+          "moduleId": "lich-hen",
+          "features": [
+            "Lịch khảo sát"
+          ]
+        },
+        {
+          "moduleId": "mua-hang",
+          "features": [
+            "Đề nghị mua vật tư",
+            "Đơn mua hàng",
+            "Nhà cung cấp",
+            "Hóa đơn mua hàng"
+          ]
+        },
+        {
+          "moduleId": "kho",
+          "features": [
+            "Hàng hóa và dịch vụ",
+            "Tồn kho",
+            "Phiếu nhập kho",
+            "Xuất nhập nội bộ"
+          ]
+        },
+        {
+          "moduleId": "giao-hang",
+          "features": [
+            "Phiếu giao hàng"
+          ]
+        },
+        {
+          "moduleId": "san-xuat",
+          "features": [
+            "Định mức vật tư",
+            "Lệnh sản xuất"
+          ]
+        },
+        {
+          "moduleId": "du-an",
+          "features": [
+            "Công trình",
+            "Hạng mục",
+            "Nhật ký công"
+          ]
+        },
+        {
+          "moduleId": "lap-dat-bao-hanh",
+          "features": [
+            "Yêu cầu bảo hành"
+          ]
+        },
+        {
+          "moduleId": "thu-chi",
+          "features": [
+            "Hóa đơn bán hàng",
+            "Phiếu thu chi",
+            "Công nợ phải thu",
+            "Công nợ phải trả"
+          ]
+        },
+        {
+          "moduleId": "nhan-su",
+          "features": [
+            "Nhân viên",
+            "Chấm công",
+            "Đơn nghỉ phép"
+          ]
+        },
+        {
+          "moduleId": "bao-cao",
+          "features": [
+            "Doanh thu theo thời gian",
+            "Lãi lỗ"
+          ]
+        }
+      ],
+      "roles": [
+        {
+          "label": "Chủ doanh nghiệp",
+          "summary": "Thấy và làm được mọi mục trong menu của ngành, kể cả báo cáo."
+        },
+        {
+          "label": "Kinh doanh",
+          "summary": "Khách tiềm năng, lịch khảo sát, báo giá, đơn thi công và theo dõi công trình."
+        },
+        {
+          "label": "Thiết kế và giám sát thi công",
+          "summary": "Công trình, hạng mục, nhật ký công và lệnh sản xuất; xem tồn kho vật tư."
+        },
+        {
+          "label": "Kho và vật tư",
+          "summary": "Hàng hóa, tồn kho, đề nghị mua vật tư, đơn mua, phiếu nhập kho và phiếu giao hàng."
+        },
+        {
+          "label": "Kế toán",
+          "summary": "Hóa đơn bán và mua, phiếu thu chi, công nợ phải thu và phải trả."
+        },
+        {
+          "label": "Nhân sự",
+          "summary": "Nhân viên, chấm công và đơn nghỉ phép."
+        }
+      ],
+      "flow": [
+        {
+          "step": "Khách tiềm năng",
+          "moduleId": "ban-hang"
+        },
+        {
+          "step": "Lịch khảo sát",
+          "moduleId": "lich-hen"
+        },
+        {
+          "step": "Báo giá",
+          "moduleId": "ban-hang"
+        },
+        {
+          "step": "Đơn thi công",
+          "moduleId": "ban-hang"
+        },
+        {
+          "step": "Lệnh sản xuất",
+          "moduleId": "san-xuat"
+        },
+        {
+          "step": "Công trình",
+          "moduleId": "du-an"
+        },
+        {
+          "step": "Hóa đơn bán hàng",
+          "moduleId": "thu-chi"
+        },
+        {
+          "step": "Phiếu thu chi",
+          "moduleId": "thu-chi"
+        }
+      ]
+    },
+    {
+      "code": "ban-le",
+      "label": "Bán lẻ",
+      "description": "Cửa hàng bán lẻ tại quầy và online: bán hàng, nhập hàng, kiểm kho, chốt ca và công nợ",
+      "menu": [
+        {
+          "group": null,
+          "moduleId": "ban-tai-quay",
+          "items": [
+            "Hóa đơn bán lẻ"
+          ]
+        },
+        {
+          "group": null,
+          "moduleId": "ban-hang",
+          "items": [
+            "Khách hàng"
+          ]
+        },
+        {
+          "group": null,
+          "moduleId": "kho",
+          "items": [
+            "Hàng hóa"
+          ]
+        },
+        {
+          "group": "Bán tại quầy",
+          "moduleId": "ban-tai-quay",
+          "items": [
+            "Mở ca",
+            "Chốt ca",
+            "Bảng giá",
+            "Giá bán từng hàng",
+            "Khuyến mãi",
+            "Tích điểm thành viên"
+          ]
+        },
+        {
+          "group": "Đơn online",
+          "moduleId": "ban-hang",
+          "items": [
+            "Đơn đặt hàng",
+            "Phiếu giao hàng",
+            "Hóa đơn bán hàng"
+          ]
+        },
+        {
+          "group": "Nhập hàng và kho",
+          "moduleId": "kho",
+          "items": [
+            "Nhà cung cấp",
+            "Đề nghị mua hàng",
+            "Đơn mua hàng",
+            "Phiếu nhập kho",
+            "Kiểm kê",
+            "Xuất nhập nội bộ",
+            "Tồn kho",
+            "Sổ kho"
+          ]
+        },
+        {
+          "group": "Thu chi",
+          "moduleId": "thu-chi",
+          "items": [
+            "Phiếu thu chi",
+            "Hóa đơn mua hàng",
+            "Bút toán",
+            "Đối soát ngân hàng",
+            "Công nợ phải thu",
+            "Công nợ phải trả"
+          ]
+        },
+        {
+          "group": "Nhân sự",
+          "moduleId": "nhan-su",
+          "items": [
+            "Nhân viên",
+            "Chấm công",
+            "Ca làm việc",
+            "Đơn nghỉ phép"
+          ]
+        },
+        {
+          "group": "Báo cáo",
+          "moduleId": "bao-cao",
+          "items": [
+            "Doanh thu theo thời gian",
+            "Lãi lỗ",
+            "Bán theo từng hàng"
+          ]
+        }
+      ],
+      "modules": [
+        {
+          "moduleId": "ban-hang",
+          "features": [
+            "Khách hàng",
+            "Đơn đặt hàng"
+          ]
+        },
+        {
+          "moduleId": "ban-tai-quay",
+          "features": [
+            "Hóa đơn bán lẻ",
+            "Mở ca",
+            "Chốt ca"
+          ]
+        },
+        {
+          "moduleId": "bang-gia",
+          "features": [
+            "Bảng giá",
+            "Giá bán từng hàng",
+            "Khuyến mãi",
+            "Tích điểm thành viên"
+          ]
+        },
+        {
+          "moduleId": "mua-hang",
+          "features": [
+            "Nhà cung cấp",
+            "Đề nghị mua hàng",
+            "Đơn mua hàng",
+            "Hóa đơn mua hàng"
+          ]
+        },
+        {
+          "moduleId": "kho",
+          "features": [
+            "Hàng hóa",
+            "Phiếu nhập kho",
+            "Kiểm kê",
+            "Xuất nhập nội bộ",
+            "Tồn kho",
+            "Sổ kho"
+          ]
+        },
+        {
+          "moduleId": "giao-hang",
+          "features": [
+            "Phiếu giao hàng"
+          ]
+        },
+        {
+          "moduleId": "thu-chi",
+          "features": [
+            "Hóa đơn bán hàng",
+            "Phiếu thu chi",
+            "Bút toán",
+            "Đối soát ngân hàng",
+            "Công nợ phải thu",
+            "Công nợ phải trả"
+          ]
+        },
+        {
+          "moduleId": "nhan-su",
+          "features": [
+            "Nhân viên",
+            "Chấm công",
+            "Ca làm việc",
+            "Đơn nghỉ phép"
+          ]
+        },
+        {
+          "moduleId": "bao-cao",
+          "features": [
+            "Doanh thu theo thời gian",
+            "Lãi lỗ",
+            "Bán theo từng hàng"
+          ]
+        }
+      ],
+      "roles": [
+        {
+          "label": "Chủ doanh nghiệp",
+          "summary": "Thấy và làm được mọi mục trong menu của ngành, kể cả báo cáo."
+        },
+        {
+          "label": "Quản lý cửa hàng",
+          "summary": "Hóa đơn bán lẻ, đơn online, bảng giá, khuyến mãi, hàng hóa, tồn kho và đơn mua."
+        },
+        {
+          "label": "Thu ngân",
+          "summary": "Mở ca, bán hàng tại quầy, chốt ca và thu tiền."
+        },
+        {
+          "label": "Thủ kho",
+          "summary": "Hàng hóa, nhập hàng, kiểm kê, tồn kho và sổ kho."
+        },
+        {
+          "label": "Kế toán",
+          "summary": "Hóa đơn bán và mua, phiếu thu chi, đối soát ngân hàng và công nợ."
+        },
+        {
+          "label": "Nhân sự",
+          "summary": "Nhân viên, chấm công, ca làm việc và đơn nghỉ phép."
+        }
+      ],
+      "flow": [
+        {
+          "step": "Mở ca",
+          "moduleId": "ban-tai-quay"
+        },
+        {
+          "step": "Hóa đơn bán lẻ",
+          "moduleId": "ban-tai-quay"
+        },
+        {
+          "step": "Chốt ca",
+          "moduleId": "ban-tai-quay"
+        }
+      ]
+    },
+    {
+      "code": "phan-phoi",
+      "label": "Phân phối",
+      "description": "Phân phối bán buôn cho đại lý, cửa hàng và nhà thầu, bán chịu theo hạn mức công nợ",
+      "menu": [
+        {
+          "group": null,
+          "moduleId": "ban-hang",
+          "items": [
+            "Khách hàng",
+            "Báo giá",
+            "Đơn bán hàng"
+          ]
+        },
+        {
+          "group": "Bảng giá và chiết khấu",
+          "moduleId": "bang-gia",
+          "items": [
+            "Bảng giá",
+            "Giá bán theo mặt hàng",
+            "Chiết khấu sản lượng"
+          ]
+        },
+        {
+          "group": "Giao hàng",
+          "moduleId": "giao-hang",
+          "items": [
+            "Phiếu xuất kho",
+            "Chuyến giao hàng",
+            "Hàng đã giao chưa xuất hóa đơn"
+          ]
+        },
+        {
+          "group": "Mua hàng",
+          "moduleId": "mua-hang",
+          "items": [
+            "Nhà cung cấp",
+            "Đơn đặt hàng nhà cung cấp",
+            "Phiếu nhập kho",
+            "Hóa đơn mua hàng"
+          ]
+        },
+        {
+          "group": "Kho",
+          "moduleId": "kho",
+          "items": [
+            "Mặt hàng",
+            "Tồn kho",
+            "Sổ kho",
+            "Kiểm kê kho",
+            "Xuất nhập nội bộ"
+          ]
+        },
+        {
+          "group": "Thu chi và công nợ",
+          "moduleId": "thu-chi",
+          "items": [
+            "Hóa đơn bán hàng",
+            "Phiếu thu chi",
+            "Công nợ phải thu",
+            "Công nợ phải trả",
+            "Công nợ theo khách"
+          ]
+        },
+        {
+          "group": "Nhân sự",
+          "moduleId": "nhan-su",
+          "items": [
+            "Nhân viên",
+            "Chấm công",
+            "Đơn nghỉ phép",
+            "Bảng lương",
+            "Tạm ứng chi phí"
+          ]
+        },
+        {
+          "group": "Báo cáo",
+          "moduleId": "bao-cao",
+          "items": [
+            "Doanh thu theo thời gian",
+            "Lãi gộp",
+            "Lãi lỗ"
+          ]
+        }
+      ],
+      "modules": [
+        {
+          "moduleId": "ban-hang",
+          "features": [
+            "Khách hàng",
+            "Báo giá",
+            "Đơn bán hàng"
+          ]
+        },
+        {
+          "moduleId": "bang-gia",
+          "features": [
+            "Bảng giá",
+            "Giá bán theo mặt hàng",
+            "Chiết khấu sản lượng"
+          ]
+        },
+        {
+          "moduleId": "mua-hang",
+          "features": [
+            "Nhà cung cấp",
+            "Đơn đặt hàng nhà cung cấp",
+            "Hóa đơn mua hàng"
+          ]
+        },
+        {
+          "moduleId": "kho",
+          "features": [
+            "Phiếu xuất kho",
+            "Phiếu nhập kho",
+            "Mặt hàng",
+            "Tồn kho",
+            "Sổ kho",
+            "Kiểm kê kho",
+            "Xuất nhập nội bộ"
+          ]
+        },
+        {
+          "moduleId": "giao-hang",
+          "features": [
+            "Chuyến giao hàng",
+            "Hàng đã giao chưa xuất hóa đơn"
+          ]
+        },
+        {
+          "moduleId": "thu-chi",
+          "features": [
+            "Hóa đơn bán hàng",
+            "Phiếu thu chi",
+            "Công nợ phải thu",
+            "Công nợ phải trả",
+            "Công nợ theo khách"
+          ]
+        },
+        {
+          "moduleId": "nhan-su",
+          "features": [
+            "Nhân viên",
+            "Chấm công",
+            "Đơn nghỉ phép",
+            "Bảng lương",
+            "Tạm ứng chi phí"
+          ]
+        },
+        {
+          "moduleId": "bao-cao",
+          "features": [
+            "Doanh thu theo thời gian",
+            "Lãi gộp",
+            "Lãi lỗ"
+          ]
+        }
+      ],
+      "roles": [
+        {
+          "label": "Chủ doanh nghiệp",
+          "summary": "Thấy và làm được mọi mục trong menu của ngành, kể cả báo cáo."
+        },
+        {
+          "label": "Kinh doanh",
+          "summary": "Khách hàng, báo giá, đơn bán hàng, bảng giá và chiết khấu; xem tồn kho."
+        },
+        {
+          "label": "Thủ kho",
+          "summary": "Hàng hóa, tồn kho, nhập hàng, phiếu xuất kho và kiểm kê."
+        },
+        {
+          "label": "Điều phối giao hàng",
+          "summary": "Phiếu xuất kho, chuyến giao hàng và hàng đã giao chưa xuất hóa đơn."
+        },
+        {
+          "label": "Kế toán công nợ",
+          "summary": "Hóa đơn bán và mua, phiếu thu chi, công nợ phải thu, phải trả và công nợ theo khách."
+        },
+        {
+          "label": "Nhân sự",
+          "summary": "Nhân viên, chấm công, nghỉ phép, bảng lương và tạm ứng chi phí."
+        }
+      ],
+      "flow": [
+        {
+          "step": "Báo giá",
+          "moduleId": "ban-hang"
+        },
+        {
+          "step": "Đơn bán hàng",
+          "moduleId": "ban-hang"
+        },
+        {
+          "step": "Phiếu xuất kho",
+          "moduleId": "kho"
+        },
+        {
+          "step": "Chuyến giao hàng",
+          "moduleId": "giao-hang"
+        },
+        {
+          "step": "Hóa đơn bán hàng",
+          "moduleId": "thu-chi"
+        },
+        {
+          "step": "Phiếu thu chi",
+          "moduleId": "thu-chi"
+        }
+      ]
+    },
+    {
+      "code": "san-xuat",
+      "label": "Sản xuất",
+      "description": "Xưởng sản xuất nhỏ: định mức, lệnh sản xuất, kho nguyên liệu và thành phẩm, công nợ",
+      "menu": [
+        {
+          "group": null,
+          "moduleId": "ban-hang",
+          "items": [
+            "Khách tiềm năng",
+            "Khách hàng",
+            "Báo giá",
+            "Đơn bán hàng"
+          ]
+        },
+        {
+          "group": "Sản xuất",
+          "moduleId": "san-xuat",
+          "items": [
+            "Lệnh sản xuất",
+            "Định mức nguyên vật liệu",
+            "Kế hoạch sản xuất",
+            "Kiểm tra chất lượng",
+            "Tiến độ lệnh sản xuất",
+            "Hao hụt sản xuất"
+          ]
+        },
+        {
+          "group": "Kho",
+          "moduleId": "kho",
+          "items": [
+            "Hàng hóa",
+            "Tồn kho",
+            "Yêu cầu vật tư",
+            "Phiếu kho",
+            "Phiếu xuất kho"
+          ]
+        },
+        {
+          "group": "Mua hàng",
+          "moduleId": "mua-hang",
+          "items": [
+            "Nhà cung cấp",
+            "Đơn mua hàng",
+            "Phiếu nhập kho",
+            "Hóa đơn mua hàng"
+          ]
+        },
+        {
+          "group": "Thu chi",
+          "moduleId": "thu-chi",
+          "items": [
+            "Hóa đơn bán hàng",
+            "Phiếu thu chi",
+            "Công nợ phải thu",
+            "Công nợ phải trả"
+          ]
+        },
+        {
+          "group": "Nhân sự",
+          "moduleId": "nhan-su",
+          "items": [
+            "Nhân viên",
+            "Chấm công",
+            "Đơn nghỉ phép",
+            "Phiếu lương"
+          ]
+        },
+        {
+          "group": "Báo cáo",
+          "moduleId": "bao-cao",
+          "items": [
+            "Doanh thu theo thời gian",
+            "Lãi lỗ"
+          ]
+        }
+      ],
+      "modules": [
+        {
+          "moduleId": "ban-hang",
+          "features": [
+            "Khách tiềm năng",
+            "Khách hàng",
+            "Báo giá",
+            "Đơn bán hàng"
+          ]
+        },
+        {
+          "moduleId": "mua-hang",
+          "features": [
+            "Nhà cung cấp",
+            "Đơn mua hàng",
+            "Hóa đơn mua hàng"
+          ]
+        },
+        {
+          "moduleId": "kho",
+          "features": [
+            "Hàng hóa",
+            "Tồn kho",
+            "Yêu cầu vật tư",
+            "Phiếu kho",
+            "Phiếu xuất kho",
+            "Phiếu nhập kho"
+          ]
+        },
+        {
+          "moduleId": "san-xuat",
+          "features": [
+            "Lệnh sản xuất",
+            "Định mức nguyên vật liệu",
+            "Kế hoạch sản xuất",
+            "Kiểm tra chất lượng",
+            "Tiến độ lệnh sản xuất",
+            "Hao hụt sản xuất"
+          ]
+        },
+        {
+          "moduleId": "thu-chi",
+          "features": [
+            "Hóa đơn bán hàng",
+            "Phiếu thu chi",
+            "Công nợ phải thu",
+            "Công nợ phải trả"
+          ]
+        },
+        {
+          "moduleId": "nhan-su",
+          "features": [
+            "Nhân viên",
+            "Chấm công",
+            "Đơn nghỉ phép",
+            "Phiếu lương"
+          ]
+        },
+        {
+          "moduleId": "bao-cao",
+          "features": [
+            "Doanh thu theo thời gian",
+            "Lãi lỗ"
+          ]
+        }
+      ],
+      "roles": [
+        {
+          "label": "Chủ doanh nghiệp",
+          "summary": "Thấy và làm được mọi mục trong menu của ngành, kể cả báo cáo."
+        },
+        {
+          "label": "Kinh doanh",
+          "summary": "Khách tiềm năng, khách hàng, báo giá và đơn bán hàng; xem tồn kho."
+        },
+        {
+          "label": "Quản đốc và kế hoạch sản xuất",
+          "summary": "Lệnh sản xuất, định mức, kế hoạch sản xuất, kiểm tra chất lượng, tiến độ và hao hụt."
+        },
+        {
+          "label": "Kho",
+          "summary": "Hàng hóa, tồn kho, yêu cầu vật tư, phiếu kho, nhập hàng và xuất vật tư cho lệnh sản xuất."
+        },
+        {
+          "label": "Kế toán",
+          "summary": "Hóa đơn bán và mua, phiếu thu chi, công nợ phải thu và phải trả."
+        },
+        {
+          "label": "Nhân sự",
+          "summary": "Nhân viên, chấm công, nghỉ phép và phiếu lương."
+        }
+      ],
+      "flow": [
+        {
+          "step": "Khách tiềm năng",
+          "moduleId": "ban-hang"
+        },
+        {
+          "step": "Báo giá",
+          "moduleId": "ban-hang"
+        },
+        {
+          "step": "Đơn bán hàng",
+          "moduleId": "ban-hang"
+        },
+        {
+          "step": "Lệnh sản xuất",
+          "moduleId": "san-xuat"
+        },
+        {
+          "step": "Phiếu xuất kho",
+          "moduleId": "kho"
+        },
+        {
+          "step": "Hóa đơn bán hàng",
+          "moduleId": "thu-chi"
+        },
+        {
+          "step": "Phiếu thu chi",
+          "moduleId": "thu-chi"
+        }
+      ]
+    },
+    {
+      "code": "dien-may",
+      "label": "Điện máy",
+      "description": "Bán thiết bị điện máy, camera, khóa thông minh, lọc nước có số serial, lắp đặt tận nơi và bảo hành theo serial",
+      "menu": [
+        {
+          "group": null,
+          "moduleId": "ban-hang",
+          "items": [
+            "Khách tiềm năng",
+            "Khách hàng",
+            "Báo giá",
+            "Đơn bán"
+          ]
+        },
+        {
+          "group": null,
+          "moduleId": "lich-hen",
+          "items": [
+            "Lịch khảo sát"
+          ]
+        },
+        {
+          "group": "Kho và serial",
+          "moduleId": "kho",
+          "items": [
+            "Hàng hóa và dịch vụ",
+            "Số serial",
+            "Tồn kho",
+            "Phiếu xuất kho",
+            "Phiếu nhập kho",
+            "Chuyển kho nội bộ",
+            "Đơn mua hàng",
+            "Nhà cung cấp"
+          ]
+        },
+        {
+          "group": "Lắp đặt và bảo hành",
+          "moduleId": "lap-dat-bao-hanh",
+          "items": [
+            "Công trình",
+            "Hạng mục",
+            "Chấm công giờ công",
+            "Biên bản lắp đặt",
+            "Phiếu tiếp nhận bảo hành",
+            "Lần đi bảo trì",
+            "Lịch bảo trì định kỳ",
+            "Serial sắp hết bảo hành"
+          ]
+        },
+        {
+          "group": "Thu chi",
+          "moduleId": "thu-chi",
+          "items": [
+            "Hóa đơn bán hàng",
+            "Phiếu thu chi",
+            "Hóa đơn mua hàng",
+            "Công nợ phải thu",
+            "Công nợ phải trả"
+          ]
+        },
+        {
+          "group": "Nhân sự",
+          "moduleId": "nhan-su",
+          "items": [
+            "Nhân viên",
+            "Chấm công",
+            "Đơn nghỉ phép"
+          ]
+        },
+        {
+          "group": "Báo cáo",
+          "moduleId": "bao-cao",
+          "items": [
+            "Doanh thu theo thời gian",
+            "Lãi lỗ"
+          ]
+        }
+      ],
+      "modules": [
+        {
+          "moduleId": "ban-hang",
+          "features": [
+            "Khách tiềm năng",
+            "Khách hàng",
+            "Báo giá",
+            "Đơn bán"
+          ]
+        },
+        {
+          "moduleId": "lich-hen",
+          "features": [
+            "Lịch khảo sát"
+          ]
+        },
+        {
+          "moduleId": "mua-hang",
+          "features": [
+            "Đơn mua hàng",
+            "Nhà cung cấp",
+            "Hóa đơn mua hàng"
+          ]
+        },
+        {
+          "moduleId": "kho",
+          "features": [
+            "Hàng hóa và dịch vụ",
+            "Số serial",
+            "Tồn kho",
+            "Phiếu xuất kho",
+            "Phiếu nhập kho",
+            "Chuyển kho nội bộ"
+          ]
+        },
+        {
+          "moduleId": "du-an",
+          "features": [
+            "Công trình",
+            "Hạng mục",
+            "Chấm công giờ công"
+          ]
+        },
+        {
+          "moduleId": "lap-dat-bao-hanh",
+          "features": [
+            "Biên bản lắp đặt",
+            "Phiếu tiếp nhận bảo hành",
+            "Lần đi bảo trì",
+            "Lịch bảo trì định kỳ",
+            "Serial sắp hết bảo hành"
+          ]
+        },
+        {
+          "moduleId": "thu-chi",
+          "features": [
+            "Hóa đơn bán hàng",
+            "Phiếu thu chi",
+            "Công nợ phải thu",
+            "Công nợ phải trả"
+          ]
+        },
+        {
+          "moduleId": "nhan-su",
+          "features": [
+            "Nhân viên",
+            "Chấm công",
+            "Đơn nghỉ phép"
+          ]
+        },
+        {
+          "moduleId": "bao-cao",
+          "features": [
+            "Doanh thu theo thời gian",
+            "Lãi lỗ"
+          ]
+        }
+      ],
+      "roles": [
+        {
+          "label": "Chủ doanh nghiệp",
+          "summary": "Thấy và làm được mọi mục trong menu của ngành, kể cả báo cáo."
+        },
+        {
+          "label": "Kinh doanh",
+          "summary": "Khách tiềm năng, lịch khảo sát, báo giá và đơn bán; xem công trình lắp đặt."
+        },
+        {
+          "label": "Kỹ thuật lắp đặt và bảo hành",
+          "summary": "Công trình, biên bản lắp đặt, tiếp nhận bảo hành và lịch bảo trì; xem số serial và tồn kho."
+        },
+        {
+          "label": "Kho",
+          "summary": "Hàng hóa, số serial, tồn kho, phiếu nhập xuất, chuyển kho và đơn mua."
+        },
+        {
+          "label": "Kế toán",
+          "summary": "Hóa đơn bán và mua, phiếu thu chi, công nợ phải thu và phải trả."
+        },
+        {
+          "label": "Nhân sự",
+          "summary": "Nhân viên, chấm công và đơn nghỉ phép."
+        }
+      ],
+      "flow": [
+        {
+          "step": "Khách tiềm năng",
+          "moduleId": "ban-hang"
+        },
+        {
+          "step": "Lịch khảo sát",
+          "moduleId": "lich-hen"
+        },
+        {
+          "step": "Báo giá",
+          "moduleId": "ban-hang"
+        },
+        {
+          "step": "Đơn bán",
+          "moduleId": "ban-hang"
+        },
+        {
+          "step": "Phiếu xuất kho",
+          "moduleId": "kho"
+        },
+        {
+          "step": "Biên bản lắp đặt",
+          "moduleId": "lap-dat-bao-hanh"
+        },
+        {
+          "step": "Hóa đơn bán hàng",
+          "moduleId": "thu-chi"
+        },
+        {
+          "step": "Phiếu thu chi",
+          "moduleId": "thu-chi"
+        }
+      ]
+    },
+    {
+      "code": "dich-vu",
+      "label": "Dịch vụ",
+      "description": "Công ty marketing, thiết kế, phần mềm, tư vấn và kế toán dịch vụ, làm việc theo dự án và gói tháng",
+      "menu": [
+        {
+          "group": null,
+          "moduleId": "ban-hang",
+          "items": [
+            "Khách tiềm năng",
+            "Cơ hội",
+            "Khách hàng",
+            "Báo giá",
+            "Hợp đồng dịch vụ"
+          ]
+        },
+        {
+          "group": null,
+          "moduleId": "lich-hen",
+          "items": [
+            "Lịch tư vấn"
+          ]
+        },
+        {
+          "group": "Dự án",
+          "moduleId": "du-an",
+          "items": [
+            "Dự án",
+            "Công việc",
+            "Phiếu chấm giờ",
+            "Công việc quá hạn",
+            "Tổng hợp dự án",
+            "Giờ tính tiền theo nhân viên"
+          ]
+        },
+        {
+          "group": "Thu tiền",
+          "moduleId": "thu-chi",
+          "items": [
+            "Hóa đơn bán",
+            "Phiếu thu chi",
+            "Gói tháng",
+            "Công nợ phải thu",
+            "Công nợ phải trả"
+          ]
+        },
+        {
+          "group": "Cộng tác viên",
+          "moduleId": "cong-tac-vien",
+          "items": [
+            "Nhà cung cấp và cộng tác viên",
+            "Đơn thuê ngoài",
+            "Hóa đơn chi cộng tác viên"
+          ]
+        },
+        {
+          "group": "Nhân sự",
+          "moduleId": "nhan-su",
+          "items": [
+            "Nhân viên",
+            "Chấm công",
+            "Đơn nghỉ phép",
+            "Phiếu lương",
+            "Hiệu suất giờ làm"
+          ]
+        },
+        {
+          "group": "Danh mục",
+          "moduleId": "bang-gia",
+          "items": [
+            "Dịch vụ",
+            "Bảng giá"
+          ]
+        },
+        {
+          "group": "Báo cáo",
+          "moduleId": "bao-cao",
+          "items": [
+            "Doanh thu theo thời gian",
+            "Báo giá không chốt",
+            "Lãi lỗ"
+          ]
+        }
+      ],
+      "modules": [
+        {
+          "moduleId": "ban-hang",
+          "features": [
+            "Khách tiềm năng",
+            "Cơ hội",
+            "Khách hàng",
+            "Báo giá",
+            "Hợp đồng dịch vụ",
+            "Dịch vụ"
+          ]
+        },
+        {
+          "moduleId": "lich-hen",
+          "features": [
+            "Lịch tư vấn"
+          ]
+        },
+        {
+          "moduleId": "bang-gia",
+          "features": [
+            "Bảng giá"
+          ]
+        },
+        {
+          "moduleId": "du-an",
+          "features": [
+            "Dự án",
+            "Công việc",
+            "Phiếu chấm giờ",
+            "Công việc quá hạn",
+            "Tổng hợp dự án",
+            "Giờ tính tiền theo nhân viên"
+          ]
+        },
+        {
+          "moduleId": "cong-tac-vien",
+          "features": [
+            "Nhà cung cấp và cộng tác viên",
+            "Đơn thuê ngoài",
+            "Hóa đơn chi cộng tác viên"
+          ]
+        },
+        {
+          "moduleId": "thu-chi",
+          "features": [
+            "Hóa đơn bán",
+            "Phiếu thu chi",
+            "Gói tháng",
+            "Công nợ phải thu",
+            "Công nợ phải trả"
+          ]
+        },
+        {
+          "moduleId": "nhan-su",
+          "features": [
+            "Nhân viên",
+            "Chấm công",
+            "Đơn nghỉ phép",
+            "Phiếu lương",
+            "Hiệu suất giờ làm"
+          ]
+        },
+        {
+          "moduleId": "bao-cao",
+          "features": [
+            "Doanh thu theo thời gian",
+            "Báo giá không chốt",
+            "Lãi lỗ"
+          ]
+        }
+      ],
+      "roles": [
+        {
+          "label": "Chủ doanh nghiệp",
+          "summary": "Thấy và làm được mọi mục trong menu của ngành, kể cả báo cáo."
+        },
+        {
+          "label": "Kinh doanh và chăm sóc khách",
+          "summary": "Khách tiềm năng, cơ hội, lịch tư vấn, báo giá và hợp đồng dịch vụ; xem dự án."
+        },
+        {
+          "label": "Quản lý dự án",
+          "summary": "Dự án, công việc, phiếu chấm giờ và tổng hợp dự án, cùng báo giá và hợp đồng dịch vụ."
+        },
+        {
+          "label": "Nhân viên thực hiện",
+          "summary": "Dự án, công việc và phiếu chấm giờ."
+        },
+        {
+          "label": "Kế toán",
+          "summary": "Hóa đơn bán, gói tháng, phiếu thu chi, công nợ và chi trả cộng tác viên."
+        },
+        {
+          "label": "Nhân sự",
+          "summary": "Nhân viên, chấm công, nghỉ phép, phiếu lương và hiệu suất giờ làm."
+        }
+      ],
+      "flow": [
+        {
+          "step": "Khách tiềm năng",
+          "moduleId": "ban-hang"
+        },
+        {
+          "step": "Cơ hội",
+          "moduleId": "ban-hang"
+        },
+        {
+          "step": "Lịch tư vấn",
+          "moduleId": "lich-hen"
+        },
+        {
+          "step": "Báo giá",
+          "moduleId": "ban-hang"
+        },
+        {
+          "step": "Hợp đồng dịch vụ",
+          "moduleId": "ban-hang"
+        },
+        {
+          "step": "Dự án",
+          "moduleId": "du-an"
+        },
+        {
+          "step": "Hóa đơn bán",
+          "moduleId": "thu-chi"
+        },
+        {
+          "step": "Phiếu thu chi",
+          "moduleId": "thu-chi"
+        }
+      ]
+    },
+    {
+      "code": "spa",
+      "label": "Spa",
+      "description": "Spa, salon tóc, nail và thẩm mỹ: đặt lịch hẹn, bán dịch vụ và sản phẩm tại quầy",
+      "menu": [
+        {
+          "group": null,
+          "moduleId": "lich-hen",
+          "items": [
+            "Lịch hẹn"
+          ]
+        },
+        {
+          "group": null,
+          "moduleId": "ban-hang",
+          "items": [
+            "Khách hàng",
+            "Báo giá"
+          ]
+        },
+        {
+          "group": null,
+          "moduleId": "ban-tai-quay",
+          "items": [
+            "Hóa đơn tại quầy"
+          ]
+        },
+        {
+          "group": "Bán hàng",
+          "moduleId": "ban-hang",
+          "items": [
+            "Khách tiềm năng",
+            "Đơn bán hàng",
+            "Hóa đơn bán hàng",
+            "Mở ca quầy",
+            "Đối soát cuối ca",
+            "Thẻ thành viên",
+            "Gói liệu trình"
+          ]
+        },
+        {
+          "group": "Kho sản phẩm",
+          "moduleId": "kho",
+          "items": [
+            "Dịch vụ và sản phẩm",
+            "Tồn kho",
+            "Đề nghị mua hàng",
+            "Đơn mua hàng",
+            "Phiếu nhập kho",
+            "Xuất dùng liệu trình",
+            "Kiểm kê tồn kho",
+            "Nhà cung cấp"
+          ]
+        },
+        {
+          "group": "Thu chi",
+          "moduleId": "thu-chi",
+          "items": [
+            "Phiếu thu chi",
+            "Hóa đơn mua hàng",
+            "Công nợ phải thu",
+            "Công nợ phải trả",
+            "Sổ cái"
+          ]
+        },
+        {
+          "group": "Nhân sự",
+          "moduleId": "nhan-su",
+          "items": [
+            "Nhân viên",
+            "Chấm công",
+            "Ca làm",
+            "Đơn nghỉ phép"
+          ]
+        },
+        {
+          "group": "Báo cáo",
+          "moduleId": "bao-cao",
+          "items": [
+            "Doanh thu theo thời gian",
+            "Dịch vụ bán chạy",
+            "Sổ bán hàng tại quầy",
+            "Lãi lỗ"
+          ]
+        }
+      ],
+      "modules": [
+        {
+          "moduleId": "ban-hang",
+          "features": [
+            "Khách hàng",
+            "Báo giá",
+            "Khách tiềm năng",
+            "Đơn bán hàng",
+            "Gói liệu trình"
+          ]
+        },
+        {
+          "moduleId": "lich-hen",
+          "features": [
+            "Lịch hẹn"
+          ]
+        },
+        {
+          "moduleId": "ban-tai-quay",
+          "features": [
+            "Hóa đơn tại quầy",
+            "Mở ca quầy",
+            "Đối soát cuối ca"
+          ]
+        },
+        {
+          "moduleId": "bang-gia",
+          "features": [
+            "Thẻ thành viên"
+          ]
+        },
+        {
+          "moduleId": "mua-hang",
+          "features": [
+            "Đề nghị mua hàng",
+            "Đơn mua hàng",
+            "Nhà cung cấp",
+            "Hóa đơn mua hàng"
+          ]
+        },
+        {
+          "moduleId": "kho",
+          "features": [
+            "Dịch vụ và sản phẩm",
+            "Tồn kho",
+            "Phiếu nhập kho",
+            "Xuất dùng liệu trình",
+            "Kiểm kê tồn kho"
+          ]
+        },
+        {
+          "moduleId": "thu-chi",
+          "features": [
+            "Hóa đơn bán hàng",
+            "Phiếu thu chi",
+            "Công nợ phải thu",
+            "Công nợ phải trả",
+            "Sổ cái"
+          ]
+        },
+        {
+          "moduleId": "nhan-su",
+          "features": [
+            "Nhân viên",
+            "Chấm công",
+            "Ca làm",
+            "Đơn nghỉ phép"
+          ]
+        },
+        {
+          "moduleId": "bao-cao",
+          "features": [
+            "Doanh thu theo thời gian",
+            "Dịch vụ bán chạy",
+            "Sổ bán hàng tại quầy",
+            "Lãi lỗ"
+          ]
+        }
+      ],
+      "roles": [
+        {
+          "label": "Chủ doanh nghiệp",
+          "summary": "Thấy và làm được mọi mục trong menu của ngành, kể cả báo cáo."
+        },
+        {
+          "label": "Lễ tân và thu ngân",
+          "summary": "Lịch hẹn, khách hàng, hóa đơn tại quầy, mở ca, đối soát cuối ca, thẻ thành viên và gói liệu trình."
+        },
+        {
+          "label": "Kỹ thuật viên",
+          "summary": "Lịch hẹn và khách hàng; xem dịch vụ, sản phẩm và tồn kho."
+        },
+        {
+          "label": "Kho và mua hàng",
+          "summary": "Dịch vụ và sản phẩm, tồn kho, đề nghị mua, đơn mua, phiếu nhập kho, xuất dùng liệu trình và kiểm kê."
+        },
+        {
+          "label": "Kế toán",
+          "summary": "Hóa đơn bán và mua, phiếu thu chi, công nợ phải thu, phải trả và sổ cái."
+        },
+        {
+          "label": "Nhân sự",
+          "summary": "Nhân viên, chấm công, ca làm và đơn nghỉ phép."
+        }
+      ],
+      "flow": [
+        {
+          "step": "Lịch hẹn",
+          "moduleId": "lich-hen"
+        },
+        {
+          "step": "Hóa đơn tại quầy",
+          "moduleId": "ban-tai-quay"
+        },
+        {
+          "step": "Đối soát cuối ca",
+          "moduleId": "ban-tai-quay"
+        }
+      ]
+    },
+    {
+      "code": "dao-tao",
+      "label": "Đào tạo",
+      "description": "Trung tâm ngoại ngữ, tin học, kỹ năng và luyện thi: ghi danh, xếp lớp, thu học phí theo đợt",
+      "menu": [
+        {
+          "group": "Tuyển sinh",
+          "moduleId": "dao-tao",
+          "items": [
+            "Khách tiềm năng",
+            "Cơ hội học",
+            "Lịch kiểm tra đầu vào",
+            "Báo giá học phí"
+          ]
+        },
+        {
+          "group": "Lớp học",
+          "moduleId": "dao-tao",
+          "items": [
+            "Lớp học",
+            "Buổi học",
+            "Giờ dạy"
+          ]
+        },
+        {
+          "group": "Học viên và học phí",
+          "moduleId": "dao-tao",
+          "items": [
+            "Học viên",
+            "Đơn ghi danh",
+            "Hóa đơn học phí",
+            "Phiếu thu",
+            "Công nợ học phí"
+          ]
+        },
+        {
+          "group": "Khóa học và giáo trình",
+          "moduleId": "dao-tao",
+          "items": [
+            "Khóa học và giáo trình",
+            "Tồn kho giáo trình",
+            "Đề nghị mua giáo trình",
+            "Đơn mua hàng",
+            "Phiếu nhập kho",
+            "Phiếu giao hàng",
+            "Nhà cung cấp",
+            "Hóa đơn mua hàng",
+            "Công nợ phải trả"
+          ]
+        },
+        {
+          "group": "Nhân sự",
+          "moduleId": "nhan-su",
+          "items": [
+            "Nhân viên",
+            "Chấm công",
+            "Đơn nghỉ phép",
+            "Bảng lương"
+          ]
+        },
+        {
+          "group": "Báo cáo",
+          "moduleId": "bao-cao",
+          "items": [
+            "Doanh thu theo thời gian",
+            "Lãi lỗ"
+          ]
+        }
+      ],
+      "modules": [
+        {
+          "moduleId": "ban-hang",
+          "features": [
+            "Khách tiềm năng",
+            "Cơ hội học",
+            "Báo giá học phí"
+          ]
+        },
+        {
+          "moduleId": "lich-hen",
+          "features": [
+            "Lịch kiểm tra đầu vào"
+          ]
+        },
+        {
+          "moduleId": "mua-hang",
+          "features": [
+            "Đề nghị mua giáo trình",
+            "Đơn mua hàng",
+            "Nhà cung cấp",
+            "Hóa đơn mua hàng"
+          ]
+        },
+        {
+          "moduleId": "kho",
+          "features": [
+            "Tồn kho giáo trình",
+            "Phiếu nhập kho"
+          ]
+        },
+        {
+          "moduleId": "giao-hang",
+          "features": [
+            "Phiếu giao hàng"
+          ]
+        },
+        {
+          "moduleId": "dao-tao",
+          "features": [
+            "Lớp học",
+            "Buổi học",
+            "Giờ dạy",
+            "Học viên",
+            "Đơn ghi danh",
+            "Khóa học và giáo trình"
+          ]
+        },
+        {
+          "moduleId": "thu-chi",
+          "features": [
+            "Hóa đơn học phí",
+            "Phiếu thu",
+            "Công nợ học phí",
+            "Công nợ phải trả"
+          ]
+        },
+        {
+          "moduleId": "nhan-su",
+          "features": [
+            "Nhân viên",
+            "Chấm công",
+            "Đơn nghỉ phép",
+            "Bảng lương"
+          ]
+        },
+        {
+          "moduleId": "bao-cao",
+          "features": [
+            "Doanh thu theo thời gian",
+            "Lãi lỗ"
+          ]
+        }
+      ],
+      "roles": [
+        {
+          "label": "Chủ doanh nghiệp",
+          "summary": "Thấy và làm được mọi mục trong menu của ngành, kể cả báo cáo."
+        },
+        {
+          "label": "Tư vấn tuyển sinh",
+          "summary": "Khách tiềm năng, cơ hội học, lịch kiểm tra đầu vào và báo giá học phí."
+        },
+        {
+          "label": "Giáo vụ",
+          "summary": "Lớp học, buổi học, học viên, đơn ghi danh và giáo trình."
+        },
+        {
+          "label": "Giáo viên",
+          "summary": "Lớp học, buổi học và giờ dạy."
+        },
+        {
+          "label": "Kế toán",
+          "summary": "Hóa đơn học phí, phiếu thu, công nợ học phí, hóa đơn mua và công nợ phải trả."
+        },
+        {
+          "label": "Nhân sự",
+          "summary": "Nhân viên, chấm công, nghỉ phép và bảng lương."
+        }
+      ],
+      "flow": [
+        {
+          "step": "Khách tiềm năng",
+          "moduleId": "ban-hang"
+        },
+        {
+          "step": "Lịch kiểm tra đầu vào",
+          "moduleId": "lich-hen"
+        },
+        {
+          "step": "Báo giá học phí",
+          "moduleId": "ban-hang"
+        },
+        {
+          "step": "Đơn ghi danh",
+          "moduleId": "dao-tao"
+        },
+        {
+          "step": "Lớp học",
+          "moduleId": "dao-tao"
+        },
+        {
+          "step": "Hóa đơn học phí",
+          "moduleId": "thu-chi"
+        },
+        {
+          "step": "Phiếu thu",
+          "moduleId": "thu-chi"
+        }
+      ]
+    }
+  ]
+}

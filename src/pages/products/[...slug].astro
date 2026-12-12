@@ -5,7 +5,8 @@ import BuyButton from '../../components/BuyButton.astro';
 import SaleCountdown from '../../components/SaleCountdown.astro';
 
 export async function getStaticPaths() {
-  const products = await getCollection('products', ({ data }) => !data.draft);
+  // Trọn có trang riêng src/pages/products/tron.astro → không sinh route trùng
+  const products = await getCollection('products', ({ data, slug }) => !data.draft && slug !== 'tron');
   return products.map((p) => ({
     params: { slug: p.slug },
     props: { product: p },

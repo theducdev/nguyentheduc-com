@@ -1,0 +1,92 @@
+---
+// Bản đồ module: lưới thẻ module + bảng module × 8 ngành (✓, phần con hiện khi rê/bấm).
+import type { TronFeatures, TronScreen } from './tron-types';
+import { moduleEmoji, screenForModule } from './tron-types';
+
+interface Props { features: TronFeatures; screens: TronScreen[] }
+const { features, screens } = Astro.props;
+const { modules, industries } = features;
+
+// 3–4 việc cụ thể của module lấy từ menu thật của các ngành (không tự thêm)
+const sampleItems = (moduleId: string): string[] => {
+	const seen = new Set<string>();
+	for (const ind of industries)
+		for (const g of ind.menu)
+			if (g.moduleId === moduleId) g.items.forEach((i) => seen.add(i));
+	return [...seen].slice(0, 4);
+};
+const industryOf = (moduleId: string, code: string) =>
+	industries.find((i) => i.code === code)?.modules.find((m) => m.moduleId === moduleId);
+---
+
+<section class="tron-section" id="module" aria-labelledby="tron-module-h">
+	<h2 id="tron-module-h" class="tron-h2">Trọn có những phần nào</h2>
+	<p class="tron-lead">Bấm một phần để xem ảnh màn hình thật của nó.</p>
+
+	<ul class="tron-module-grid">
+		{modules.map((m) => {
+			const shot = screenForModule(screens, m.id);
+			const items = sampleItems(m.id);
+			const body = (
+				<>
+					<span class="tron-module-icon" aria-hidden="true">{moduleEmoji(m.icon)}</span>
+					<span class="tron-module-name">{m.name}</span>
+					<span class="tron-module-summary">{m.summary}</span>
+					{items.length > 0 && <span class="tron-module-items">{items.join(' · ')}</span>}
+				</>
+			);
+			return (
+				<li>
+					{shot ? (
+						<a class="tron-module-card" href={`#screen-${shot.id}`} data-goto-screen={`screen-${shot.id}`} data-goto-industry={shot.industry}>{body}</a>
+					) : (
+						<div class="tron-module-card">{body}</div>
+					)}
+				</li>
+			);
+		})}
+	</ul>
+
+	<h3 class="tron-h3">Ngành của bạn dùng những phần nào</h3>
+	<p class="tron-lead">Dấu ✓ là có trong ngành. Rê chuột hoặc bấm vào ✓ để xem phần con. Bấm tên ngành để xem chi tiết.</p>
+	<div class="tron-table-scroll" tabindex="0" role="region" aria-label="Bảng module theo ngành">
+		<table class="tron-matrix">
+			<thead>
+				<tr>
+					<th scope="col">Module</th>
+					{industries.map((ind) => (
+						<th scope="col"><a href={`#nganh-${ind.code}`} data-industry-link={ind.code}>{ind.label}</a></th>
+					))}
+				</tr>
+			</thead>
+			<tbody>
+				{modules.map((m) => (
+					<tr>
+						<th scope="row">{(() => {
+							const shot = screenForModule(screens, m.id);
+							return shot ? <a href={`#screen-${shot.id}`} data-goto-screen={`screen-${shot.id}`} data-goto-industry={shot.industry}>{m.name}</a> : m.name;
+						})()}</th>
+						{industries.map((ind) => {
+							const hit = industryOf(m.id, ind.code);
+							return (
+								<td>
+									{hit ? (
+										<button type="button" class="tron-cell" aria-label={`${m.name} có trong ngành ${ind.label}`}
+											data-cell-features={hit.features.join('|')} data-cell-label={`${m.name} — ${ind.label}`}>✓</button>
+									) : (
+										<span class="tron-cell-empty" aria-label="Không có">–</span>
+									)}
+								</td>
+							);
+						})}
+					</tr>
+				))}
+			</tbody>
+		</table>
+	</div>
+	<p class="tron-matrix-detail" data-matrix-detail aria-live="polite">Chọn một dấu ✓ để xem phần con.</p>
+
+	<p class="tron-platform-line">
+		Đi kèm mọi gói: chứng từ in, phân quyền theo vai trò, dùng trên điện thoại, tiếng Việt và VND, tên và logo công ty của bạn.
+	</p>
+</section>

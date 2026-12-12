@@ -1,0 +1,105 @@
+---
+// JS thuần cho trang Trọn: tab (ARIA tabs), lightbox ảnh, chi tiết ô ma trận, nhảy tới ảnh/ngành.
+---
+
+<script>
+	// ===== Tabs: mẫu ARIA tabs, mũi tên/Home/End, hỗ trợ tab lồng nhau =====
+	function setupTabs(root: HTMLElement) {
+		const list = root.querySelector<HTMLElement>(':scope > [role="tablist"]');
+		if (!list) return;
+		const tabs = Array.from(list.querySelectorAll<HTMLElement>(':scope > [role="tab"]'));
+		const panelOf = (t: HTMLElement) => document.getElementById(t.getAttribute('aria-controls') || '');
+		const select = (target: HTMLElement, focus: boolean) => {
+			tabs.forEach((t) => {
+				const on = t === target;
+				t.setAttribute('aria-selected', String(on));
+				t.tabIndex = on ? 0 : -1;
+				const p = panelOf(t);
+				if (p) p.hidden = !on;
+			});
+			if (focus) target.focus();
+		};
+		tabs.forEach((t, i) => {
+			t.addEventListener('click', () => select(t, false));
+			t.addEventListener('keydown', (e) => {
+				const key = (e as KeyboardEvent).key;
+				let next = -1;
+				if (key === 'ArrowRight' || key === 'ArrowDown') next = (i + 1) % tabs.length;
+				else if (key === 'ArrowLeft' || key === 'ArrowUp') next = (i - 1 + tabs.length) % tabs.length;
+				else if (key === 'Home') next = 0;
+				else if (key === 'End') next = tabs.length - 1;
+				if (next >= 0) {
+					e.preventDefault();
+					select(tabs[next], true);
+				}
+			});
+		});
+		(root as HTMLElement & { tronSelect?: (t: HTMLElement) => void }).tronSelect = (t) => select(t, false);
+	}
+	document.querySelectorAll<HTMLElement>('[data-tabs]').forEach(setupTabs);
+
+	// ===== Mở tab ngành của khối IndustryTabs =====
+	function openIndustry(code: string) {
+		const root = document.querySelector<HTMLElement>('[data-tabs="industry"]') as
+			| (HTMLElement & { tronSelect?: (t: HTMLElement) => void })
+			| null;
+		const tab = root?.querySelector<HTMLElement>(`:scope > [role="tablist"] > [data-industry="${code}"]`);
+		if (root?.tronSelect && tab) root.tronSelect(tab);
+	}
+
+	// Bấm tên ngành ở ma trận → mở tab ngành rồi cuộn tới khối tab
+	document.querySelectorAll<HTMLElement>('[data-industry-link]').forEach((a) => {
+		a.addEventListener('click', (e) => {
+			e.preventDefault();
+			openIndustry(a.dataset.industryLink || '');
+			document.getElementById('chon-nganh')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+		});
+	});
+
+	// Bấm thẻ module → mở tab ngành chứa ảnh rồi cuộn tới ảnh
+	document.querySelectorAll<HTMLElement>('[data-goto-screen]').forEach((a) => {
+		a.addEventListener('click', (e) => {
+			e.preventDefault();
+			openIndustry(a.dataset.gotoIndustry || '');
+			const fig = document.getElementById(a.dataset.gotoScreen || '');
+			if (!fig) return;
+			fig.scrollIntoView({ behavior: 'smooth', block: 'center' });
+			fig.classList.add('is-flash');
+			setTimeout(() => fig.classList.remove('is-flash'), 1800);
+		});
+	});
+
+	// ===== Ô ma trận: hiện phần con của module theo ngành (hover/focus/bấm) =====
+	const detail = document.querySelector<HTMLElement>('[data-matrix-detail]');
+	document.querySelectorAll<HTMLElement>('[data-cell-features]').forEach((cell) => {
+		const show = () => {
+			if (!detail) return;
+			const items = (cell.dataset.cellFeatures || '').split('|').filter(Boolean);
+			detail.textContent = `${cell.dataset.cellLabel}: ${items.join(' · ')}`;
+		};
+		cell.addEventListener('mouseenter', show);
+		cell.addEventListener('focus', show);
+		cell.addEventListener('click', show);
+	});
+
+	// ===== Lightbox: <dialog> có sẵn Esc + khoá focus + trả focus về nút mở =====
+	const box = document.getElementById('tron-lightbox') as HTMLDialogElement | null;
+	if (box) {
+		const img = box.querySelector<HTMLImageElement>('[data-lightbox-img]')!;
+		const cap = box.querySelector<HTMLElement>('[data-lightbox-caption]')!;
+		document.querySelectorAll<HTMLElement>('[data-lightbox]').forEach((btn) => {
+			btn.addEventListener('click', () => {
+				img.src = btn.dataset.src || '';
+				img.alt = btn.dataset.alt || '';
+				img.width = Number(btn.dataset.w) || 0;
+				img.height = Number(btn.dataset.h) || 0;
+				cap.textContent = btn.dataset.caption || '';
+				box.showModal();
+			});
+		});
+		box.querySelector('[data-lightbox-close]')?.addEventListener('click', () => box.close());
+		box.addEventListener('click', (e) => {
+			if (e.target === box) box.close();
+		});
+	}
+</script>
