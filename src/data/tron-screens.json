@@ -1,5 +1,5 @@
 {
-	"generatedAt": "2026-12-12T10:08:17.821Z",
+	"generatedAt": "2026-12-12T10:31:27.643Z",
 	"screens": [
 		{
 			"id": "dang-nhap",
@@ -377,21 +377,6 @@
 			"height": 800
 		},
 		{
-			"id": "phan-phoi-bao-gia",
-			"device": "desktop",
-			"industry": "phan-phoi",
-			"moduleId": "ban-hang",
-			"role": "Chủ doanh nghiệp",
-			"flowStep": "Báo giá",
-			"caption": "Báo giá theo bảng giá và chiết khấu của từng đại lý",
-			"alt": "Báo giá phân phối với 3 dòng hàng",
-			"rows": 3,
-			"kind": "form",
-			"file": "/products/tron/phan-phoi-bao-gia.webp",
-			"width": 1280,
-			"height": 800
-		},
-		{
 			"id": "phan-phoi-don-ban-hang",
 			"device": "desktop",
 			"industry": "phan-phoi",
@@ -557,6 +542,21 @@
 			"height": 1688
 		},
 		{
+			"id": "phan-phoi-bao-gia",
+			"device": "desktop",
+			"industry": "phan-phoi",
+			"moduleId": "ban-hang",
+			"role": "Chủ doanh nghiệp",
+			"flowStep": "Báo giá",
+			"caption": "Báo giá theo bảng giá và chiết khấu của từng đại lý",
+			"alt": "Báo giá phân phối với 3 dòng hàng",
+			"rows": 3,
+			"kind": "form",
+			"file": "/products/tron/phan-phoi-bao-gia.webp",
+			"width": 1280,
+			"height": 800
+		},
+		{
 			"id": "san-xuat-trang-chu",
 			"device": "desktop",
 			"industry": "san-xuat",
@@ -583,21 +583,6 @@
 			"rows": 5,
 			"kind": "list",
 			"file": "/products/tron/san-xuat-khach-tiem-nang.webp",
-			"width": 1280,
-			"height": 800
-		},
-		{
-			"id": "san-xuat-bao-gia",
-			"device": "desktop",
-			"industry": "san-xuat",
-			"moduleId": "ban-hang",
-			"role": "Chủ doanh nghiệp",
-			"flowStep": "Báo giá",
-			"caption": "Báo giá theo số lượng và quy cách sản phẩm",
-			"alt": "Báo giá sản xuất với 3 dòng hàng",
-			"rows": 3,
-			"kind": "form",
-			"file": "/products/tron/san-xuat-bao-gia.webp",
 			"width": 1280,
 			"height": 800
 		},
@@ -737,6 +722,21 @@
 			"height": 1688
 		},
 		{
+			"id": "san-xuat-bao-gia",
+			"device": "desktop",
+			"industry": "san-xuat",
+			"moduleId": "ban-hang",
+			"role": "Chủ doanh nghiệp",
+			"flowStep": "Báo giá",
+			"caption": "Báo giá theo số lượng và quy cách sản phẩm",
+			"alt": "Báo giá sản xuất với 3 dòng hàng",
+			"rows": 3,
+			"kind": "form",
+			"file": "/products/tron/san-xuat-bao-gia.webp",
+			"width": 1280,
+			"height": 800
+		},
+		{
 			"id": "dien-may-trang-chu",
 			"device": "desktop",
 			"industry": "dien-may",
@@ -778,21 +778,6 @@
 			"rows": 5,
 			"kind": "list",
 			"file": "/products/tron/dien-may-lich-khao-sat.webp",
-			"width": 1280,
-			"height": 800
-		},
-		{
-			"id": "dien-may-bao-gia",
-			"device": "desktop",
-			"industry": "dien-may",
-			"moduleId": "ban-hang",
-			"role": "Chủ doanh nghiệp",
-			"flowStep": "Báo giá",
-			"caption": "Báo giá thiết bị kèm công lắp đặt",
-			"alt": "Báo giá điện máy với 3 dòng hàng",
-			"rows": 3,
-			"kind": "form",
-			"file": "/products/tron/dien-may-bao-gia.webp",
 			"width": 1280,
 			"height": 800
 		},
@@ -917,6 +902,21 @@
 			"height": 1688
 		},
 		{
+			"id": "dien-may-bao-gia",
+			"device": "desktop",
+			"industry": "dien-may",
+			"moduleId": "ban-hang",
+			"role": "Chủ doanh nghiệp",
+			"flowStep": "Báo giá",
+			"caption": "Báo giá thiết bị kèm công lắp đặt",
+			"alt": "Báo giá điện máy với 3 dòng hàng",
+			"rows": 3,
+			"kind": "form",
+			"file": "/products/tron/dien-may-bao-gia.webp",
+			"width": 1280,
+			"height": 800
+		},
+		{
 			"id": "dich-vu-trang-chu",
 			"device": "desktop",
 			"industry": "dich-vu",
@@ -973,21 +973,6 @@
 			"rows": 5,
 			"kind": "list",
 			"file": "/products/tron/dich-vu-lich-tu-van.webp",
-			"width": 1280,
-			"height": 800
-		},
-		{
-			"id": "dich-vu-bao-gia",
-			"device": "desktop",
-			"industry": "dich-vu",
-			"moduleId": "ban-hang",
-			"role": "Chủ doanh nghiệp",
-			"flowStep": "Báo giá",
-			"caption": "Báo giá dịch vụ theo gói và theo giờ công",
-			"alt": "Báo giá dịch vụ với 3 dòng",
-			"rows": 3,
-			"kind": "form",
-			"file": "/products/tron/dich-vu-bao-gia.webp",
 			"width": 1280,
 			"height": 800
 		},
@@ -1112,17 +1097,17 @@
 			"height": 1688
 		},
 		{
-			"id": "spa-trang-chu",
+			"id": "dich-vu-bao-gia",
 			"device": "desktop",
-			"industry": "spa",
-			"moduleId": null,
+			"industry": "dich-vu",
+			"moduleId": "ban-hang",
 			"role": "Chủ doanh nghiệp",
-			"flowStep": null,
-			"caption": "Trang chủ spa: lịch hẹn, thu ngân, kho sản phẩm",
-			"alt": "Trang chủ Trọn ngành spa với lịch hẹn, hóa đơn tại quầy và kho sản phẩm",
-			"rows": 178,
-			"kind": "home",
-			"file": "/products/tron/spa-trang-chu.webp",
+			"flowStep": "Báo giá",
+			"caption": "Báo giá dịch vụ theo gói và theo giờ công",
+			"alt": "Báo giá dịch vụ với 3 dòng",
+			"rows": 3,
+			"kind": "form",
+			"file": "/products/tron/dich-vu-bao-gia.webp",
 			"width": 1280,
 			"height": 800
 		},
@@ -1138,36 +1123,6 @@
 			"rows": 8,
 			"kind": "list",
 			"file": "/products/tron/spa-lich-hen.webp",
-			"width": 1280,
-			"height": 800
-		},
-		{
-			"id": "spa-hoa-don-tai-quay",
-			"device": "desktop",
-			"industry": "spa",
-			"moduleId": "ban-tai-quay",
-			"role": "Chủ doanh nghiệp",
-			"flowStep": "Hóa đơn tại quầy",
-			"caption": "Hóa đơn tại quầy cho dịch vụ và sản phẩm",
-			"alt": "Danh sách 28 hóa đơn tại quầy của spa",
-			"rows": 28,
-			"kind": "list",
-			"file": "/products/tron/spa-hoa-don-tai-quay.webp",
-			"width": 1280,
-			"height": 800
-		},
-		{
-			"id": "spa-hoa-don-tai-quay-chi-tiet",
-			"device": "desktop",
-			"industry": "spa",
-			"moduleId": "ban-tai-quay",
-			"role": "Chủ doanh nghiệp",
-			"flowStep": null,
-			"caption": "Hóa đơn tại quầy gộp dịch vụ và sản phẩm bán kèm",
-			"alt": "Hóa đơn tại quầy của spa với 3 dòng",
-			"rows": 3,
-			"kind": "form",
-			"file": "/products/tron/spa-hoa-don-tai-quay-chi-tiet.webp",
 			"width": 1280,
 			"height": 800
 		},
@@ -1232,6 +1187,51 @@
 			"height": 800
 		},
 		{
+			"id": "spa-trang-chu",
+			"device": "desktop",
+			"industry": "spa",
+			"moduleId": null,
+			"role": "Chủ doanh nghiệp",
+			"flowStep": null,
+			"caption": "Trang chủ spa: lịch hẹn, thu ngân, kho sản phẩm",
+			"alt": "Trang chủ Trọn ngành spa với lịch hẹn, hóa đơn tại quầy và kho sản phẩm",
+			"rows": 206,
+			"kind": "home",
+			"file": "/products/tron/spa-trang-chu.webp",
+			"width": 1280,
+			"height": 800
+		},
+		{
+			"id": "spa-hoa-don-tai-quay",
+			"device": "desktop",
+			"industry": "spa",
+			"moduleId": "ban-tai-quay",
+			"role": "Chủ doanh nghiệp",
+			"flowStep": "Hóa đơn tại quầy",
+			"caption": "Hóa đơn tại quầy cho dịch vụ và sản phẩm",
+			"alt": "Danh sách 28 hóa đơn tại quầy của spa",
+			"rows": 28,
+			"kind": "list",
+			"file": "/products/tron/spa-hoa-don-tai-quay.webp",
+			"width": 1280,
+			"height": 800
+		},
+		{
+			"id": "spa-hoa-don-tai-quay-chi-tiet",
+			"device": "desktop",
+			"industry": "spa",
+			"moduleId": "ban-tai-quay",
+			"role": "Chủ doanh nghiệp",
+			"flowStep": null,
+			"caption": "Hóa đơn tại quầy gộp dịch vụ và sản phẩm bán kèm",
+			"alt": "Hóa đơn tại quầy của spa với 3 dòng",
+			"rows": 3,
+			"kind": "form",
+			"file": "/products/tron/spa-hoa-don-tai-quay-chi-tiet.webp",
+			"width": 1280,
+			"height": 800
+		},
+		{
 			"id": "spa-dien-thoai",
 			"device": "mobile",
 			"industry": "spa",
@@ -1240,7 +1240,7 @@
 			"flowStep": null,
 			"caption": "Dùng được trên điện thoại: mở Trọn là thấy ngay số việc đang chờ",
 			"alt": "Trọn trên điện thoại: trang chủ spa",
-			"rows": 178,
+			"rows": 206,
 			"kind": "home",
 			"file": "/products/tron/spa-dien-thoai.webp",
 			"width": 780,
@@ -1288,21 +1288,6 @@
 			"rows": 5,
 			"kind": "list",
 			"file": "/products/tron/dao-tao-lich-kiem-tra-dau-vao.webp",
-			"width": 1280,
-			"height": 800
-		},
-		{
-			"id": "dao-tao-bao-gia-hoc-phi",
-			"device": "desktop",
-			"industry": "dao-tao",
-			"moduleId": "ban-hang",
-			"role": "Chủ doanh nghiệp",
-			"flowStep": "Báo giá học phí",
-			"caption": "Báo giá học phí theo khóa, có chiết khấu và điều khoản thu",
-			"alt": "Báo giá học phí với 3 khóa học",
-			"rows": 3,
-			"kind": "form",
-			"file": "/products/tron/dao-tao-bao-gia-hoc-phi.webp",
 			"width": 1280,
 			"height": 800
 		},
@@ -1410,6 +1395,21 @@
 			"file": "/products/tron/dao-tao-dien-thoai.webp",
 			"width": 780,
 			"height": 1688
+		},
+		{
+			"id": "dao-tao-bao-gia-hoc-phi",
+			"device": "desktop",
+			"industry": "dao-tao",
+			"moduleId": "ban-hang",
+			"role": "Chủ doanh nghiệp",
+			"flowStep": "Báo giá học phí",
+			"caption": "Báo giá học phí theo khóa, có chiết khấu và điều khoản thu",
+			"alt": "Báo giá học phí với 3 khóa học",
+			"rows": 3,
+			"kind": "form",
+			"file": "/products/tron/dao-tao-bao-gia-hoc-phi.webp",
+			"width": 1280,
+			"height": 800
 		}
 	],
 	"prints": [
