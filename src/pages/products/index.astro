@@ -20,6 +20,8 @@ const isSaleLive = (p: typeof sorted[number]) =>
   !!p.data.salePriceAmount &&
   (!p.data.saleHardDeadline || p.data.saleHardDeadline.getTime() > now);
 const hasAnySale = sorted.some(isSaleLive);
+// Banner chỉ nói "Tất cả" khi mọi sản phẩm đều đang sale
+const allOnSale = sorted.every(isSaleLive);
 // Lấy giá sale chung (giả định 2 SP cùng giá; nếu khác thì lấy min để banner không lừa)
 const bannerSalePrice = sorted.find(isSaleLive)?.data.salePrice;
 // Hard deadline sớm nhất (nếu có) — dùng để revert banner khi qua
@@ -39,7 +41,7 @@ const earliestHardDeadline = sorted
         <div class="sale-banner-inner">
           <div class="sale-banner-text">
             <strong>🎉 Ưu đãi ra mắt</strong>
-            <p>Tất cả sản phẩm chỉ <strong class="sale-banner-price">{bannerSalePrice}</strong></p>
+            <p>{allOnSale ? 'Tất cả sản phẩm chỉ' : 'Một số sản phẩm đang giảm giá chỉ'} <strong class="sale-banner-price">{bannerSalePrice}</strong></p>
           </div>
           <SaleCountdown hardDeadline={earliestHardDeadline} size="md" />
         </div>
@@ -77,7 +79,7 @@ const earliestHardDeadline = sorted
                         <span class="product-price">{p.data.price}</span>
                       )}
                       {p.data.priceNote && (
-                        <span class="product-price-note regular-only">— {p.data.priceNote}</span>
+                        <span class={saleActive ? 'product-price-note regular-only' : 'product-price-note'}>— {p.data.priceNote}</span>
                       )}
                     </div>
                   )

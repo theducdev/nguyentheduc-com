@@ -1041,6 +1041,174 @@ hr {
   }
 }
 
+/* === Trọn product page (/products/tron) ===
+   Trang rộng hơn .container (48rem): thoát khỏi container tới tối đa 70rem.
+   Bảng module × ngành và bảng giá cuộn ngang bên trong .tron-table-scroll. */
+
+.tron-page {
+	margin-inline: calc(50% - min(35rem, 50vw - 1rem));
+	overflow-x: clip;
+}
+
+.tron-page [hidden] { display: none !important; }
+
+.tron-section { margin: 3rem 0; content-visibility: auto; contain-intrinsic-size: auto 800px; }
+.tron-h2 { font-size: 1.6rem; font-weight: 700; margin: 0 0 0.5rem; }
+.tron-h3 { font-size: 1.1rem; font-weight: 600; margin: 1.75rem 0 0.5rem; }
+.tron-lead { margin: 0 0 1rem; opacity: 0.85; }
+.tron-muted { opacity: 0.7; font-size: 0.9rem; margin: 0.25rem 0; }
+
+/* Hero */
+.tron-hero {
+	display: grid;
+	grid-template-columns: 1fr 1.2fr;
+	gap: 2rem;
+	align-items: center;
+	margin: 2rem 0;
+}
+.tron-hero h1 { font-size: 2.1rem; line-height: 1.2; margin: 0 0 0.75rem; }
+.tron-hero-pos { margin: 0 0 0.75rem; font-size: 1.05rem; }
+.tron-hero-price { margin: 0 0 1.25rem; }
+.tron-hero-price strong { color: var(--accent); font-size: 1.25rem; }
+.tron-hero-img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); }
+
+/* Module cards */
+.tron-module-grid {
+	list-style: none;
+	padding: 0;
+	margin: 0 0 1rem;
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+	gap: 0.75rem;
+}
+.tron-module-card {
+	display: flex;
+	flex-direction: column;
+	gap: 0.15rem;
+	height: 100%;
+	padding: 0.75rem 0.9rem;
+	border: 1px solid var(--border);
+	border-radius: 10px;
+	transition: border-color 0.15s ease, transform 0.15s ease;
+}
+a.tron-module-card:hover,
+a.tron-module-card:focus-visible { border-color: var(--accent); transform: translateY(-2px); }
+.tron-module-icon { font-size: 1.25rem; line-height: 1; }
+.tron-module-name { font-weight: 600; }
+.tron-module-summary { font-size: 0.85rem; opacity: 0.85; line-height: 1.4; }
+.tron-module-items { font-size: 0.78rem; opacity: 0.65; line-height: 1.4; }
+
+/* Matrix + pricing share the scroll container */
+.tron-table-scroll {
+	overflow-x: auto;
+	border: 1px solid var(--border);
+	border-radius: 10px;
+	-webkit-overflow-scrolling: touch;
+}
+.tron-matrix, .tron-pricing { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+.tron-matrix th, .tron-matrix td, .tron-pricing th, .tron-pricing td {
+	padding: 0.45rem 0.6rem;
+	border-bottom: 1px solid var(--border);
+	text-align: center;
+	white-space: nowrap;
+}
+.tron-matrix thead th, .tron-pricing thead th { background: var(--muted); }
+.tron-matrix tbody th, .tron-pricing tbody th { text-align: left; font-weight: 600; }
+.tron-matrix thead a { color: #00507d; text-decoration: underline; }
+.tron-cell { color: #16a34a; font-weight: 700; font-size: 1rem; padding: 0.1rem 0.5rem; border-radius: 6px; }
+.tron-cell:hover, .tron-cell:focus-visible { background: var(--muted); }
+.tron-cell-empty { opacity: 0.35; }
+.tron-matrix-detail { min-height: 1.6rem; margin: 0.6rem 0; font-size: 0.9rem; color: var(--accent); }
+.tron-platform-line { margin: 0.5rem 0 0; padding: 0.75rem 1rem; background: var(--muted); border-radius: 8px; font-size: 0.95rem; }
+
+/* Tabs */
+.tron-tablist { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+.tron-tablist [role="tab"] {
+	padding: 0.4rem 0.9rem;
+	border: 1px solid var(--border);
+	border-radius: 999px;
+	font-size: 0.9rem;
+}
+.tron-tablist [role="tab"][aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.tron-tablist-sm [role="tab"] { font-size: 0.82rem; padding: 0.3rem 0.7rem; }
+.tron-page :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.tron-menu { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 0.75rem; }
+.tron-menu-group { border: 1px solid var(--border); border-radius: 8px; padding: 0.6rem 0.8rem; font-size: 0.9rem; }
+.tron-menu-group ul { margin: 0.3rem 0 0; padding-left: 1.1rem; }
+.tron-role-panel { margin-top: 0.5rem; }
+.tron-role-panel p { margin: 0 0 0.75rem; }
+
+/* Screenshots */
+.tron-shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 1rem; }
+.tron-shot { margin: 0; }
+.tron-shot figcaption { font-size: 0.85rem; opacity: 0.8; margin-top: 0.35rem; }
+.tron-shot.is-flash { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 8px; }
+.tron-shot-btn { display: block; width: 100%; padding: 0; cursor: zoom-in; }
+.tron-shot-btn img { width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; }
+.tron-shot[data-device="mobile"] { max-width: 14rem; }
+
+/* Order flow */
+.tron-flow { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 1rem; }
+.tron-flow-step { display: flex; flex-direction: column; gap: 0.4rem; }
+.tron-flow-num {
+	display: inline-flex; align-items: center; justify-content: center;
+	width: 1.6rem; height: 1.6rem; border-radius: 50%;
+	background: var(--accent); color: #fff; font-size: 0.8rem; font-weight: 700;
+}
+
+/* Prints */
+.tron-prints { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: 1rem; }
+.tron-prints li { display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.85rem; text-align: center; }
+
+/* Platform features */
+.tron-feature-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.75rem; }
+.tron-feature { display: flex; flex-direction: column; gap: 0.2rem; padding: 0.8rem 1rem; border: 1px solid var(--border); border-radius: 10px; font-size: 0.9rem; }
+
+/* Pricing extras */
+.tron-trial { display: flex; flex-direction: column; margin: 1rem 0; padding: 0.8rem 1rem; border-radius: 10px; background: var(--muted); }
+.tron-setups { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; }
+.tron-setup { border: 1px solid var(--border); border-radius: 10px; padding: 1rem; }
+.tron-setup-price { display: block; font-size: 1.3rem; font-weight: 700; color: var(--accent); }
+.tron-setup ul { margin: 0.3rem 0 0; padding-left: 1.1rem; font-size: 0.9rem; }
+.tron-extras { display: grid; grid-template-columns: 1fr auto; gap: 0.4rem 1rem; margin: 0; }
+.tron-extras dd { margin: 0; font-weight: 600; text-align: right; }
+.tron-extras dt { margin: 0; }
+
+/* FAQ + CTA */
+.tron-faq details { border-bottom: 1px solid var(--border); padding: 0.7rem 0; }
+.tron-faq summary { cursor: pointer; font-weight: 600; }
+.tron-faq p { margin: 0.5rem 0 0; }
+.tron-cta { text-align: center; padding: 2rem 1rem; background: var(--muted); border-radius: 12px; }
+
+/* Lightbox (native <dialog>) */
+.tron-lightbox { max-width: min(96vw, 70rem); max-height: 96vh; padding: 0.5rem; border: 0; border-radius: 10px; }
+.tron-lightbox::backdrop { background: rgba(0, 0, 0, 0.75); }
+.tron-lightbox figure { margin: 0; }
+.tron-lightbox img { max-width: 100%; max-height: 82vh; width: auto; height: auto; margin: 0 auto; }
+.tron-lightbox figcaption { text-align: center; font-size: 0.9rem; padding-top: 0.4rem; }
+.tron-lightbox-close { position: absolute; top: 0.25rem; right: 0.5rem; font-size: 1.8rem; line-height: 1; z-index: 1; background: #fff; border-radius: 50%; width: 2rem; height: 2rem; }
+
+@media (max-width: 900px) {
+	.tron-hero { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+	.tron-hero h1 { font-size: 1.6rem; }
+	.tron-section { margin: 2rem 0; }
+	/* Thẻ module gọn: 2 cột, bỏ dòng việc cụ thể để đủ module trong 2 màn hình */
+	.tron-module-grid { grid-template-columns: repeat(2, 1fr); gap: 0.5rem; }
+	.tron-module-card { padding: 0.5rem 0.6rem; }
+	.tron-module-summary { font-size: 0.75rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+	.tron-module-items { display: none; }
+	.tron-shots { grid-template-columns: 1fr; }
+	.tron-extras { grid-template-columns: 1fr; }
+	.tron-extras dd { text-align: left; margin-bottom: 0.4rem; }
+}
+
+/* Chữ chỉ dành cho trình đọc màn hình */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
 /* === Article footer: date icon, tags, back to top, prev/next === */
 
 .article-meta {

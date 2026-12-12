@@ -1,0 +1,23 @@
+---
+// 7 mẫu in xem trước (chỉ ảnh, bấm để phóng to).
+import type { TronPrint } from './tron-types';
+
+interface Props { prints: TronPrint[] }
+const { prints } = Astro.props;
+---
+
+<section class="tron-section" id="chung-tu-in" aria-labelledby="tron-in-h">
+	<h2 id="tron-in-h" class="tron-h2">Chứng từ in đúng kiểu Việt Nam</h2>
+	<p class="tron-lead">Có tên và địa chỉ công ty, số tiền bằng chữ, số dạng 1.234.567, ngày tháng kiểu Việt Nam.</p>
+	<ul class="tron-prints">
+		{prints.map((p) => (
+			<li>
+				<button type="button" class="tron-shot-btn" data-lightbox data-src={p.file} data-alt={`Mẫu in ${p.name}`}
+					data-w={p.width} data-h={p.height} data-caption={p.name} aria-label={`Phóng to mẫu in ${p.name}`}>
+					<img src={p.file} alt={`Mẫu in ${p.name}`} width={p.width} height={p.height} loading="lazy" decoding="async" />
+				</button>
+				<span>{p.name}</span>
+			</li>
+		))}
+	</ul>
+</section>

@@ -1,0 +1,72 @@
+---
+// Trang riêng của Trọn. Dữ liệu từ src/data/*.json: thiếu file là build lỗi ngay (không render trang rỗng).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ModuleMap from '../../components/tron/ModuleMap.astro';
+import IndustryTabs from '../../components/tron/IndustryTabs.astro';
+import OrderFlow from '../../components/tron/OrderFlow.astro';
+import PrintGallery from '../../components/tron/PrintGallery.astro';
+import FeatureGrid from '../../components/tron/FeatureGrid.astro';
+import PricingTable from '../../components/tron/PricingTable.astro';
+import Faq from '../../components/tron/Faq.astro';
+import Lightbox from '../../components/tron/Lightbox.astro';
+import TronScripts from '../../components/tron/TronScripts.astro';
+import type { TronFeatures, TronScreens } from '../../components/tron/tron-types';
+import featuresJson from '../../data/tron-features.json';
+import screensJson from '../../data/tron-screens.json';
+
+const features = featuresJson as TronFeatures;
+const data = screensJson as TronScreens;
+
+// Kiểm dữ liệu tối thiểu để lỗi nổi rõ lúc build thay vì ra mục trống
+if (features.industries.length !== 8) throw new Error(`tron-features.json cần đủ 8 ngành, hiện có ${features.industries.length}`);
+if (data.prints.length !== 7) throw new Error(`tron-screens.json cần đủ 7 mẫu in, hiện có ${data.prints.length}`);
+if (features.modules.length === 0 || features.platform.length === 0) throw new Error('tron-features.json thiếu modules hoặc platform');
+
+const ZALO = 'https://zalo.me/0834869558';
+const TITLE = 'Trọn — phần mềm quản lý theo ngành | Nguyễn Thế Đức';
+const DESC =
+	'Phần mềm quản lý bán hàng, kho, thu chi và nhân sự cài sẵn theo 8 ngành: nội thất, bán lẻ, phân phối, sản xuất, điện máy, dịch vụ, spa, đào tạo. Từ 299.000đ/tháng, dùng thử miễn phí 7 ngày.';
+---
+
+<BaseLayout
+	title={TITLE}
+	description={DESC}
+	ogImage={data.og.file.replace(/\.webp$/, '.jpg')}
+	ogImageAlt={data.hero.alt}
+	ogImageWidth={data.og.width}
+	ogImageHeight={data.og.height}
+	ogType="product"
+>
+	<div class="tron-page">
+		<header class="tron-hero">
+			<div class="tron-hero-text">
+				<h1>Trọn — phần mềm quản lý theo ngành</h1>
+				<p class="tron-hero-pos">Bán hàng, kho, thu chi, nhân sự và phần riêng của ngành bạn, cài sẵn trong một phần mềm tiếng Việt.</p>
+				<p class="tron-hero-price"><strong>Từ 299.000đ/tháng</strong> · Dùng thử miễn phí 7 ngày</p>
+				<a class="btn-buy-large" href={ZALO} target="_blank" rel="noopener noreferrer">Nhận demo đúng ngành của bạn</a>
+			</div>
+			<img class="tron-hero-img" src={data.hero.file} alt={data.hero.alt} width={data.hero.width} height={data.hero.height} fetchpriority="high" decoding="async" />
+		</header>
+
+		<ModuleMap features={features} screens={data.screens} />
+		<IndustryTabs features={features} screens={data.screens} />
+		<OrderFlow features={features} screens={data.screens} />
+		<PrintGallery prints={data.prints} />
+		<FeatureGrid platform={features.platform} />
+		<PricingTable />
+		<Faq />
+
+		<section class="tron-section tron-cta" aria-labelledby="tron-cta-h">
+			<h2 id="tron-cta-h" class="tron-h2">Xem Trọn chạy đúng ngành của bạn</h2>
+			<p class="tron-lead">Nhắn Zalo, chúng tôi demo qua chia sẻ màn hình và hẹn ngày mở dùng thử.</p>
+			<a class="btn-buy-large" href={ZALO} target="_blank" rel="noopener noreferrer">Nhận demo đúng ngành của bạn</a>
+		</section>
+	</div>
+
+	<Lightbox />
+	<TronScripts />
+
+	<div class="all-posts-link" style="margin-top: 2rem;">
+		<a href="/products">← Quay lại danh sách sản phẩm</a>
+	</div>
+</BaseLayout>

@@ -1,0 +1,70 @@
+---
+// Bảng giá công khai. Số liệu cố định theo quyết định đã chốt.
+const plans = [
+	{ users: '5 người dùng', month: '299.000đ', year: '2.990.000đ' },
+	{ users: '15 người dùng', month: '699.000đ', year: '6.990.000đ' },
+	{ users: '30 người dùng', month: '1.190.000đ', year: '11.900.000đ' },
+];
+const setups = [
+	{
+		name: 'Khởi động',
+		price: '3.000.000đ',
+		items: ['Nhập hàng hóa và khách hàng từ Excel', 'Chỉnh mẫu in', 'Đào tạo một buổi 2 giờ'],
+	},
+	{
+		name: 'Đầy đủ',
+		price: '8 – 15 triệu',
+		items: [
+			'Khảo sát cách làm việc của công ty bạn',
+			'Cấu hình theo quy trình của bạn',
+			'Nhập dữ liệu ban đầu, chỉnh mẫu in, đào tạo từng vai trò',
+			'Phạm vi và giá cụ thể báo sau khi trao đổi',
+		],
+	},
+];
+const extras = [
+	['Tùy biến theo yêu cầu', '500.000đ – 30 triệu'],
+	['Cài trên máy chủ riêng của bạn', '5.000.000đ + 1 – 2 triệu/tháng'],
+	['Tên miền riêng', '500.000đ'],
+];
+---
+
+<section class="tron-section" id="bang-gia" aria-labelledby="tron-gia-h">
+	<h2 id="tron-gia-h" class="tron-h2">Bảng giá</h2>
+	<p class="tron-lead">Thuê bao đã gồm máy chủ. Trả theo năm tính 10 tháng.</p>
+
+	<div class="tron-table-scroll" tabindex="0" role="region" aria-label="Bảng giá thuê bao">
+		<table class="tron-pricing">
+			<thead>
+				<tr><th scope="col">Gói</th><th scope="col">Mỗi tháng</th><th scope="col">Mỗi năm</th></tr>
+			</thead>
+			<tbody>
+				{plans.map((p) => (
+					<tr><th scope="row">{p.users}</th><td>{p.month}</td><td>{p.year}</td></tr>
+				))}
+			</tbody>
+		</table>
+	</div>
+
+	<div class="tron-trial">
+		<strong>Dùng thử miễn phí 7 ngày</strong>
+		<span>5 người dùng, có sẵn dữ liệu mẫu đúng ngành.</span>
+	</div>
+
+	<h3 class="tron-h3">Triển khai (bắt buộc khi thuê bao, chọn một)</h3>
+	<div class="tron-setups">
+		{setups.map((s) => (
+			<div class="tron-setup">
+				<strong>{s.name}</strong>
+				<span class="tron-setup-price">{s.price}</span>
+				<p class="tron-muted">Gồm những việc:</p>
+				<ul>{s.items.map((i) => <li>{i}</li>)}</ul>
+			</div>
+		))}
+	</div>
+
+	<h3 class="tron-h3">Dịch vụ thêm</h3>
+	<dl class="tron-extras">
+		{extras.map(([n, v]) => (<><dt>{n}</dt><dd>{v}</dd></>))}
+	</dl>
+</section>

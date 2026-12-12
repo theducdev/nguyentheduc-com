@@ -1,0 +1,11 @@
+---
+// Hộp phóng to ảnh dùng chung. Mở bằng nút có data-lightbox (xem TronScripts.astro).
+---
+
+<dialog id="tron-lightbox" class="tron-lightbox" aria-label="Xem ảnh lớn">
+	<button type="button" class="tron-lightbox-close" data-lightbox-close aria-label="Đóng ảnh (Esc)">×</button>
+	<figure>
+		<img alt="" data-lightbox-img />
+		<figcaption data-lightbox-caption></figcaption>
+	</figure>
+</dialog>
