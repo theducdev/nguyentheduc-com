@@ -10,7 +10,7 @@ salePrice: "499.000đ"
 salePriceAmount: 499000
 transferContent: "MUA DUCOPC STUDIO"
 buyLabel: "Mua ngay"
-order: 2
+order: 4
 ---
 
 ## ducopc Studio là gì?

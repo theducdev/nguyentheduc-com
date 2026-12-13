@@ -504,7 +504,7 @@ hr {
   padding: 0.15rem 0.5rem;
   border-radius: 999px;
   background: var(--muted);
-  color: var(--status-color, var(--foreground));
+  color: var(--foreground);
 }
 
 .product-status .dot {
@@ -616,6 +616,55 @@ hr {
 .buy-cta-note-bottom {
   max-width: 34rem;
   margin: 0.85rem auto 0;
+}
+
+/* Ảnh người tư vấn trong khung mua của dịch vụ */
+.buy-person {
+  flex-basis: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: -0.25rem 0 0;
+  font-size: 0.95rem;
+}
+
+.buy-person img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+/* Ảnh chụp màn hình thật trong trang sản phẩm: hiện nguyên khung, không cắt */
+.product-shot {
+  margin: 1.5rem 0 2rem;
+}
+
+.product-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+}
+
+.product-shot figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  opacity: 0.75;
+}
+
+.product-hero {
+  margin-top: 0;
+}
+
+.product-projects {
+  margin-top: 3rem;
 }
 
 /* === Buy Modal === */
@@ -948,6 +997,7 @@ hr {
 }
 
 .buy-price {
+  text-wrap: balance;
   font-size: 1.75rem;
   font-weight: 700;
   color: var(--accent);
@@ -957,7 +1007,6 @@ hr {
 .buy-price-note {
   font-size: 0.85rem;
   opacity: 0.75;
-  font-style: italic;
 }
 
 @media (max-width: 640px) {
@@ -965,6 +1014,10 @@ hr {
     flex-direction: column;
     align-items: stretch;
     text-align: center;
+  }
+  .buy-person {
+    justify-content: center;
+    text-align: left;
   }
   .btn-buy-large {
     justify-content: center;

@@ -13,6 +13,7 @@ const STATUS_LABEL: Record<string, { label: string; color: string }> = {
   wip: { label: 'Đang phát triển', color: '#0284c7' },
   paused: { label: 'Tạm dừng', color: '#6b7280' },
 };
+const SERVICE_LABEL = { label: 'Dịch vụ', color: '#7c3aed' };
 
 // Sale active = có salePriceAmount + chưa qua hard deadline (nếu có)
 const now = Date.now();
@@ -33,7 +34,7 @@ const earliestHardDeadline = sorted
 
 <BaseLayout title="Sản phẩm | Nguyễn Thế Đức" description="Các sản phẩm và dự án của Nguyễn Thế Đức.">
   <h1 class="page-heading">Sản phẩm</h1>
-  <p class="page-subheading">Những sản phẩm và công cụ mình đang xây.</p>
+  <p class="page-subheading">Sản phẩm, công cụ và dịch vụ mình đang làm.</p>
 
   {
     hasAnySale && (
@@ -52,7 +53,7 @@ const earliestHardDeadline = sorted
   <ul class="product-list">
     {
       sorted.map((p) => {
-        const status = STATUS_LABEL[p.data.status];
+        const status = p.data.kind === 'service' ? SERVICE_LABEL : STATUS_LABEL[p.data.status];
         const detailHref = `/products/${p.slug}/`;
         const saleActive = isSaleLive(p);
         return (
