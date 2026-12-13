@@ -1,11 +1,19 @@
 ---
-// Hộp phóng to ảnh dùng chung. Mở bằng nút có data-lightbox (xem TronScripts.astro).
+// Hộp phóng to ảnh dùng chung. Nút đóng và nút "Phóng to" (aria-pressed) nằm ngoài ảnh nên dùng được bằng bàn phím;
+// ảnh hiện vừa khung, bật "Phóng to" thì hiện cỡ thật và cuộn trong khung (phím mũi tên khi khung đang có focus).
+// Thẻ <img> được tạo lúc mở (TronScripts) nên lúc tải trang không có ảnh rỗng.
 ---
 
 <dialog id="tron-lightbox" class="tron-lightbox" aria-label="Xem ảnh lớn">
-	<button type="button" class="tron-lightbox-close" data-lightbox-close aria-label="Đóng ảnh (Esc)">×</button>
-	<figure>
-		<img alt="" data-lightbox-img />
-		<figcaption data-lightbox-caption></figcaption>
-	</figure>
+	<div class="tron-lightbox-bar">
+		<p data-lightbox-caption></p>
+		<div class="tron-lightbox-btns">
+			<button type="button" class="tron-lightbox-btn" data-lightbox-zoom aria-pressed="false" aria-label="Phóng to ảnh">
+				<span aria-hidden="true" data-zoom-on>Phóng to</span><span aria-hidden="true" data-zoom-off>Thu nhỏ</span>
+			</button>
+			<button type="button" class="tron-lightbox-btn" data-lightbox-close>Đóng</button>
+		</div>
+	</div>
+	<div class="tron-lightbox-stage" data-lightbox-stage tabindex="0" role="region" aria-label="Ảnh phóng to">
+	</div>
 </dialog>

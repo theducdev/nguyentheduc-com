@@ -1,0 +1,9 @@
+---
+// Thanh "Nhắn Zalo" ghim đáy trên điện thoại: hiện sau đầu trang, ẩn khi tới phần Đức (TronScripts điều khiển).
+interface Props { zaloUrl: string }
+const { zaloUrl } = Astro.props;
+---
+
+<div class="tron-sticky" data-sticky-zalo>
+	<a class="tron-btn" href={zaloUrl} target="_blank" rel="noopener noreferrer">Nhắn Zalo xem demo</a>
+</div>

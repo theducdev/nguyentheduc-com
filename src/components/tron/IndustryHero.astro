@@ -1,0 +1,23 @@
+---
+// Ảnh đầu trang theo ngành đang chọn: chứng từ chính của ngành (báo giá hoặc chi tiết hóa đơn); điện thoại dùng bản điện thoại nếu có.
+// Mọi ảnh đều lazy trong HTML nên ảnh của ngành mặc định không bị tải ưu tiên khi link mở ngành khác (#nganh=...).
+// Script đặt ngay sau khối này (tron.astro) bật eager + fetchpriority=high cho ảnh của ngành đang chọn.
+// width/height luôn có để trình duyệt giữ chỗ trước, không xê dịch bố cục.
+import type { TronIndustryView } from './tron-types';
+
+interface Props { views: TronIndustryView[] }
+const { views } = Astro.props;
+---
+
+{views.map((v) => {
+	const { desktop: d, mobile: m } = v.hero;
+	return (
+		<div class="tron-wide tron-hero-shot" data-panel={v.industry.code}>
+			<picture>
+				{m && <source media="(max-width: 639px)" srcset={m.file} width={m.width} height={m.height} />}
+				<img class="tron-hero-img" src={d.file} alt={d.alt} width={d.width} height={d.height}
+					loading="lazy" decoding="async" />
+			</picture>
+		</div>
+	);
+})}

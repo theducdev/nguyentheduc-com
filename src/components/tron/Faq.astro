@@ -1,35 +1,43 @@
 ---
-// Câu hỏi thường gặp (details/summary gốc của trình duyệt, dùng được bằng bàn phím).
+// Hỏi đáp theo giọng "mình" (details/summary gốc của trình duyệt, dùng được bằng bàn phím).
 const faqs = [
 	{
 		q: 'Dùng thử gồm những gì?',
-		a: 'Dùng thử miễn phí 7 ngày, tối đa 5 người dùng, có sẵn dữ liệu mẫu đúng ngành của bạn để xem và tập thao tác.',
+		a: 'Mình mở cho bạn 7 ngày dùng thử miễn phí, tối đa 5 người dùng. Hệ thống có sẵn dữ liệu mẫu của ngành bạn để xem và tập thao tác.',
 	},
 	{
 		q: 'Dùng thử xong, dữ liệu tôi nhập có được giữ lại không?',
-		a: 'Không. Dùng thử để xem và tập. Khi chuyển sang dùng thật, hệ thống được tạo lại sạch (bỏ dữ liệu mẫu và dữ liệu nhập lúc dùng thử), nên dữ liệu thật bạn nhập sau khi mua.',
+		a: 'Không. Dùng thử là để xem và tập. Khi bạn chuyển sang dùng thật, mình tạo lại một hệ thống sạch, bỏ dữ liệu mẫu và mọi thứ bạn đã nhập lúc dùng thử. Dữ liệu thật của bạn bắt đầu từ sau khi mua.',
+	},
+	{
+		q: 'Nhân viên dùng trên điện thoại được không?',
+		a: 'Được. Nhân viên mở trên điện thoại là dùng được, không cần cài.',
 	},
 	{
 		q: 'Dữ liệu là của ai?',
-		a: 'Dữ liệu là của công ty bạn. Mỗi công ty có dữ liệu tách riêng, không lẫn với công ty khác.',
+		a: 'Của công ty bạn. Mỗi công ty có hệ thống và dữ liệu riêng, không dùng chung với công ty khác.',
+	},
+	{
+		q: 'Thêm người dùng mới thế nào?',
+		a: 'Bạn mời người mới bằng email. Ai quên mật khẩu thì tự đặt lại bằng email, không cần nhờ mình.',
 	},
 	{
 		q: 'Hết hạn thuê bao thì sao?',
-		a: 'Hệ thống chuyển sang chế độ chỉ xem: bạn vẫn xem và xuất được dữ liệu, nhưng không nhập mới được cho đến khi gia hạn.',
+		a: 'Hệ thống chuyển sang chế độ chỉ xem. Bạn vẫn xem và xuất được dữ liệu, nhưng chưa nhập mới được cho đến khi gia hạn.',
 	},
 	{
 		q: 'Tôi muốn chuyển đi nơi khác, mang dữ liệu đi được không?',
-		a: 'Được. Khi cần, bạn nhắn Zalo, chúng tôi xuất toàn bộ dữ liệu ra một gói và gửi cho bạn. Việc này do bên vận hành thực hiện, bạn không cần tự thao tác.',
+		a: 'Được. Bạn nhắn Zalo, mình xuất toàn bộ dữ liệu ra một gói rồi gửi lại cho bạn. Bạn không cần tự thao tác.',
 	},
 	{
 		q: 'Bao lâu thì dùng được?',
-		a: 'Bạn nhắn Zalo, chúng tôi demo đúng ngành của bạn qua chia sẻ màn hình trước, rồi hẹn ngày mở dùng thử. Sau khi mua và hoàn tất triển khai là dùng thật.',
+		a: 'Bạn nhắn Zalo, mình demo qua chia sẻ màn hình trước, rồi hẹn ngày mở dùng thử. Mua xong và cài đặt xong là bạn dùng thật.',
 	},
 ];
 ---
 
-<section class="tron-section" id="hoi-dap" aria-labelledby="tron-faq-h">
-	<h2 id="tron-faq-h" class="tron-h2">Câu hỏi thường gặp</h2>
+<section class="tron-section tron-cols" id="hoi-dap" aria-labelledby="tron-faq-h">
+	<h2 id="tron-faq-h" class="tron-h2">Hỏi đáp</h2>
 	<div class="tron-faq">
 		{faqs.map((f) => (
 			<details>

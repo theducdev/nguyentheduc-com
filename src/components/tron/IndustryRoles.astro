@@ -1,0 +1,34 @@
+---
+// "Ai dùng phần nào": 6 vai trò của ngành đang chọn. Mỗi ngành chỉ một vai có ảnh, nên có một liên kết chung dưới danh sách.
+import type { TronIndustryView } from './tron-types';
+import { lightboxAttrs } from './tron-views';
+
+interface Props { views: TronIndustryView[] }
+const { views } = Astro.props;
+---
+
+<section class="tron-section tron-sec-tight tron-cols" id="vai-tro" aria-labelledby="tron-roles-h">
+	<h2 id="tron-roles-h" class="tron-h2">Ai dùng phần nào</h2>
+	<p class="tron-lead">Mỗi người đăng nhập chỉ thấy phần việc của mình.</p>
+
+	{views.map((v) => {
+		const withShot = v.roles.find((r) => r.shot);
+		return (
+			<div data-panel={v.industry.code}>
+				<ul class="tron-roles">
+					{v.roles.map((r) => (
+						<li>
+							<h3>{r.label}</h3>
+							<p>{r.summary}</p>
+						</li>
+					))}
+				</ul>
+				{withShot?.shot && (
+					<button type="button" class="tron-link-btn tron-roles-shot" {...lightboxAttrs(withShot.shot)}>
+						Xem màn hình của {withShot.label}
+					</button>
+				)}
+			</div>
+		);
+	})}
+</section>

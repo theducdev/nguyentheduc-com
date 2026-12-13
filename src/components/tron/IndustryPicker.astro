@@ -1,0 +1,22 @@
+---
+// Ô chọn ngành ngay dưới H1: 8 chip trong một nhóm radio gốc (có sẵn bàn phím và trình đọc màn hình).
+// Trên điện thoại các chip nằm một hàng cuộn ngang; trên máy tính hiện đủ 8 ô.
+// Ô của ngành mặc định được chọn sẵn trong HTML; trạng thái ngành do TronScripts giữ.
+import type { TronIndustry } from './tron-types';
+
+interface Props { industries: TronIndustry[]; defaultCode: string }
+const { industries, defaultCode } = Astro.props;
+---
+
+<div class="tron-picker" id="chon-nganh">
+	<p class="tron-picker-label" id="tron-picker-label">Chọn ngành của bạn</p>
+	<div class="tron-picker-row" role="radiogroup" aria-labelledby="tron-picker-label" data-picker-row>
+		{industries.map((i) => (
+			<label class="tron-pick">
+				<input type="radio" name="nganh" value={i.code} checked={i.code === defaultCode} />
+				<span>{i.label}</span>
+			</label>
+		))}
+	</div>
+	<p class="sr-only" aria-live="polite" data-industry-live></p>
+</div>

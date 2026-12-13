@@ -1,29 +1,47 @@
 ---
-// Trang riêng của Trọn. Dữ liệu từ src/data/*.json: thiếu file là build lỗi ngay (không render trang rỗng).
+// Trang riêng của Trọn. Dữ liệu từ src/data/*.json: thiếu file hoặc sai hợp đồng là build lỗi ngay (không render trang rỗng).
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ModuleMap from '../../components/tron/ModuleMap.astro';
-import IndustryTabs from '../../components/tron/IndustryTabs.astro';
+import IndustryHero from '../../components/tron/IndustryHero.astro';
+import IndustryPicker from '../../components/tron/IndustryPicker.astro';
+import IndustryModules from '../../components/tron/IndustryModules.astro';
 import OrderFlow from '../../components/tron/OrderFlow.astro';
+import IndustryRoles from '../../components/tron/IndustryRoles.astro';
 import PrintGallery from '../../components/tron/PrintGallery.astro';
-import FeatureGrid from '../../components/tron/FeatureGrid.astro';
 import PricingTable from '../../components/tron/PricingTable.astro';
 import Faq from '../../components/tron/Faq.astro';
+import FounderNote from '../../components/tron/FounderNote.astro';
+import CompareMatrix from '../../components/tron/CompareMatrix.astro';
+import StickyZalo from '../../components/tron/StickyZalo.astro';
 import Lightbox from '../../components/tron/Lightbox.astro';
 import TronScripts from '../../components/tron/TronScripts.astro';
 import type { TronFeatures, TronScreens } from '../../components/tron/tron-types';
+import { buildIndustryViews, ogImageFile } from '../../components/tron/tron-views';
+import { heroLeadFor } from '../../components/tron/tron-hero-copy';
 import featuresJson from '../../data/tron-features.json';
 import screensJson from '../../data/tron-screens.json';
+import '../../styles/tron.css';
+import '../../styles/tron-sections.css';
+import '../../styles/tron-tables.css';
 
 const features = featuresJson as TronFeatures;
 const data = screensJson as TronScreens;
+const views = buildIndustryViews(features, data);
+const codes = features.industries.map((i) => i.code);
+const DEFAULT_CODE = codes[0];
+// Ảnh đầu trang của từng ngành (desktop, điện thoại nếu có) để script đầu trang preload ảnh của ngành đang chọn.
+const heroFiles = Object.fromEntries(views.map((v) => [v.industry.code, [v.hero.desktop.file, v.hero.mobile?.file ?? null]]));
+const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 
-// Kiểm dữ liệu tối thiểu để lỗi nổi rõ lúc build thay vì ra mục trống
-if (features.industries.length !== 8) throw new Error(`tron-features.json cần đủ 8 ngành, hiện có ${features.industries.length}`);
-if (data.prints.length !== 7) throw new Error(`tron-screens.json cần đủ 7 mẫu in, hiện có ${data.prints.length}`);
-if (features.modules.length === 0 || features.platform.length === 0) throw new Error('tron-features.json thiếu modules hoặc platform');
+// Hiện/ẩn theo ngành bằng CSS trên html[data-nganh] nên không nháy khi mở link #nganh=...
+const industryCss = codes
+	.map((c) => `html[data-nganh="${c}"] [data-panel]:not([data-panel="${c}"]){display:none}`
+		+ `html[data-nganh="${c}"] [data-col="${c}"]{background:var(--tron-tint)}`)
+	.join('\n')
+	+ `\nhtml:not([data-nganh]) [data-panel]:not([data-panel="${DEFAULT_CODE}"]){display:none}`
+	+ `\nhtml:not([data-nganh]) [data-col="${DEFAULT_CODE}"]{background:var(--tron-tint)}`;
 
 const ZALO = 'https://zalo.me/0834869558';
-const TITLE = 'Trọn — phần mềm quản lý theo ngành | Nguyễn Thế Đức';
+const TITLE = 'Trọn: phần mềm quản lý theo ngành | Nguyễn Thế Đức';
 const DESC =
 	'Phần mềm quản lý bán hàng, kho, thu chi và nhân sự cài sẵn theo 8 ngành: nội thất, bán lẻ, phân phối, sản xuất, điện máy, dịch vụ, spa, đào tạo. Từ 299.000đ/tháng, dùng thử miễn phí 7 ngày.';
 ---
@@ -31,42 +49,68 @@ const DESC =
 <BaseLayout
 	title={TITLE}
 	description={DESC}
-	ogImage={data.og.file.replace(/\.webp$/, '.jpg')}
+	ogImage={ogImageFile(data.og)}
 	ogImageAlt={data.hero.alt}
 	ogImageWidth={data.og.width}
 	ogImageHeight={data.og.height}
 	ogType="product"
 >
+	<style is:inline set:html={industryCss}></style>
+	<script is:inline define:vars={{ codes, heroFiles, defaultCode: DEFAULT_CODE }}>
+		var m = /^#nganh=([a-z-]+)$/.exec(location.hash);
+		if (m && codes.indexOf(m[1]) > -1) document.documentElement.dataset.nganh = m[1];
+		// Ảnh đầu trang của mọi ngành đều lazy trong HTML; chỉ ảnh của ngành đang chọn (mặc định hoặc theo #nganh=) được preload sớm.
+		var files = heroFiles[document.documentElement.dataset.nganh || defaultCode];
+		function preload(href, media) {
+			var l = document.createElement('link');
+			l.rel = 'preload'; l.as = 'image'; l.href = href; l.setAttribute('fetchpriority', 'high');
+			if (media) l.media = media;
+			document.head.appendChild(l);
+		}
+		if (files[1]) { preload(files[1], '(max-width: 639px)'); preload(files[0], '(min-width: 640px)'); }
+		else preload(files[0]);
+	</script>
+
 	<div class="tron-page">
-		<header class="tron-hero">
-			<div class="tron-hero-text">
-				<h1>Trọn — phần mềm quản lý theo ngành</h1>
-				<p class="tron-hero-pos">Bán hàng, kho, thu chi, nhân sự và phần riêng của ngành bạn, cài sẵn trong một phần mềm tiếng Việt.</p>
-				<p class="tron-hero-price"><strong>Từ 299.000đ/tháng</strong> · Dùng thử miễn phí 7 ngày</p>
-				<a class="btn-buy-large" href={ZALO} target="_blank" rel="noopener noreferrer">Nhận demo đúng ngành của bạn</a>
+		<header class="tron-hero tron-cols">
+			<h1>Trọn: phần mềm quản lý theo ngành</h1>
+			<IndustryPicker industries={features.industries} defaultCode={DEFAULT_CODE} />
+			{views.map((v) => (
+				<p class="tron-hero-lead" data-panel={v.industry.code}>
+					<span class="tron-lead-eg">Ví dụ ngành </span><span class="tron-lead-pick">Ngành </span>{v.industry.label}: {lowerFirst(heroLeadFor(v.industry.code))}
+				</p>
+			))}
+			<p class="tron-hero-price">299.000đ/tháng cho 5 người</p>
+			<p class="tron-hero-setup">Dùng thử miễn phí 7 ngày · cài đặt một lần từ 3.000.000đ</p>
+			<p class="tron-hero-year">Năm đầu gói 5 người từ 5.990.000đ, đã gồm cài đặt.</p>
+			<div class="tron-hero-cta">
+				<a class="tron-btn" href={ZALO} target="_blank" rel="noopener noreferrer" data-hero-cta>Nhắn Zalo xem demo</a>
+				<div class="tron-hero-person">
+					<img src="/avatar.jpg" alt="" width="40" height="40" decoding="async" />
+					<p>Nhắn thẳng cho Đức, người làm Trọn<br />Zalo 0834 869 558</p>
+				</div>
 			</div>
-			<img class="tron-hero-img" src={data.hero.file} alt={data.hero.alt} width={data.hero.width} height={data.hero.height} fetchpriority="high" decoding="async" />
+			<IndustryHero views={views} />
+			<script is:inline define:vars={{ defaultCode: DEFAULT_CODE }}>
+				// Ảnh đầu trang của ngành đang chọn tải sớm và ưu tiên cao; ảnh các ngành khác vẫn lazy.
+				var active = document.documentElement.dataset.nganh || defaultCode;
+				var heroImg = document.querySelector('.tron-hero-shot[data-panel="' + active + '"] img');
+				if (heroImg) { heroImg.loading = 'eager'; heroImg.fetchPriority = 'high'; }
+			</script>
 		</header>
 
-		<ModuleMap features={features} screens={data.screens} />
-		<IndustryTabs features={features} screens={data.screens} />
-		<OrderFlow features={features} screens={data.screens} />
+		<IndustryModules features={features} views={views} />
+		<OrderFlow views={views} />
+		<IndustryRoles views={views} />
 		<PrintGallery prints={data.prints} />
-		<FeatureGrid platform={features.platform} />
+		<CompareMatrix features={features} />
 		<PricingTable />
 		<Faq />
-
-		<section class="tron-section tron-cta" aria-labelledby="tron-cta-h">
-			<h2 id="tron-cta-h" class="tron-h2">Xem Trọn chạy đúng ngành của bạn</h2>
-			<p class="tron-lead">Nhắn Zalo, chúng tôi demo qua chia sẻ màn hình và hẹn ngày mở dùng thử.</p>
-			<a class="btn-buy-large" href={ZALO} target="_blank" rel="noopener noreferrer">Nhận demo đúng ngành của bạn</a>
-		</section>
+		<FounderNote zaloUrl={ZALO} />
+		<p class="tron-back"><a href="/products">← Quay lại danh sách sản phẩm</a></p>
 	</div>
 
+	<StickyZalo zaloUrl={ZALO} />
 	<Lightbox />
 	<TronScripts />
-
-	<div class="all-posts-link" style="margin-top: 2rem;">
-		<a href="/products">← Quay lại danh sách sản phẩm</a>
-	</div>
 </BaseLayout>

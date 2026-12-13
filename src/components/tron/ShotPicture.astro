@@ -1,0 +1,22 @@
+---
+// Ảnh màn hình bấm để phóng to; điện thoại dùng ảnh chụp từ điện thoại nếu có (mobileOf).
+// `phone`: luôn hiện bản điện thoại (dải bước ngang, chữ đọc được ở cỡ thẻ); bản lớn trong hộp phóng to vẫn theo màn hình.
+import type { TronShot } from './tron-types';
+import { lightboxAttrs } from './tron-views';
+
+interface Props { shot: TronShot; phone?: boolean }
+const { shot, phone = false } = Astro.props;
+const { desktop: d, mobile: m } = shot;
+const only = phone && m ? m : undefined;
+---
+
+<button type="button" class="tron-shot-btn" {...lightboxAttrs(shot)} aria-label={`Xem lớn: ${d.alt}`}>
+	{only ? (
+		<img src={only.file} alt={only.alt} width={only.width} height={only.height} loading="lazy" decoding="async" />
+	) : (
+		<picture>
+			{m && <source media="(max-width: 639px)" srcset={m.file} width={m.width} height={m.height} />}
+			<img src={d.file} alt={d.alt} width={d.width} height={d.height} loading="lazy" decoding="async" />
+		</picture>
+	)}
+</button>
