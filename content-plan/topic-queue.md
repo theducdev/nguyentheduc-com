@@ -17,7 +17,7 @@ Mỗi ngày lấy dòng `- [ ]` ĐẦU TIÊN từ trên xuống, viết bài, r�
 - [x] 2026-12-11 soishop | so-cai-don-hang-shopee-tiktok-shop | Sổ cái đơn hàng và doanh thu Shopee, TikTok Shop | so-cai-don-hang-shopee-tiktok-shop, content-plan/soi-shop-brief.md
 - [x] 2026-12-12 case | gan-10-bot-ai-vao-zalo-ca-nhan | Gắn 10 bot AI vào một tài khoản Zalo cá nhân | zalo-ca-nhan-gan-10-bot-ai
 - [x] 2026-12-13 howto | cach-lam-chatbot-zalo-tra-loi-theo-google-sheet | Cách làm chatbot Zalo trả lời theo dữ liệu Google Sheet | chatbot-zalo-ca-nhan-tu-van-tu-sheet, bot-nhom-zalo-tra-cuu-khach-hang-google-sheet
-- [ ] case | bot-zalo-tra-cuu-vat-tu-hai-kho | Bot nhóm Zalo tra cứu vật tư trong hai kho | bot-zalo-tra-cuu-ton-kho-vat-tu
+- [x] 2026-12-14 case | bot-zalo-tra-cuu-vat-tu-hai-kho | Bot nhóm Zalo tra cứu vật tư trong hai kho | bot-zalo-tra-cuu-ton-kho-vat-tu
 - [ ] ai | claude-code-cho-nguoi-khong-biet-code | Người không biết code dùng Claude Code làm được gì | src/content/products/claude-code-opc.md
 - [ ] case | dang-bai-nhieu-fanpage-tu-google-sheet | Lên lịch bài và reel cho nhiều fanpage từ một Google Sheet | dang-bai-reel-len-nhieu-fanpage-tu-sheet, dang-post-story-reel-facebook-instagram
 - [ ] soishop | doi-soat-don-tiktok-shop-shopee | Đối soát đơn TikTok Shop và Shopee: shop hay sai ở đâu | tu-dong-lay-don-doi-soat-tiktok-shop-shopee, content-plan/soi-shop-brief.md
