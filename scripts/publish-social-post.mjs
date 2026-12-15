@@ -1,6 +1,6 @@
 // Publish one post of a pack to the Facebook Page or to Threads through Meta's official APIs, then tell Telegram.
 // Usage: node scripts/publish-social-post.mjs <page|threads> <slug> content-plan/facebook/<date> [--dry-run]
-// A post is published only when it has a `page: { caption }` or `threads: { text, reply }` field.
+// A post is published only when it has a `page: { caption, comment }` or `threads: { text, reply }` field.
 // Tokens come from the environment only; never commit them.
 import { readdirSync, readFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
@@ -30,7 +30,7 @@ async function read(url, token) {
 }
 
 /** Upload the images unpublished first, so they appear together in one post. */
-async function publishToPage({ caption }, images) {
+async function publishToPage({ caption, comment }, images) {
   const base = `https://graph.facebook.com/v27.0/${env.FB_PAGE_ID}`;
   const fields = { message: caption };
   for (const [i, file] of images.entries()) {
@@ -38,7 +38,9 @@ async function publishToPage({ caption }, images) {
     fields[`attached_media[${i}]`] = JSON.stringify({ media_fbid: photo.id });
   }
   const { id } = await api(`${base}/feed`, env.FB_PAGE_TOKEN, fields);
-  return `https://www.facebook.com/${id}`;
+  const link = `https://www.facebook.com/${id}`;
+  await addReply('Fanpage', link, comment, () => api(`https://graph.facebook.com/v27.0/${id}/comments`, env.FB_PAGE_TOKEN, { message: comment }));
+  return link;
 }
 
 async function publishThread(fields) {
@@ -56,13 +58,19 @@ async function publishThread(fields) {
 async function publishToThreads({ text, reply }) {
   const id = await publishThread({ text });
   const { permalink } = await read(`https://graph.threads.com/v1.0/${id}?fields=permalink`, env.THREADS_TOKEN);
-  try {
-    if (reply) await publishThread({ text: reply, reply_to_id: id });
-  } catch (error) {
-    await notify(`⚠️ Bài Threads đã lên nhưng phần trả lời bị lỗi, bạn dán tay giúp: ${permalink}\n\n${reply}`);
-    throw error;
-  }
+  await addReply('Threads', permalink, reply, () => publishThread({ text: reply, reply_to_id: id }));
   return permalink;
+}
+
+/** The post is already live, so a failed comment is handed to the author instead of failing the run (a rerun would post twice). */
+async function addReply(where, link, text, send) {
+  if (!text) return;
+  try {
+    await send();
+  } catch (error) {
+    console.error(`Comment failed: ${error.message}`);
+    await notify(`⚠️ Bài ${where} đã lên nhưng comment bị lỗi (${error.message}). Bạn dán tay giúp: ${link}\n\n${text}`);
+  }
 }
 
 async function notify(text) {
