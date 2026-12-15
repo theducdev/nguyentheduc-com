@@ -1,5 +1,5 @@
 // Publish one post of a pack to the Facebook Page or to Threads through Meta's official APIs, then tell Telegram.
-// Usage: node scripts/publish-social-post.mjs <page|threads> <slug> content-plan/facebook/<date> [--dry-run]
+// Usage: node scripts/publish-social-post.mjs <page|threads> <slug or kind> content-plan/facebook/<date> [--dry-run]
 // A post is published only when it has a `page: { caption, comment }` or `threads: { text, reply }` field.
 // Tokens come from the environment only; never commit them.
 import { readdirSync, readFileSync } from 'node:fs';
@@ -85,7 +85,7 @@ async function notify(text) {
 const place = { page: 'Fanpage', threads: 'Threads' }[channel];
 if (!place) throw new Error(`Unknown channel: ${channel}`);
 const { default: posts } = await import(pathToFileURL(join(dir, 'posts.mjs')));
-const post = posts.find((p) => p.slug === slug);
+const post = posts.find((p) => p.slug === slug || p.kind === slug);
 const copy = post?.[channel];
 if (!copy) throw new Error(`No ${channel} copy for "${slug}" in ${folder}`);
 // Threads rejects longer text, and counts emoji as UTF-8 bytes
@@ -93,7 +93,7 @@ for (const text of channel === 'threads' ? [copy.text, copy.reply ?? ''] : []) {
   const length = [...text].reduce((n, c) => n + (/\p{Extended_Pictographic}/u.test(c) ? Buffer.byteLength(c) : 1), 0);
   if (length > 500) throw new Error(`Threads text is ${length} characters, limit 500`);
 }
-const images = channel === 'page' ? readdirSync(dir).filter((f) => f.startsWith(`${slug}-`) && f.endsWith('.png')).sort().map((f) => join(dir, f)) : [];
+const images = channel === 'page' ? readdirSync(dir).filter((f) => f.startsWith(`${post.slug}-`) && f.endsWith('.png')).sort().map((f) => join(dir, f)) : [];
 
 if (dryRun) {
   console.log(`[${place}]`, images.map((f) => basename(f)).join(', ') || 'no image');

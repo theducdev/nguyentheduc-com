@@ -1,8 +1,14 @@
-# Publish one approved post to the Facebook Page or Threads through Meta's official APIs.
-# Started by hand for now. Tokens live in repository secrets FB_PAGE_ID, FB_PAGE_TOKEN, THREADS_USER_ID and THREADS_TOKEN.
+# Publish posts to the Facebook Page and Threads through Meta's official APIs.
+# The schedule republishes yesterday's pack, so the Page and Threads run a day behind the personal profile. Tokens live in repository secrets FB_PAGE_ID, FB_PAGE_TOKEN, THREADS_USER_ID and THREADS_TOKEN.
 name: Publish social post
 
 on:
+  schedule:
+    # Vietnam time is UTC+7: Threads 09:03, Page 12:03, Page 20:03, Threads 21:33
+    - cron: '3 2 * * *'
+    - cron: '3 5 * * *'
+    - cron: '3 13 * * *'
+    - cron: '33 14 * * *'
   workflow_dispatch:
     inputs:
       channel:
@@ -11,7 +17,7 @@ on:
         options: [page, threads]
         required: true
       slug:
-        description: 'Post slug, e.g. phonebox'
+        description: 'Post slug or kind, e.g. phonebox or repo'
         required: true
       folder:
         description: 'Pack folder, e.g. content-plan/facebook/<date>'
@@ -36,17 +42,49 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Pick the scheduled post
+        if: github.event_name == 'schedule'
+        env:
+          CRON: ${{ github.event.schedule }}
+        run: |
+          case "$CRON" in
+            '3 2 * * *') channel=threads; kind=story ;;
+            '3 5 * * *') channel=page; kind=prompt ;;
+            '3 13 * * *') channel=page; kind=repo ;;
+            '33 14 * * *') channel=threads; kind=repo ;;
+          esac
+          folder="content-plan/facebook/$(TZ=Asia/Ho_Chi_Minh date -d yesterday +%F)"
+          # Packs written before these channels existed carry no copy for them
+          if ! grep -qsE "^ +$channel: \{" "$folder/posts.mjs"; then
+            echo "No $channel copy in $folder"
+            channel=none
+          fi
+          { echo "CHANNEL=$channel"; echo "SLUG=$kind"; echo "FOLDER=$folder"; } >> "$GITHUB_ENV"
+
+      - name: Remind before the Threads token expires
+        if: github.event.schedule == '3 2 * * *'
+        env:
+          EXPIRES: ${{ vars.THREADS_TOKEN_EXPIRES }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          days=$(( ($(date -d "$EXPIRES" +%s) - $(date +%s)) / 86400 ))
+          if [ "$days" -le 10 ]; then
+            node scripts/send-telegram-share.mjs --text "🔑 Token Threads còn $days ngày là hết hạn ($EXPIRES). Tạo mã mới trong app Duc Dang Bai rồi cập nhật secret THREADS_TOKEN và biến THREADS_TOKEN_EXPIRES."
+          fi
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
 
       - name: Render images
-        if: inputs.channel == 'page'
+        if: env.CHANNEL == 'page'
         run: |
           command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -yqq ffmpeg >/dev/null; }
           node scripts/render-facebook-cards.mjs "$FOLDER"
 
       - name: Publish
+        if: env.CHANNEL != 'none'
         env:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}

@@ -29,6 +29,18 @@ for (const p of posts) {
     need(/^@\w+$/.test(s.by ?? ''), `${at} shot "${s.title}" must credit its author`);
     need(s.frames.every((f) => /^https:\/\/video\.twimg\.com\//.test(f.mp4) && f.at > 0 && f.at < 1), `${at} shot "${s.title}" has a bad frame`);
   });
+  if (['prompt', 'repo'].includes(p.kind)) {
+    need(p.page?.caption && p.page?.comment, `${at} needs page: { caption, comment }`);
+    need(!/https?:\/\//.test(p.page?.caption ?? ''), `${at} the Page link belongs in page.comment`);
+    need((p.page?.caption ?? '').split('\n')[0] !== p.caption?.split('\n')[0], `${at} the Page post needs a different first line`);
+  }
+  if (['story', 'repo'].includes(p.kind)) {
+    need(p.threads?.text && p.threads?.reply, `${at} needs threads: { text, reply }`);
+    // 450 leaves room because Threads counts an emoji as several characters
+    need([p.threads?.text, p.threads?.reply].every((t) => (t ?? '').length <= 450), `${at} Threads text and reply must be 450 characters or fewer`);
+    need(!/https?:\/\//.test(p.threads?.text ?? ''), `${at} the Threads link belongs in threads.reply`);
+  }
+  need(!/—/.test(JSON.stringify([p.page, p.threads])), `${at} remove em dashes from the Page and Threads copy`);
   if (p.kind === 'repo') need(p.captures?.some((u) => u.startsWith('https://github.com/')), `${at} needs a capture of the GitHub page`);
   if (p.kind === 'news') need(/https:\/\//.test((p.comments ?? []).join('\n')), `${at} needs a source link in the comments`);
   if (p.kind === 'astra') {

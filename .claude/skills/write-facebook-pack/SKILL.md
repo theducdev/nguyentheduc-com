@@ -50,6 +50,17 @@ Kết quả là MỘT file `content-plan/facebook/<YYYY-MM-DD>/posts.mjs` (ngày
 
 - Chỉ dùng dữ kiện trong nguồn. Không nêu tên khách, không thêm kết quả mà nguồn không có.
 
+## Bản cho fanpage và Threads
+
+Hôm sau GitHub Actions tự đăng lại bằng API, không có người sửa giữa chừng, nên chữ phải đăng được ngay và đứng riêng vẫn đủ ý.
+
+- `prompt` và `repo` có thêm `page: { caption, comment }` (fanpage, dùng chung ảnh của bài). Câu đầu khác hẳn bản cá nhân, không có link trong caption. `comment` là một comment duy nhất: đủ câu lệnh dạng chữ (bài `prompt`) hoặc link repo kèm link dùng thử (bài `repo`).
+- `story` và `repo` có thêm `threads: { text, reply }`, mỗi phần tối đa 450 ký tự, chỉ có chữ. `text` viết riêng, như đang nói chuyện, kết bằng câu hỏi, không link, nhiều nhất một emoji. `reply` chứa link và lưu ý.
+- Vì đăng hôm sau nên không viết "hôm nay", "tối nay", "vừa xong".
+- Link của Đức đổi `utm_source=facebook` thành `fanpage` hoặc `threads`.
+
+Mẫu: `content-plan/facebook/2026-12-15-repo/posts.mjs`.
+
 ## Cách viết
 
 - 1 đến 2 dòng đầu quyết định: con số, điều trái ý, hoặc mất tiền. Giật được nhưng thân bài phải trả đúng điều đã hứa.
@@ -69,6 +80,10 @@ export default [
     // cards: [['Tiêu đề ≤ 40 ký tự', 'Nội dung ≤ 260 ký tự']], label: 'NHÃN IN HOA'
     // card: { kicker, title, rows: [['nhãn', 'SỐ LỚN ≤ 10 ký tự', 'giải thích ngắn'], [...]], foot }
     // captures: ['https://github.com/owner/repo']
+    // Chỉ bài prompt và repo:
+    page: { caption: ``, comment: `` },
+    // Chỉ bài story và repo:
+    threads: { text: ``, reply: `` },
   },
 ];
 ```
