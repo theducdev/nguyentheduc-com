@@ -44,9 +44,10 @@ async function sendImages(files) {
   });
 }
 
-const posts = (await import(pathToFileURL(join(dir, 'posts.mjs')))).default;
+const { default: posts, plan } = await import(pathToFileURL(join(dir, 'posts.mjs')));
 const images = readdirSync(dir).filter((f) => f.endsWith('.png')).sort();
 
+if (plan) await sendText(plan);
 await sendText(`📦 ${posts.length} bài Facebook. Mỗi bài gồm ảnh (nếu có), caption, rồi từng comment để dán theo thứ tự. Nhấn giữ tin để copy.`);
 for (const [n, post] of posts.entries()) {
   const comments = post.comments ?? [
@@ -55,7 +56,7 @@ for (const [n, post] of posts.entries()) {
   ];
   await sendText(`━━━ BÀI ${n + 1}/${posts.length} · gợi ý đăng ${post.time} ━━━\n${post.note}\nSau caption là ${comments.length} comment.`);
   const own = images.filter((f) => f.startsWith(`${post.slug}-`)).map((f) => join(dir, f));
-  if ((post.card || post.cards) && !own.length) throw new Error(`Images of ${post.slug} are not rendered`);
+  if ((post.card || post.cards || post.shots) && !own.length) throw new Error(`Images of ${post.slug} are not rendered`);
   if (own.length) await sendImages(own);
   await sendText(post.caption);
   for (const c of comments) await sendText(c);
