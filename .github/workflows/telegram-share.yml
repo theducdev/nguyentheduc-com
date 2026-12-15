@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       file:
-        description: 'Share file to send, e.g. content-plan/social/<slug>.md'
+        description: 'Share file to send, e.g. content-plan/social/<slug>.md, or a day folder content-plan/facebook/<date>'
         required: true
 
 permissions:
@@ -47,5 +47,8 @@ jobs:
             exit 0
           fi
           for f in $files; do
-            node scripts/send-telegram-share.mjs "$f"
+            case "$f" in
+              content-plan/facebook/*) node scripts/send-telegram-facebook-pack.mjs "$f" ;;
+              *) node scripts/send-telegram-share.mjs "$f" ;;
+            esac
           done
