@@ -20,13 +20,13 @@ Kết quả là MỘT file `content-plan/facebook/<YYYY-MM-DD>/posts.mjs` (ngày
 | `prompt` | 08:00 | 5 đến 6 câu lệnh AI cho một việc cụ thể của chủ shop hoặc dân văn phòng | Tự viết | `label` + `cards` |
 | `news` | 11:30 | Một tin trong 7 ngày gần đây ảnh hưởng tới người bán online hoặc người dùng AI ở Việt Nam | WebSearch | `card` |
 | `astra` | 15:00 | 3 đến 4 sản phẩm thật người ta làm bằng Astra 6.3, dẫn về oder.vn | Kho showcase bên dưới | `shots` |
-| `repo` | 18:30 | Một repo GitHub người không biết code cũng thấy có ích | `gh`, WebSearch, README | `captures` |
+| `repo` | 18:30 | Một repo GitHub người không biết code cũng thấy có ích | WebSearch, README | `captures` |
 | `story` | 21:00 | Một chuyện dự án thật, kết bằng câu hỏi | `src/data/projects.json`, `src/content/blog/` | `card` |
 
 ### Bài `astra`
 
 - Dữ liệu: `curl -sL https://raw.githubusercontent.com/flowith-ai/awesome-gpt-6.3-astra/main/data/cases.jsonl`. Mỗi dòng là một JSON có `title`, `what`, `author.handle`, `post`, `mp4`, `authorSays`, `note`, `likes`.
-- Chọn case có `mp4` và gần với công việc: bán hàng, web, thiết kế, video, nhà cửa, dạy học, số liệu. Không chọn case có người thật bị chế mặt, chính trị, bạo lực.
+- Chọn case có `mp4` và gần với công việc: bán hàng, web, thiết kế, video, nhà cửa, dạy học, số liệu. Ưu tiên việc người bán hàng và dân văn phòng làm được ngay. Không chọn case chiếu cận người thật (nhất là người trông còn trẻ), chế mặt, chính trị, bạo lực.
 - Mỗi ngày một chủ đề cho 3 đến 4 case, đừng gom linh tinh.
 - Lời tác giả tự nói (làm trong bao lâu, một câu lệnh) phải ghi "theo lời tác giả". Có `note` về quan hệ với OpenAI thì nói ra.
 - Mỗi case một comment: câu lệnh để làm thử (tự viết) và link `post` gốc. Một comment nói rõ câu lệnh là mình viết lại, và kết quả khoe ra thường là bản đẹp nhất.
@@ -34,14 +34,16 @@ Kết quả là MỘT file `content-plan/facebook/<YYYY-MM-DD>/posts.mjs` (ngày
 
 ### Bài `repo`
 
-- Đọc README thật trước khi viết. Số sao lấy từ GitHub hôm nay, viết kiểu "hơn 16.000 sao". Ưu tiên repo đang được chú ý, có bản cài sẵn hoặc dùng thử trên web.
+- Đọc README thật trước khi viết (`curl -sL https://raw.githubusercontent.com/<owner>/<repo>/HEAD/README.md`, `gh` chỉ vào được repo này). Số sao lấy từ GitHub hôm nay, viết kiểu "hơn 16.000 sao". Ưu tiên repo đang được chú ý, có bản cài sẵn hoặc dùng thử trên web.
 - `captures: ['https://github.com/<owner>/<repo>']`, có thể thêm trang demo.
 - Một comment link, một comment lưu ý khi cài (quyền, hệ điều hành, giấy phép, rủi ro), không giấu nhược điểm. Không nói đã tự cài nếu chưa cài.
 
 ### Bài `news`
 
-- Phải có ngày áp dụng và nguồn. Ưu tiên nguồn chính thức, nếu không thì hai nguồn độc lập cùng nói. Chỉ viết điều nguồn nói rõ, link nguồn để trong comment.
-- Không chắc thì đổi tin khác. Không có tin nào đủ chắc trong 7 ngày thì lấy tin trong 30 ngày và ghi rõ ngày.
+- Nguồn phải là thông báo chính thức (sàn, cơ quan nhà nước, hãng) hoặc báo lớn (VnExpress, Tuổi Trẻ, Thanh Niên, CafeF, VTC News...). Blog của phần mềm bán hàng, công ty vận chuyển chỉ dùng để tìm manh mối, không làm nguồn.
+- WebFetch thường bị chặn với báo Việt Nam. Bị chặn một lần thì thôi, chuyển sang WebSearch `mode: "extended"` với đúng tên sự việc. Khi đó cần ít nhất hai tờ báo khác nhau cùng nêu một con số và một ngày. Ghi trong `note`: "chưa mở được bài gốc, Đức bấm link đọc lại trước khi đăng".
+- Tìm ít nhất 4 hướng trước khi chọn: sàn (Shopee, TikTok Shop), Zalo và Facebook, thuế và luật bán hàng online, công cụ AI mới ra. Tin phải có điều đã rõ ràng và có việc người đọc làm được ngay. Không đăng tin mà ý chính là "chưa rõ" hoặc mốc ai cũng biết từ lâu.
+- Không có tin nào đạt trong 7 ngày thì lấy tin trong 30 ngày và ghi rõ ngày. Chỉ viết điều nguồn nói rõ, link nguồn để trong comment.
 - Phép tính ví dụ phải ghi là nhẩm thử, kèm giả định.
 
 ### Bài `story`
