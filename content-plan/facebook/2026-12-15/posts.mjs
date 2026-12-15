@@ -1,22 +1,41 @@
 // Five Facebook posts for one day. `cards` become 1080x1080 images, `comments` are pasted by the author under the post in order.
 const utm = '?utm_source=facebook&utm_medium=comment&utm_campaign=daily';
 
+const excelPrompts = [
+  ['Bắt nó đọc file trước', `"Đọc file đơn hàng tôi gửi. CHƯA phân tích. Cho tôi biết: file có bao nhiêu dòng, từng cột nghĩa là gì, cột nào trống nhiều, mã đơn nào bị trùng. Cột nào bạn không chắc nghĩa thì hỏi tôi, không được tự đoán."`],
+  ['Tìm đơn lệch tiền', `"Với từng đơn, tính: giá bán trừ giảm giá trừ phí sàn trừ phí ship shop chịu. So với cột tiền thực nhận. Liệt kê các đơn lệch trên [5.000đ], xếp từ lệch nhiều nhất, ghi rõ mã đơn, số lệch và khoản nghi bị trừ sai."`],
+  ['Lôi ra món bán lỗ', `"Tôi gửi thêm bảng giá vốn. Ghép theo mã SKU, tính lãi gộp từng sản phẩm sau phí sàn và giảm giá. Lập 2 danh sách: 10 món lãi nhiều nhất và tất cả món đang lỗ. SKU nào không khớp giá vốn thì để riêng, không tự điền."`],
+  ['Soi đơn hoàn, đơn huỷ', `"Lọc riêng đơn hoàn và đơn huỷ. Gom theo sản phẩm, lý do và tỉnh thành. Chỉ ra 3 nhóm gây mất tiền nhiều nhất, kèm số đơn và số tiền. Nhóm nào dưới [10] đơn thì ghi chú là dữ liệu còn ít, chưa nên kết luận."`],
+  ['Bắt nó tự soát lại', `"Kiểm tra lại mọi con số bạn vừa đưa bằng cách cộng lại từ file gốc. Tổng các nhóm có bằng tổng toàn file không? Chỗ nào là số liệu thật, chỗ nào là bạn suy đoán? Cuối cùng viết 3 việc tôi nên làm ngay trong ngày mai."`],
+];
+
 export default [
   {
+    kind: 'prompt',
     slug: 'excel-don-hang',
     time: '08:00',
     note: 'Đăng kèm cả bộ ảnh. Câu lệnh có trong comment để người đọc copy được.',
     caption: `😱 Đừng ném file đơn hàng cho Claude rồi gõ "phân tích giúp tôi". Bạn sẽ nhận về 2 trang nhận xét nghe rất hay và không dùng được câu nào.
 
 Đây là 5 CÂU LỆNH để moi ra đơn lệch tiền, đơn trùng và món đang bán lỗ 👇`,
+    page: {
+      caption: `📊 File đơn hàng của shop bạn đang giấu 3 thứ: đơn bị trừ thiếu tiền, đơn trùng, và món càng bán càng lỗ.
+
+AI tìm ra được, miễn là bạn hỏi đúng thứ tự: cho nó đọc file trước, rồi mới tính từng đơn, cuối cùng bắt nó tự soát lại.
+
+5 câu lệnh nằm trong ảnh. Bản chữ để copy mình dán ở comment đầu tiên 👇
+
+⚠️ Trước khi gửi file, nhớ xoá cột tên, số điện thoại và địa chỉ khách.
+
+Shop bạn đang soát đơn lệch bằng cách nào, Excel hay ngồi dò tay?`,
+      comment: `${excelPrompts.map(([title, text], i) => `${i + 1}. ${title}\n${text}`).join('\n\n')}
+
+Chỗ trong [ngoặc vuông] thì thay bằng số của shop bạn.
+
+👉 Ngại tải file mỗi ngày thì xem Soi Shop, extension Chrome mình làm để đồng bộ báo cáo Shopee và TikTok Shop: https://soishop.vn/vi/?utm_source=fanpage&utm_medium=comment&utm_campaign=daily`,
+    },
     label: 'CÂU LỆNH CLAUDE',
-    cards: [
-      ['Bắt nó đọc file trước', `"Đọc file đơn hàng tôi gửi. CHƯA phân tích. Cho tôi biết: file có bao nhiêu dòng, từng cột nghĩa là gì, cột nào trống nhiều, mã đơn nào bị trùng. Cột nào bạn không chắc nghĩa thì hỏi tôi, không được tự đoán."`],
-      ['Tìm đơn lệch tiền', `"Với từng đơn, tính: giá bán trừ giảm giá trừ phí sàn trừ phí ship shop chịu. So với cột tiền thực nhận. Liệt kê các đơn lệch trên [5.000đ], xếp từ lệch nhiều nhất, ghi rõ mã đơn, số lệch và khoản nghi bị trừ sai."`],
-      ['Lôi ra món bán lỗ', `"Tôi gửi thêm bảng giá vốn. Ghép theo mã SKU, tính lãi gộp từng sản phẩm sau phí sàn và giảm giá. Lập 2 danh sách: 10 món lãi nhiều nhất và tất cả món đang lỗ. SKU nào không khớp giá vốn thì để riêng, không tự điền."`],
-      ['Soi đơn hoàn, đơn huỷ', `"Lọc riêng đơn hoàn và đơn huỷ. Gom theo sản phẩm, lý do và tỉnh thành. Chỉ ra 3 nhóm gây mất tiền nhiều nhất, kèm số đơn và số tiền. Nhóm nào dưới [10] đơn thì ghi chú là dữ liệu còn ít, chưa nên kết luận."`],
-      ['Bắt nó tự soát lại', `"Kiểm tra lại mọi con số bạn vừa đưa bằng cách cộng lại từ file gốc. Tổng các nhóm có bằng tổng toàn file không? Chỗ nào là số liệu thật, chỗ nào là bạn suy đoán? Cuối cùng viết 3 việc tôi nên làm ngay trong ngày mai."`],
-    ],
+    cards: excelPrompts,
     outro: `👉 Trước khi gửi file, nhớ xoá cột tên, số điện thoại và địa chỉ khách nhé.
 
 Shop nào ngại tải file mỗi ngày thì xem Soi Shop, extension Chrome mình làm để đồng bộ báo cáo Shopee và TikTok Shop, dùng thử 3 ngày: https://soishop.vn/vi/${utm}`,
@@ -85,6 +104,7 @@ Còn ai muốn tự làm website, tool cho shop bằng AI dù không biết code
     ],
   },
   {
+    kind: 'repo',
     slug: 'repo-thay-app-tra-phi',
     time: '18:30',
     note: 'Đăng kèm cả bộ ảnh. Link để ở comment.',
@@ -93,6 +113,42 @@ Còn ai muốn tự làm website, tool cho shop bằng AI dù không biết code
 Nén PDF, làm nét ảnh mờ, cắt video, dịch và lồng tiếng... có đủ. Số 6 nhiều người làm video còn chưa biết 👇
 
 Lưu lại kẻo trôi.`,
+    page: {
+      caption: `💸 Thử cộng lại xem mỗi tháng bạn trả bao nhiêu tiền cho mấy app nhỏ: nén PDF, làm nét ảnh, cắt video...
+
+Đây là 6 phần mềm miễn phí, mã nguồn mở làm được mấy việc đó:
+📄 Stirling PDF: ghép, tách, nén, ký PDF
+🖼 Upscayl: làm nét ảnh mờ
+✂️ LosslessCut: cắt video dài rất nhanh, không giảm chất lượng
+📸 ShareX: chụp và quay màn hình, chỉ có trên Windows
+📲 LocalSend: gửi file giữa điện thoại và máy tính
+🎙 pyVideoTrans: dịch phụ đề và lồng tiếng video, cài hơi rườm rà
+
+Link tải đủ 6 món ở comment.
+
+Bạn đang trả tiền tháng cho app nào mà thấy tiếc nhất? 👇`,
+      comment: `🔗 Link tải, đều là trang chính chủ:
+1. Stirling PDF: https://github.com/Stirling-Tools/Stirling-PDF
+2. Upscayl: https://github.com/upscayl/upscayl
+3. LosslessCut: https://github.com/mifi/lossless-cut
+4. ShareX: https://github.com/ShareX/ShareX
+5. LocalSend: https://github.com/localsend/localsend
+6. pyVideoTrans: https://github.com/jianchang512/pyvideotrans`,
+    },
+    threads: {
+      text: `Trước khi trả tiền tháng cho một app nhỏ, thử tìm bản mã nguồn mở đã.
+
+Nén PDF có Stirling PDF. Làm nét ảnh mờ có Upscayl. Cắt video có LosslessCut. Gửi file từ iPhone sang Windows có LocalSend.
+
+Cả 4 đều miễn phí.
+
+Bạn đang trả tiền tháng cho app nào mà thấy tiếc nhất?`,
+      reply: `Link chính chủ:
+Stirling PDF: https://github.com/Stirling-Tools/Stirling-PDF
+Upscayl: https://github.com/upscayl/upscayl
+LosslessCut: https://github.com/mifi/lossless-cut
+LocalSend: https://github.com/localsend/localsend`,
+    },
     label: 'PHẦN MỀM MIỄN PHÍ',
     cards: [
       ['Stirling PDF', 'Ghép, tách, nén, ký, chuyển đổi, nhận dạng chữ trong PDF. Hơn 50 công cụ trong một chỗ. Chạy được trên máy của bạn, khỏi tải hợp đồng của khách lên web lạ.', '98.900 sao GitHub', 'github.com/Stirling-Tools/Stirling-PDF'],
@@ -117,7 +173,20 @@ Lưu lại kẻo trôi.`,
     ],
   },
   {
+    kind: 'story',
     slug: 'dung-tuyen-nguoi-nhap-don',
+    threads: {
+      text: `Một khách của mình nhận đơn qua rất nhiều nhóm Zalo. Người gõ chữ, người chụp tờ giấy, người quăng file PDF.
+
+Nhân viên ngồi đọc rồi gõ lại từng đơn. Tin dồn về là sót.
+
+Mình không khuyên tuyển thêm người. Mình cho AI đọc tin, tách thành đơn rồi đẩy vào hệ thống. Người chỉ xem lại đơn nào AI đọc chưa chắc.
+
+Chỗ bạn đang phải chép tay việc gì nhiều nhất?`,
+      reply: `Mình viết kỹ cách làm ở đây: https://nguyentheduc.com/posts/xu-ly-don-hang-zalo-bang-gemini/?utm_source=threads&utm_medium=comment&utm_campaign=daily
+
+Chỗ dễ hỏng là ảnh chụp mờ và khách ghi tắt tên hàng, nên luôn phải có danh sách chờ người duyệt.`,
+    },
     time: '21:00',
     note: 'Đăng kèm 1 ảnh.',
     caption: `Khoan tuyển thêm người nhập đơn. Đọc xong bài này đã.
