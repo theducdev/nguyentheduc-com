@@ -1,4 +1,9 @@
 // Astra 6.3 showcase post built from public demos on X; every image credits its author. The shop link stays in the last comment.
+const soda = 'https://video.twimg.com/amplify_video/2131500757589401600/vid/avc1/1080x1350/jWvMrBBkDOw6ZiE_.mp4';
+const jar = 'https://video.twimg.com/amplify_video/2131739601605955584/vid/avc1/1152x720/cs69s79X68Wr80ak.mp4';
+const house = 'https://video.twimg.com/amplify_video/2131606757634183168/vid/avc1/3840x1954/l0x7_fly_XYGP9ue.mp4';
+const cabin = 'https://video.twimg.com/amplify_video/2131969749328478208/vid/avc1/1080x1080/ssSF_nsBZ3aMlMjp.mp4';
+
 export const plan = `🗓 LỊCH ĐĂNG
 
 TỐI NAY, thứ Ba 15/12
@@ -34,10 +39,10 @@ Xem ảnh số 2 đi, shop mỹ phẩm với thực phẩm chức năng chắc k
 
 Nếu có nó trong tay, anh em làm cái nào đầu tiên? Câu lệnh để làm thử mình để ở comment 👇`,
     shots: [
-      { title: 'Từ nét vẽ tới quảng cáo', text: 'AI tự nghĩ thương hiệu, thiết kế lon, dựng web bán và làm quảng cáo.', by: '@gregisenberg', cols: 3, frames: ['soda-a', 'soda-c', 'soda-b'] },
-      { title: 'Ảnh chụp thành trang bán 3D', text: 'Đưa vào 3 đến 4 ảnh sản phẩm. Khách xoay hộp và kéo mở nắp ngay trên web.', by: '@RonRauwerda', cols: 1, frames: ['jar-a', 'jar-b'] },
-      { title: 'Mặt bằng dựng thành nhà', text: 'Bản vẽ phẳng mở ra thành nhà 3D, đi vào xem từng phòng.', by: '@adrianabelarde', cols: 1, frames: ['plan-a', 'plan-c'] },
-      { title: 'Ảnh homestay thành 3D', text: 'Chỉ đưa ảnh và tin đăng cho thuê. Xem được cả ngoài lẫn trong nhà.', by: '@zuhayeer', cols: 2, frames: ['cabin-a', 'cabin-b'] },
+      { title: 'Từ nét vẽ tới quảng cáo', text: 'AI tự nghĩ thương hiệu, thiết kế lon, dựng web bán và làm quảng cáo.', by: '@gregisenberg', cols: 3, frames: [{ mp4: soda, at: 0.056 }, { mp4: soda, at: 0.5 }, { mp4: soda, at: 0.277 }] },
+      { title: 'Ảnh chụp thành trang bán 3D', text: 'Đưa vào 3 đến 4 ảnh sản phẩm. Khách xoay hộp và kéo mở nắp ngay trên web.', by: '@RonRauwerda', cols: 1, frames: [{ mp4: jar, at: 0.06 }, { mp4: jar, at: 0.78 }] },
+      { title: 'Mặt bằng dựng thành nhà', text: 'Bản vẽ phẳng mở ra thành nhà 3D, đi vào xem từng phòng.', by: '@adrianabelarde', cols: 1, frames: [{ mp4: house, at: 0.055 }, { mp4: house, at: 0.278 }] },
+      { title: 'Ảnh homestay thành 3D', text: 'Chỉ đưa ảnh và tin đăng cho thuê. Xem được cả ngoài lẫn trong nhà.', by: '@zuhayeer', cols: 2, frames: [{ mp4: cabin, at: 0.057 }, { mp4: cabin, at: 0.277 }] },
     ],
     comments: [
       `1️⃣ Thử dựng thương hiệu

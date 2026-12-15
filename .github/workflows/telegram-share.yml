@@ -1,17 +1,22 @@
 # Send the Facebook / Zalo share copy of each new blog post to Telegram.
-# Runs when a push to main adds or changes content-plan/social/*.md (the daily blog job commits one per post).
+# Runs when a push to main adds content-plan/social/*.md (daily blog job) or content-plan/facebook/<date>/posts.mjs (daily Facebook job).
+# Facebook images are rendered here because the cloud writing job cannot reach most websites.
 # Token and chat id live in repository secrets TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID.
 name: Telegram share copy
 
 on:
   push:
     branches: [main]
-    paths: ['content-plan/social/*.md']
+    paths: ['content-plan/social/*.md', 'content-plan/facebook/*/posts.mjs']
   workflow_dispatch:
     inputs:
       file:
         description: 'Share file to send, e.g. content-plan/social/<slug>.md, or a day folder content-plan/facebook/<date>'
         required: true
+      dry_run:
+        description: 'Render and print only, send nothing'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -32,6 +37,7 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
           MANUAL_FILE: ${{ github.event.inputs.file }}
           BEFORE: ${{ github.event.before }}
           AFTER: ${{ github.sha }}
@@ -40,7 +46,7 @@ jobs:
             files="$MANUAL_FILE"
           else
             # Only files added in this push, so later edits to an old share file do not resend it
-            files=$(git diff --name-only --diff-filter=A "$BEFORE" "$AFTER" -- 'content-plan/social/*.md')
+            files=$(git diff --name-only --diff-filter=A "$BEFORE" "$AFTER" -- 'content-plan/social/*.md' 'content-plan/facebook/*/posts.mjs')
           fi
           if [ -z "$files" ]; then
             echo "No new share files in this push"
@@ -48,7 +54,19 @@ jobs:
           fi
           for f in $files; do
             case "$f" in
-              content-plan/facebook/*) node scripts/send-telegram-facebook-pack.mjs "$f" ;;
-              *) node scripts/send-telegram-share.mjs "$f" ;;
+              content-plan/facebook/*)
+                dir="${f%/posts.mjs}"
+                command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -yqq ffmpeg >/dev/null; }
+                env -u TELEGRAM_BOT_TOKEN node scripts/render-facebook-cards.mjs "$dir"
+                node scripts/send-telegram-facebook-pack.mjs "$dir" $DRY_RUN ;;
+              *) if [ -n "$DRY_RUN" ]; then cat "$f"; else node scripts/send-telegram-share.mjs "$f"; fi ;;
             esac
           done
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: facebook-images
+          path: content-plan/facebook/*/*.png
+          if-no-files-found: ignore
+          retention-days: 7

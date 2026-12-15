@@ -6,6 +6,7 @@ export default [
     slug: 'phonebox',
     time: '20:00',
     note: 'Dạng giới thiệu 1 repo GitHub, đăng kèm ảnh chụp thật trang repo.',
+    captures: ['https://github.com/ersinkoc/phonebox'],
     caption: `🔥 Khoan bán điện thoại Android cũ! Có người vừa biến nó thành bảng điều khiển để bàn cho máy tính, và cho tải miễn phí.
 
 Dự án tên PhoneBox, mới lên GitHub từ đầu tháng 11 mà đã hơn 16.000 sao.

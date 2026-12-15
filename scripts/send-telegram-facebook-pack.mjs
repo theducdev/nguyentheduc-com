@@ -56,8 +56,8 @@ for (const [n, post] of posts.entries()) {
   ];
   await sendText(`━━━ BÀI ${n + 1}/${posts.length} · gợi ý đăng ${post.time} ━━━\n${post.note}\nSau caption là ${comments.length} comment.`);
   const own = images.filter((f) => f.startsWith(`${post.slug}-`)).map((f) => join(dir, f));
-  if ((post.card || post.cards || post.shots) && !own.length) throw new Error(`Images of ${post.slug} are not rendered`);
   if (own.length) await sendImages(own);
+  else if (post.card || post.cards || post.shots || post.captures) await sendText('⚠️ Bài này không lấy được ảnh tự động. Bạn tự chụp màn hình từ link trong comment trước khi đăng.');
   await sendText(post.caption);
   for (const c of comments) await sendText(c);
 }
