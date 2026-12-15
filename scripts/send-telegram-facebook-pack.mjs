@@ -1,6 +1,7 @@
 // Send a day's Facebook posts to Telegram: images, caption, then every comment as its own message so each can be copied on a phone.
 // Usage: TELEGRAM_BOT_TOKEN=... TELEGRAM_CHAT_ID=... node scripts/send-telegram-facebook-pack.mjs content-plan/facebook/<date>
-// The token is read from the environment only; never commit it. Add --dry-run to print without sending.
+// The token is read from the environment only; never commit it. Add --dry-run to print without sending,
+// or --time HH:MM to send only the post planned for that time.
 import { readdirSync, readFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -44,17 +45,19 @@ async function sendImages(files) {
   });
 }
 
-const { default: posts, plan } = await import(pathToFileURL(join(dir, 'posts.mjs')));
+const { default: all, plan } = await import(pathToFileURL(join(dir, 'posts.mjs')));
+const time = process.argv.includes('--time') ? process.argv[process.argv.indexOf('--time') + 1] : null;
+const posts = time ? all.filter((p) => p.time === time) : all;
 const images = readdirSync(dir).filter((f) => f.endsWith('.png')).sort();
 
-if (plan) await sendText(plan);
-await sendText(`📦 ${posts.length} bài Facebook. Mỗi bài gồm ảnh (nếu có), caption, rồi từng comment để dán theo thứ tự. Nhấn giữ tin để copy.`);
+if (plan && !time) await sendText(plan);
+if (!time) await sendText(`📦 ${posts.length} bài Facebook. Mỗi bài gồm ảnh (nếu có), caption, rồi từng comment để dán theo thứ tự. Nhấn giữ tin để copy.`);
 for (const [n, post] of posts.entries()) {
   const comments = post.comments ?? [
     ...post.cards.map(([title, text], i) => `${i + 1}️⃣ ${title}\n${text}`),
     post.outro,
   ];
-  await sendText(`━━━ BÀI ${n + 1}/${posts.length} · gợi ý đăng ${post.time} ━━━\n${post.note}\nSau caption là ${comments.length} comment.`);
+  await sendText(`${time ? `⏰ ĐĂNG LÚC ${time} LÊN TRANG CÁ NHÂN` : `━━━ BÀI ${n + 1}/${posts.length} · gợi ý đăng ${post.time} ━━━`}\n${post.note}\nSau caption là ${comments.length} comment.`);
   const own = images.filter((f) => f.startsWith(`${post.slug}-`)).map((f) => join(dir, f));
   if (own.length) await sendImages(own);
   else if (post.card || post.cards || post.shots || post.captures) await sendText('⚠️ Bài này không lấy được ảnh tự động. Bạn tự chụp màn hình từ link trong comment trước khi đăng.');
