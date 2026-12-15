@@ -1,0 +1,68 @@
+# Send each Facebook post of the day to Telegram shortly before its planned time, so the author can paste it on the personal profile.
+# Runs are set about 20 minutes ahead because GitHub often starts scheduled jobs a few minutes late.
+name: Send due Facebook post
+
+on:
+  schedule:
+    # Vietnam time is UTC+7
+    - cron: '38 0 * * *' # 08:00 post
+    - cron: '8 4 * * *' # 11:30 post
+    - cron: '38 7 * * *' # 15:00 post
+    - cron: '8 11 * * *' # 18:30 post
+    - cron: '38 13 * * *' # 21:00 post
+  workflow_dispatch:
+    inputs:
+      time:
+        description: 'Planned time of the post'
+        type: choice
+        options: ['08:00', '11:30', '15:00', '18:30', '21:00']
+        required: true
+      date:
+        description: 'Pack date, e.g. 2026-12-17'
+        required: true
+      dry_run:
+        description: 'Render and print only, send nothing'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Send the post
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          CRON: ${{ github.event.schedule }}
+          TIME: ${{ inputs.time }}
+          DATE: ${{ inputs.date }}
+          DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: |
+          case "$CRON" in
+            '38 0 * * *') TIME='08:00' ;;
+            '8 4 * * *') TIME='11:30' ;;
+            '38 7 * * *') TIME='15:00' ;;
+            '8 11 * * *') TIME='18:30' ;;
+            '38 13 * * *') TIME='21:00' ;;
+          esac
+          DATE="${DATE:-$(TZ=Asia/Ho_Chi_Minh date +%F)}"
+          # The first day reuses the pack written the evening before
+          if [ "$DATE" = 2026-12-16 ]; then DATE=2026-12-15; fi
+          dir="content-plan/facebook/$DATE"
+          if [ ! -f "$dir/posts.mjs" ]; then
+            echo "No pack for $DATE"
+            [ -n "$DRY_RUN" ] || node scripts/send-telegram-share.mjs --text "⚠️ Chưa có bài $TIME của ngày $DATE. Lịch viết bài sáng nay có thể bị lỗi."
+            exit 0
+          fi
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -yqq ffmpeg >/dev/null; }
+          env -u TELEGRAM_BOT_TOKEN node scripts/render-facebook-cards.mjs "$dir"
+          node scripts/send-telegram-facebook-pack.mjs "$dir" --time "$TIME" $DRY_RUN

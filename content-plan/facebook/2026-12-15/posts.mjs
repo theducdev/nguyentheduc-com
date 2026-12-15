@@ -188,7 +188,7 @@ Chỗ bạn đang phải chép tay việc gì nhiều nhất?`,
 Chỗ dễ hỏng là ảnh chụp mờ và khách ghi tắt tên hàng, nên luôn phải có danh sách chờ người duyệt.`,
     },
     time: '21:00',
-    note: 'Đăng kèm 1 ảnh.',
+    note: 'Đăng kèm 1 ảnh. Nếu tối 15/12 bạn đã đăng bài này rồi thì bỏ qua.',
     caption: `Khoan tuyển thêm người nhập đơn. Đọc xong bài này đã.
 
 Một khách của mình nhận đơn qua rất nhiều nhóm Zalo. Người thì gõ chữ, người chụp ảnh tờ giấy, người quăng nguyên file PDF. Nhân viên ngồi đọc từng tin rồi nhập lại vào hệ thống. Tin dồn về nhiều là sót đơn.

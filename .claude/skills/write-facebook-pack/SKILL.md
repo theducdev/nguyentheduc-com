@@ -5,7 +5,7 @@ description: Viết bộ 5 bài Facebook trong ngày để Đức tự đăng l�
 
 # Bộ 5 bài Facebook hằng ngày
 
-Kết quả là MỘT file `content-plan/facebook/<YYYY-MM-DD>/posts.mjs` (ngày theo giờ Việt Nam). Khi file lên `main`, GitHub Actions tự chụp ảnh và gửi Telegram. Môi trường cloud chặn Telegram và phần lớn trang web, nên không tự gửi và không tự làm ảnh.
+Kết quả là MỘT file `content-plan/facebook/<YYYY-MM-DD>/posts.mjs` (ngày theo giờ Việt Nam). Khi file lên `main`, GitHub Actions tự chụp ảnh và gửi Telegram từng bài, khoảng 15 phút trước giờ đăng. `time` phải đúng giờ trong bảng dưới thì bài mới được gửi. Môi trường cloud chặn Telegram và phần lớn trang web, nên không tự gửi và không tự làm ảnh.
 
 ## Đọc trước
 

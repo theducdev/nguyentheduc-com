@@ -8,7 +8,9 @@ const dir = resolve(process.argv[2]);
 const { default: posts } = await import(pathToFileURL(join(dir, 'posts.mjs')));
 const errors = [];
 const need = (ok, message) => ok || errors.push(message);
-const KINDS = ['repo', 'astra', 'prompt', 'news', 'story'];
+// Each post is sent by a schedule that looks for exactly this time
+const TIMES = { prompt: '08:00', news: '11:30', astra: '15:00', repo: '18:30', story: '21:00' };
+const KINDS = Object.keys(TIMES);
 
 need(KINDS.every((k) => posts.filter((p) => p.kind === k).length === 1) && posts.length === KINDS.length, `Need exactly one post of each kind: ${KINDS.join(', ')}`);
 need(new Set(posts.map((p) => p.slug)).size === posts.length, 'Slugs must be unique');
@@ -16,7 +18,7 @@ need(new Set(posts.map((p) => p.slug)).size === posts.length, 'Slugs must be uni
 for (const p of posts) {
   const at = `[${p.slug}]`;
   need(/^[a-z0-9-]+$/.test(p.slug ?? ''), `${at} slug must be kebab-case`);
-  need(/^\d\d:\d\d$/.test(p.time ?? ''), `${at} time must be HH:MM`);
+  need(p.time === TIMES[p.kind], `${at} time must be ${TIMES[p.kind]}`);
   need(p.note && p.caption, `${at} note and caption are required`);
   need(p.comments?.length >= 2, `${at} needs at least 2 comments`);
   const copy = [p.caption, ...(p.comments ?? [])];
