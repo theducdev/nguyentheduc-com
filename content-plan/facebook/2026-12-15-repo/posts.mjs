@@ -35,11 +35,11 @@ Có một dự án miễn phí trên GitHub tên PhoneBox làm đúng việc nà
 
 Không cần root, không cần tạo tài khoản. Chạy với Windows, macOS, Linux và điện thoại từ Android 5 trở lên.
 
-⚠️ Trước khi cài: bản Windows chưa có chữ ký số nên máy có thể cảnh báo. App điện thoại không có trên CH Play, chỉ tải từ trang chính chủ dưới đây.
-
-🔗 https://github.com/ersinkoc/phonebox
+⚠️ Trước khi cài: bản Windows chưa có chữ ký số nên máy có thể cảnh báo. App điện thoại không có trên CH Play, chỉ tải từ trang chính chủ, link mình để ở comment.
 
 Bạn còn cái điện thoại cũ nào không? Đời gì? 👇`,
+      comment: `🔗 Link dự án: https://github.com/ersinkoc/phonebox
+Xem thử giao diện trên web, chưa cần cài: https://ersinkoc.github.io/phonebox/`,
     },
     threads: {
       text: `Điện thoại Android cũ đừng vội bán.
