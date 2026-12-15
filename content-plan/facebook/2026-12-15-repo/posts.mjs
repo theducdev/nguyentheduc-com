@@ -24,6 +24,35 @@ Không cần root, không cần tạo tài khoản. Chạy với Windows, macOS,
 Nhà bạn còn cái điện thoại cũ nào nằm trong ngăn kéo không? Đời gì? 👇
 
 Link và lưu ý khi cài mình để ở comment.`,
+    page: {
+      caption: `📱 Điện thoại Android cũ nằm trong ngăn kéo vẫn còn việc để làm: dựng cạnh màn hình, làm bảng điều khiển cho máy tính.
+
+Có một dự án miễn phí trên GitHub tên PhoneBox làm đúng việc này. Cắm cáp hoặc nối Wi-Fi là điện thoại hiện:
+📊 CPU, GPU, RAM, tốc độ mạng của máy tính
+🎛 Nút mở app, chạy phím tắt, chỉnh âm thanh, điều khiển OBS khi livestream
+🤖 Claude Code, Codex đang chạy tới đâu, còn bao nhiêu hạn mức
+📅 Lịch, ghi chú, đồng hồ đếm giờ làm việc
+
+Không cần root, không cần tạo tài khoản. Chạy với Windows, macOS, Linux và điện thoại từ Android 5 trở lên.
+
+⚠️ Trước khi cài: bản Windows chưa có chữ ký số nên máy có thể cảnh báo. App điện thoại không có trên CH Play, chỉ tải từ trang chính chủ dưới đây.
+
+🔗 https://github.com/ersinkoc/phonebox
+
+Bạn còn cái điện thoại cũ nào không? Đời gì? 👇`,
+    },
+    threads: {
+      text: `Điện thoại Android cũ đừng vội bán.
+
+Có dự án miễn phí tên PhoneBox biến nó thành bảng điều khiển để cạnh màn hình: xem CPU, RAM, bấm nút mở app, chỉnh âm thanh, xem Claude Code đang chạy tới đâu.
+
+Không cần root, Android 5 trở lên là dùng được.
+
+Nhà bạn còn cái nào nằm trong ngăn kéo không, đời gì?`,
+      reply: `Link dự án: https://github.com/ersinkoc/phonebox
+
+Lưu ý: bản Windows chưa có chữ ký số nên máy có thể cảnh báo. App điện thoại không có trên CH Play, chỉ tải từ trang này.`,
+    },
     comments: [
       `🔗 Link dự án: https://github.com/ersinkoc/phonebox
 Xem thử giao diện ngay trên web, chưa cần cài: https://ersinkoc.github.io/phonebox/

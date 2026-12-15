@@ -1,0 +1,58 @@
+# Publish one approved post to the Facebook Page or Threads through Meta's official APIs.
+# Started by hand for now. Tokens live in repository secrets FB_PAGE_ID, FB_PAGE_TOKEN, THREADS_USER_ID and THREADS_TOKEN.
+name: Publish social post
+
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: 'Where to publish'
+        type: choice
+        options: [page, threads]
+        required: true
+      slug:
+        description: 'Post slug, e.g. phonebox'
+        required: true
+      folder:
+        description: 'Pack folder, e.g. content-plan/facebook/<date>'
+        required: true
+      dry_run:
+        description: 'Render and print only, publish nothing'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency: publish-social
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      CHANNEL: ${{ inputs.channel }}
+      SLUG: ${{ inputs.slug }}
+      FOLDER: ${{ inputs.folder }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Render images
+        if: inputs.channel == 'page'
+        run: |
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -yqq ffmpeg >/dev/null; }
+          node scripts/render-facebook-cards.mjs "$FOLDER"
+
+      - name: Publish
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: node scripts/publish-social-post.mjs "$CHANNEL" "$SLUG" "$FOLDER" $DRY_RUN
