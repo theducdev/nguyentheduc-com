@@ -6,3 +6,6 @@ dist/
 .DS_Store
 *.log
 .impeccable/
+
+# Rendered by GitHub Actions from posts.mjs
+content-plan/facebook/*/*.png
