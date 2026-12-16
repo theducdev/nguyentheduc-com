@@ -19,7 +19,7 @@ Mỗi ngày lấy dòng `- [ ]` ĐẦU TIÊN từ trên xuống, viết bài, r�
 - [x] 2026-12-13 howto | cach-lam-chatbot-zalo-tra-loi-theo-google-sheet | Cách làm chatbot Zalo trả lời theo dữ liệu Google Sheet | chatbot-zalo-ca-nhan-tu-van-tu-sheet, bot-nhom-zalo-tra-cuu-khach-hang-google-sheet
 - [x] 2026-12-14 case | bot-zalo-tra-cuu-vat-tu-hai-kho | Bot nhóm Zalo tra cứu vật tư trong hai kho | bot-zalo-tra-cuu-ton-kho-vat-tu
 - [x] 2026-12-15 ai | claude-code-cho-nguoi-khong-biet-code | Người không biết code dùng Claude Code làm được gì | src/content/products/claude-code-opc.md
-- [ ] case | dang-bai-nhieu-fanpage-tu-google-sheet | Lên lịch bài và reel cho nhiều fanpage từ một Google Sheet | dang-bai-reel-len-nhieu-fanpage-tu-sheet, dang-post-story-reel-facebook-instagram
+- [x] 2026-12-16 case | dang-bai-nhieu-fanpage-tu-google-sheet | Lên lịch bài và reel cho nhiều fanpage từ một Google Sheet | dang-bai-reel-len-nhieu-fanpage-tu-sheet, dang-post-story-reel-facebook-instagram
 - [ ] soishop | doi-soat-don-tiktok-shop-shopee | Đối soát đơn TikTok Shop và Shopee: shop hay sai ở đâu | tu-dong-lay-don-doi-soat-tiktok-shop-shopee, content-plan/soi-shop-brief.md
 - [ ] case | chatbot-ban-rem-tham-zalo-fanpage | Chatbot tư vấn rèm, thảm trên Zalo và Fanpage | chatbot-tu-van-rem-tham-zalo-fanpage, nang-cap-chatbot-ban-tham-chuyen-sale
 - [ ] howto | zalo-oa-hay-zalo-ca-nhan-lam-chatbot | Làm chatbot nên dùng Zalo OA hay Zalo cá nhân | chatbot-zalo-oa-tra-cuu-qdrant, chatbot-zalo-ca-nhan-tu-van-tu-sheet, chatbot-zalo-oa-loc-don-bao-telegram
