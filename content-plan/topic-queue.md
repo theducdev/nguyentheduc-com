@@ -22,7 +22,7 @@ Mỗi ngày lấy dòng `- [ ]` ĐẦU TIÊN từ trên xuống, viết bài, r�
 - [x] 2026-12-16 case | dang-bai-nhieu-fanpage-tu-google-sheet | Lên lịch bài và reel cho nhiều fanpage từ một Google Sheet | dang-bai-reel-len-nhieu-fanpage-tu-sheet, dang-post-story-reel-facebook-instagram
 - [x] 2026-12-17 soishop | doi-soat-don-tiktok-shop-shopee | Đối soát đơn TikTok Shop và Shopee: shop hay sai ở đâu | tu-dong-lay-don-doi-soat-tiktok-shop-shopee, content-plan/soi-shop-brief.md
 - [x] 2026-12-18 case | chatbot-ban-rem-tham-zalo-fanpage | Chatbot tư vấn rèm, thảm trên Zalo và Fanpage | chatbot-tu-van-rem-tham-zalo-fanpage, nang-cap-chatbot-ban-tham-chuyen-sale
-- [ ] howto | zalo-oa-hay-zalo-ca-nhan-lam-chatbot | Làm chatbot nên dùng Zalo OA hay Zalo cá nhân | chatbot-zalo-oa-tra-cuu-qdrant, chatbot-zalo-ca-nhan-tu-van-tu-sheet, chatbot-zalo-oa-loc-don-bao-telegram
+- [x] 2026-12-19 howto | zalo-oa-hay-zalo-ca-nhan-lam-chatbot | Làm chatbot nên dùng Zalo OA hay Zalo cá nhân | chatbot-zalo-oa-tra-cuu-qdrant, chatbot-zalo-ca-nhan-tu-van-tu-sheet, chatbot-zalo-oa-loc-don-bao-telegram
 - [ ] case | doc-anh-hoa-don-len-sheet | Chụp hoá đơn, AI đọc rồi ghi vào Sheet, đối chiếu Sapo | doc-anh-hoa-don-dien-sheet-doi-chieu-sapo
 - [ ] case | bao-cong-no-tu-dong-nhanh-vn | Báo công nợ tự động từ Nhanh.vn | thong-bao-va-bao-cao-cong-no-tu-nhanh-vn
 - [ ] ai | lam-video-tiktok-tu-slide-html | Làm video TikTok dọc từ slide HTML không cần API key | src/content/products/ducopc-studio.md
