@@ -1,14 +1,9 @@
 # Publish posts to the Facebook Page and Threads through Meta's official APIs.
-# The schedule republishes yesterday's pack, so the Page and Threads run a day behind the personal profile. Tokens live in repository secrets FB_PAGE_ID, FB_PAGE_TOKEN, THREADS_USER_ID and THREADS_TOKEN.
+# Started on time by the Cloudflare Worker in workers/social-scheduler, which republishes yesterday's pack, so the Page and Threads run a day behind the personal profile. Tokens live in repository secrets FB_PAGE_ID, FB_PAGE_TOKEN, THREADS_USER_ID and THREADS_TOKEN.
 name: Publish social post
+run-name: "${{ inputs.dry_run && 'Dry run: ' || '' }}${{ inputs.channel }} ${{ inputs.slug }} ${{ inputs.folder }}"
 
 on:
-  schedule:
-    # Vietnam time is UTC+7: Threads 09:03, Page 12:03, Page 20:03, Threads 21:33
-    - cron: '3 2 * * *'
-    - cron: '3 5 * * *'
-    - cron: '3 13 * * *'
-    - cron: '33 14 * * *'
   workflow_dispatch:
     inputs:
       channel:
@@ -29,6 +24,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency: publish-social
 
@@ -42,27 +38,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Pick the scheduled post
-        if: github.event_name == 'schedule'
+      - name: Refuse to publish the same post twice
+        if: ${{ !inputs.dry_run }}
         env:
-          CRON: ${{ github.event.schedule }}
+          GH_TOKEN: ${{ github.token }}
+          TITLE: ${{ inputs.channel }} ${{ inputs.slug }} ${{ inputs.folder }}
         run: |
-          case "$CRON" in
-            '3 2 * * *') channel=threads; kind=story ;;
-            '3 5 * * *') channel=page; kind=prompt ;;
-            '3 13 * * *') channel=page; kind=repo ;;
-            '33 14 * * *') channel=threads; kind=repo ;;
-          esac
-          folder="content-plan/facebook/$(TZ=Asia/Ho_Chi_Minh date -d yesterday +%F)"
-          # Packs written before these channels existed carry no copy for them
-          if ! grep -qsE "^ +$channel: \{" "$folder/posts.mjs"; then
-            echo "No $channel copy in $folder"
-            channel=none
+          done=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/publish-social.yml/runs?status=success&per_page=100" \
+            --jq '[.workflow_runs[] | select(.display_title == env.TITLE)] | length')
+          if [ "$done" -gt 0 ]; then
+            echo "::error::Already published: $TITLE"
+            exit 1
           fi
-          { echo "CHANNEL=$channel"; echo "SLUG=$kind"; echo "FOLDER=$folder"; } >> "$GITHUB_ENV"
 
       - name: Remind before the Threads token expires
-        if: github.event.schedule == '3 2 * * *'
+        if: ${{ !inputs.dry_run && inputs.channel == 'threads' && inputs.slug == 'story' }}
         env:
           EXPIRES: ${{ vars.THREADS_TOKEN_EXPIRES }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -84,7 +74,6 @@ jobs:
           node scripts/render-facebook-cards.mjs "$FOLDER"
 
       - name: Publish
-        if: env.CHANNEL != 'none'
         env:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
@@ -94,3 +83,11 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
         run: node scripts/publish-social-post.mjs "$CHANNEL" "$SLUG" "$FOLDER" $DRY_RUN
+
+      - name: Report a failure
+        if: ${{ failure() && !inputs.dry_run }}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          node scripts/send-telegram-share.mjs --text "❌ Lỗi khi đăng ${{ inputs.channel }} ${{ inputs.slug }}. Xem: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
