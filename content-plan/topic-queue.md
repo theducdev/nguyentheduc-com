@@ -24,7 +24,7 @@ Mỗi ngày lấy dòng `- [ ]` ĐẦU TIÊN từ trên xuống, viết bài, r�
 - [x] 2026-12-18 case | chatbot-ban-rem-tham-zalo-fanpage | Chatbot tư vấn rèm, thảm trên Zalo và Fanpage | chatbot-tu-van-rem-tham-zalo-fanpage, nang-cap-chatbot-ban-tham-chuyen-sale
 - [x] 2026-12-19 howto | zalo-oa-hay-zalo-ca-nhan-lam-chatbot | Làm chatbot nên dùng Zalo OA hay Zalo cá nhân | chatbot-zalo-oa-tra-cuu-qdrant, chatbot-zalo-ca-nhan-tu-van-tu-sheet, chatbot-zalo-oa-loc-don-bao-telegram
 - [x] 2026-12-20 case | doc-anh-hoa-don-len-sheet | Chụp hoá đơn, AI đọc rồi ghi vào Sheet, đối chiếu Sapo | doc-anh-hoa-don-dien-sheet-doi-chieu-sapo
-- [ ] case | bao-cong-no-tu-dong-nhanh-vn | Báo công nợ tự động từ Nhanh.vn | thong-bao-va-bao-cao-cong-no-tu-nhanh-vn
+- [x] 2026-12-21 case | bao-cong-no-tu-dong-nhanh-vn | Báo công nợ tự động từ Nhanh.vn | thong-bao-va-bao-cao-cong-no-tu-nhanh-vn
 - [ ] ai | lam-video-tiktok-tu-slide-html | Làm video TikTok dọc từ slide HTML không cần API key | src/content/products/ducopc-studio.md
 - [ ] case | video-douyin-viet-lai-caption | Lấy video Douyin, viết lại caption, đăng Fanpage | video-douyin-viet-lai-caption-dang-fanpage
 - [ ] soishop | theo-doi-doi-thu-tiktok-shop | Theo dõi sản phẩm mới của đối thủ trên TikTok Shop | theo-doi-san-pham-doi-thu-tiktok-shop, content-plan/soi-shop-brief.md
