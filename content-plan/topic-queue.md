@@ -28,7 +28,7 @@ Mỗi ngày lấy dòng `- [ ]` ĐẦU TIÊN từ trên xuống, viết bài, r�
 - [x] 2026-12-22 ai | lam-video-tiktok-tu-slide-html | Làm video TikTok dọc từ slide HTML không cần API key | src/content/products/ducopc-studio.md
 - [x] 2026-12-23 case | video-douyin-viet-lai-caption | Lấy video Douyin, viết lại caption, đăng Fanpage | video-douyin-viet-lai-caption-dang-fanpage
 - [x] 2026-12-24 soishop | theo-doi-doi-thu-tiktok-shop | Theo dõi sản phẩm mới của đối thủ trên TikTok Shop | theo-doi-san-pham-doi-thu-tiktok-shop, content-plan/soi-shop-brief.md
-- [ ] case | bao-diem-danh-hoc-phi-qua-zalo | Trung tâm học báo điểm danh, nhắc học phí qua Zalo phụ huynh | bao-diem-danh-hoc-phi-cho-phu-huynh, gui-diem-tuan-vao-nhom-zalo-phu-huynh
+- [x] 2026-12-25 case | bao-diem-danh-hoc-phi-qua-zalo | Trung tâm học báo điểm danh, nhắc học phí qua Zalo phụ huynh | bao-diem-danh-hoc-phi-cho-phu-huynh, gui-diem-tuan-vao-nhom-zalo-phu-huynh
 - [ ] howto | n8n-ket-noi-kiotviet | Kết nối n8n với KiotViet qua node HTTP | ket-noi-n8n-http-voi-kiotviet, tu-dong-tao-van-don-va-don-nhap-kiotviet
 - [ ] case | crm-spa-lich-hen-zalo-oa | App CRM cho spa: lịch hẹn, liệu trình, xác nhận qua Zalo OA | app-crm-spa-lich-hen-zalo-oa
 - [ ] case | chatbot-messenger-gui-anh-san-pham | Chatbot Messenger nhớ hội thoại và gửi ảnh sản phẩm | chatbot-messenger-nho-hoi-thoai-gui-anh-san-pham, chatbot-fanpage-instagram-luu-khach
