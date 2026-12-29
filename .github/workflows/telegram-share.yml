@@ -21,6 +21,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   send:
@@ -63,6 +64,21 @@ jobs:
               *) if [ -n "$DRY_RUN" ]; then cat "$f"; else node scripts/send-telegram-share.mjs "$f"; fi ;;
             esac
           done
+
+      # The daily blog push arrives after the first reminder, so it doubles as a check that the Cloudflare clock is alive
+      - name: Warn when the first reminder of the day never started
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          [ "$(TZ=Asia/Ho_Chi_Minh date +%H%M)" -ge 0750 ] || exit 0
+          since=$(date -u -d "$(TZ=Asia/Ho_Chi_Minh date +%F)T07:30:00+07:00" +%FT%TZ)
+          runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/send-due-facebook-post.yml/runs?created=%3E%3D$since" --jq .total_count)
+          if [ "$runs" -eq 0 ]; then
+            node scripts/send-telegram-share.mjs --text "⚠️ Lịch đăng bài hôm nay chưa chạy. Kiểm tra Worker social-scheduler trên Cloudflare."
+          fi
 
       - uses: actions/upload-artifact@v4
         if: always()

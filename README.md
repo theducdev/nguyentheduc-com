@@ -299,6 +299,20 @@ Deploy hoàn toàn tự động qua **Cloudflare Pages**:
 
 **Rollback nếu deploy mới có bug:** vào tab Deployments → tìm deployment cũ ổn → **Retry deployment** hoặc **Rollback to this version**.
 
+### Lịch đăng Facebook và Threads
+
+Worker `social-scheduler` trên Cloudflare (`workers/social-scheduler/`) gọi các workflow GitHub đúng giờ, vì lịch `schedule` của GitHub không chạy ở repo này. Đổi giờ thì sửa `SLOTS` trong `index.mjs`, phút phải nằm trong `crons` của `wrangler.jsonc`. Worker này không tự deploy khi push:
+
+```bash
+cd workers/social-scheduler
+npx wrangler deploy
+npx wrangler secret put GITHUB_TOKEN         # fine-grained, chỉ repo này, Actions: Read and write
+npx wrangler secret put TELEGRAM_BOT_TOKEN
+npx wrangler secret put TELEGRAM_CHAT_ID
+```
+
+Gọi GitHub lỗi hoặc workflow lỗi thì có tin báo Telegram.
+
 ---
 
 ## Frontmatter reference

@@ -1,0 +1,10 @@
+// Clock for the social posting workflows. Deployed separately from the site: `npx wrangler deploy` inside this folder.
+{
+  "name": "social-scheduler",
+  "main": "index.mjs",
+  "compatibility_date": "2026-12-08",
+  "workers_dev": false,
+  "observability": { "enabled": true },
+  // One trigger covers every slot in index.mjs, because the free plan allows only 5 triggers per account
+  "triggers": { "crons": ["3,8,33,38 * * * *"] }
+}
